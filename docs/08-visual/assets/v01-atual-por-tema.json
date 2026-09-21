@@ -1,0 +1,359 @@
+{
+  "tokens": {
+    "tokens": {
+      "--dsn-color-bg": "#0f172a",
+      "--dsn-color-surface": "#1e293b",
+      "--dsn-color-accent": "#38bdf8",
+      "--dsn-color-text": "#e2e8f0",
+      "--dsn-font-family": "\"Segoe UI\", system-ui, sans-serif",
+      "--dsn-embed-pad": "8px"
+    },
+    "dashboard": {
+      "bg": "rgb(15, 23, 42)",
+      "color": "rgb(226, 232, 240)",
+      "width": "645px",
+      "maxWidth": "645px",
+      "position": "fixed",
+      "padding": "8px 12px 12px",
+      "height": "1080px"
+    },
+    "bodyClasses": "wp-singular page-template-default page page-id-4 wp-embed-responsive wp-theme-twentytwentyfive dsn-no-scroll",
+    "htmlClasses": "dsn-html-lock",
+    "headerDisplay": "none",
+    "footerDisplay": "none",
+    "domOrder": [
+      {
+        "cls": "dsn-shell-header",
+        "y": 8,
+        "w": 621,
+        "h": 45
+      },
+      {
+        "cls": "dsn-nav",
+        "y": 8,
+        "w": 278,
+        "h": 45
+      },
+      {
+        "cls": "swiper dsn-swiper swiper-initialized swiper-horizontal swipe",
+        "y": 57,
+        "w": 621,
+        "h": 1028
+      },
+      {
+        "cls": "dsn-mosaic__title",
+        "y": 57,
+        "w": 549,
+        "h": 22
+      },
+      {
+        "cls": "dsn-mosaic__title",
+        "y": 57,
+        "w": 549,
+        "h": 22
+      },
+      {
+        "cls": "dsn-mosaic__title",
+        "y": 57,
+        "w": 549,
+        "h": 22
+      },
+      {
+        "cls": "dsn-mosaic__title",
+        "y": 57,
+        "w": 549,
+        "h": 22
+      },
+      {
+        "cls": "dsn-kpi-row",
+        "y": 106,
+        "w": 549,
+        "h": 122
+      },
+      {
+        "cls": "dsn-kpi-row",
+        "y": 106,
+        "w": 549,
+        "h": 122
+      },
+      {
+        "cls": "dsn-kpi-row",
+        "y": 106,
+        "w": 549,
+        "h": 122
+      },
+      {
+        "cls": "dsn-kpi-row",
+        "y": 106,
+        "w": 549,
+        "h": 122
+      },
+      {
+        "cls": "dsn-embed-iframe",
+        "y": 245,
+        "w": 531,
+        "h": 803
+      },
+      {
+        "cls": "dsn-embed-iframe",
+        "y": 245,
+        "w": 531,
+        "h": 803
+      },
+      {
+        "cls": "dsn-embed-iframe",
+        "y": 245,
+        "w": 531,
+        "h": 803
+      },
+      {
+        "cls": "dsn-embed-iframe",
+        "y": 245,
+        "w": 531,
+        "h": 803
+      }
+    ],
+    "iframeSrc": [
+      "http://localhost:5601/app/dashboards#/view/dsn-mosaic-t1?embed=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))&hide-filter-bar=true",
+      "http://localhost:5601/app/dashboards#/view/dsn-mosaic-eleicao?embed=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))&hide-filter-bar=true"
+    ],
+    "kpiSample": [
+      {
+        "label": "Eventos 2024",
+        "value": "9.853",
+        "period": "vs 2023"
+      },
+      {
+        "label": "Engajamento soma 2024",
+        "value": "4.329.203",
+        "period": "vs 2023"
+      },
+      {
+        "label": "Temas com volume",
+        "value": "15",
+        "period": "vs 2023"
+      },
+      {
+        "label": "Lider YouTube",
+        "value": "25,8%",
+        "period": "vs 2023"
+      }
+    ]
+  },
+  "darkHits": [
+    {
+      "tag": "DIV",
+      "class": "dsn-dashboard",
+      "bg": "rgb(15, 23, 42)",
+      "L": 0.009,
+      "w": 645,
+      "h": 1080
+    },
+    {
+      "tag": "SPAN",
+      "class": "dsn-badge-fake",
+      "bg": "rgb(51, 65, 85)",
+      "L": 0.051,
+      "w": 201,
+      "h": 27
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "DIV",
+      "class": "embed-wrapper dsn-embed-frame",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 549,
+      "h": 821
+    },
+    {
+      "tag": "IFRAME",
+      "class": "dsn-embed-iframe",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 531,
+      "h": 803
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "DIV",
+      "class": "embed-wrapper dsn-embed-frame",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 549,
+      "h": 821
+    },
+    {
+      "tag": "IFRAME",
+      "class": "dsn-embed-iframe",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 531,
+      "h": 803
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "DIV",
+      "class": "embed-wrapper dsn-embed-frame",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 549,
+      "h": 821
+    },
+    {
+      "tag": "IFRAME",
+      "class": "dsn-embed-iframe",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 531,
+      "h": 803
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "dsn-kpi",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 131,
+      "h": 122
+    },
+    {
+      "tag": "DIV",
+      "class": "embed-wrapper dsn-embed-frame",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 549,
+      "h": 821
+    },
+    {
+      "tag": "IFRAME",
+      "class": "dsn-embed-iframe",
+      "bg": "rgb(30, 41, 59)",
+      "L": 0.022,
+      "w": 531,
+      "h": 803
+    }
+  ],
+  "widthInfo": {
+    "viewport": 1920,
+    "dashW": 645,
+    "pct": 34
+  },
+  "pagePath": "/por-tema/"
+}

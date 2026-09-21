@@ -1,0 +1,253 @@
+{
+  "blocks": [
+    {
+      "label": "header",
+      "selector": "header",
+      "tag": "HEADER",
+      "className": "",
+      "text": "SOBRE NÓS\nSERVIÇOS\nCONJUNTOS DE DADOS\nTUTORIAIS\nREDE DE PARCERIAS\nPUBLICAÇÕES\nCONTATO\nCOVID-19\nLOGIN\nCRIE SUA CONTA",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 37, 68)",
+      "fontFamily": "Montserrat, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "width": "1920px",
+      "maxWidth": "none",
+      "margin": "0px",
+      "padding": "0px",
+      "borderTopColor": "rgb(29, 37, 68)",
+      "borderBottomColor": "rgb(29, 37, 68)",
+      "display": "block",
+      "height": "258.453px",
+      "minHeight": "0px",
+      "rect": {
+        "w": 1920,
+        "h": 258,
+        "y": 109
+      },
+      "luminance": 0
+    },
+    {
+      "label": "breadcrumb",
+      "selector": ".breadcrumb",
+      "tag": "DIV",
+      "className": "breadcrumb",
+      "text": "Sistema de Informações sobre Nascidos Vivos – SINASC / Análise visual",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 37, 68)",
+      "fontFamily": "Montserrat, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "width": "1920px",
+      "maxWidth": "none",
+      "margin": "0px",
+      "padding": "0px",
+      "borderTopColor": "rgb(29, 37, 68)",
+      "borderBottomColor": "rgb(29, 37, 68)",
+      "display": "block",
+      "height": "78px",
+      "minHeight": "0px",
+      "rect": {
+        "w": 1920,
+        "h": 78,
+        "y": 367
+      },
+      "luminance": 0
+    },
+    {
+      "label": "titulo",
+      "selector": "h1",
+      "tag": "H1",
+      "className": "h2",
+      "text": "Sistema de Informações sobre Nascidos Vivos – SINASC",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 37, 68)",
+      "fontFamily": "Montserrat, sans-serif",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "width": "1029.98px",
+      "maxWidth": "none",
+      "margin": "0px 0px 32.16px",
+      "padding": "0px",
+      "borderTopColor": "rgb(29, 37, 68)",
+      "borderBottomColor": "rgb(29, 37, 68)",
+      "display": "block",
+      "height": "120px",
+      "minHeight": "0px",
+      "rect": {
+        "w": 1030,
+        "h": 120,
+        "y": 552
+      },
+      "luminance": 0
+    },
+    {
+      "label": "filtros",
+      "error": "not found",
+      "tried": [
+        "form",
+        ".filters",
+        "[class*=\"filtro\"]",
+        "[class*=\"filter\"]",
+        "select"
+      ]
+    },
+    {
+      "label": "kpi_card",
+      "error": "not found",
+      "tried": [
+        ".card",
+        "[class*=\"kpi\"]",
+        "[class*=\"indicador\"]",
+        "[class*=\"metric\"]",
+        ".br-card"
+      ]
+    },
+    {
+      "label": "grafico_wrapper",
+      "selector": "iframe",
+      "tag": "IFRAME",
+      "className": "",
+      "text": "",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 37, 68)",
+      "fontFamily": "Montserrat, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "width": "1029.98px",
+      "maxWidth": "100%",
+      "margin": "0px",
+      "padding": "0px",
+      "borderTopColor": "rgb(29, 37, 68)",
+      "borderBottomColor": "rgb(29, 37, 68)",
+      "display": "inline",
+      "height": "1280px",
+      "minHeight": "0px",
+      "rect": {
+        "w": 1030,
+        "h": 1280,
+        "y": 917
+      },
+      "luminance": 0
+    },
+    {
+      "label": "footer",
+      "selector": "footer",
+      "tag": "FOOTER",
+      "className": "",
+      "text": "",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 37, 68)",
+      "fontFamily": "Montserrat, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "width": "498px",
+      "maxWidth": "none",
+      "margin": "20px 30px",
+      "padding": "0px",
+      "borderTopColor": "rgb(29, 37, 68)",
+      "borderBottomColor": "rgb(29, 37, 68)",
+      "display": "block",
+      "height": "42px",
+      "minHeight": "0px",
+      "rect": {
+        "w": 498,
+        "h": 42,
+        "y": 950
+      },
+      "luminance": 0
+    }
+  ],
+  "container": [
+    {
+      "tag": "DIV",
+      "class": "container-fluid wrap",
+      "width": "1280px",
+      "maxWidth": "1280px",
+      "margin": "0px 310px",
+      "padding": "0px 20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rectW": 1280,
+      "pctOfViewport": 67
+    },
+    {
+      "tag": "ARTICLE",
+      "class": "card-horizontal",
+      "width": "1029.98px",
+      "maxWidth": "none",
+      "margin": "20px 0px",
+      "padding": "30px",
+      "bg": "rgb(255, 255, 255)",
+      "rectW": 1030,
+      "pctOfViewport": 54
+    },
+    {
+      "tag": "BODY",
+      "class": "",
+      "width": "1920px",
+      "maxWidth": "none",
+      "margin": "0px",
+      "padding": "0px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rectW": 1920,
+      "pctOfViewport": 100
+    }
+  ],
+  "domOrder": [
+    {
+      "name": "charts",
+      "y": 0
+    },
+    {
+      "name": "header",
+      "y": 109
+    },
+    {
+      "name": "breadcrumb",
+      "y": 367
+    },
+    {
+      "name": "h1",
+      "y": 552
+    },
+    {
+      "name": "footer",
+      "y": 950
+    }
+  ],
+  "darkHits": [
+    {
+      "tag": "DIV",
+      "class": "",
+      "bg": "rgb(0, 8, 38)",
+      "L": 0.003,
+      "w": 1920,
+      "h": 62
+    },
+    {
+      "tag": "A",
+      "class": "homebtn ativo",
+      "bg": "rgb(239, 51, 86)",
+      "L": 0.214,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "tag": "LABEL",
+      "class": "bt bt-rosa mb05",
+      "bg": "rgb(239, 51, 86)",
+      "L": 0.214,
+      "w": 160,
+      "h": 42
+    },
+    {
+      "tag": "FOOTER",
+      "class": "footer container-fluid",
+      "bg": "rgb(29, 37, 68)",
+      "L": 0.02,
+      "w": 1920,
+      "h": 467
+    }
+  ],
+  "url": "https://pcdas.icict.fiocruz.br/conjunto-de-dados/sistema-de-informacao-sobre-nascidos-vivos/analise-visual/"
+}
