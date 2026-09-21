@@ -177,11 +177,22 @@ $home = home_url('/');
     </section>
 
     <section class="dsn-kpis" aria-label="Indicadores">
-      <div class="dsn-kpis__grid">
-        <div class="dsn-kpis__placeholder">KPI 1</div>
-        <div class="dsn-kpis__placeholder">KPI 2</div>
-        <div class="dsn-kpis__placeholder">KPI 3</div>
+      <div class="dsn-kpis__head">
+        <h2 class="dsn-kpis__heading">Indicadores principais</h2>
+        <p class="dsn-kpis__lead">Resumo do período selecionado, com variação em relação ao ano anterior.</p>
       </div>
+      <?php
+      $dsn_kpis = $dsn_kpis ?? [];
+      if ($dsn_kpis !== []) {
+          echo DSN_KPI::render_grid($dsn_kpis);
+      } else {
+          echo '<div class="dsn-kpis__grid">';
+          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
+          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
+          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
+          echo '</div>';
+      }
+      ?>
     </section>
 
     <section class="dsn-charts" aria-label="Gráficos">

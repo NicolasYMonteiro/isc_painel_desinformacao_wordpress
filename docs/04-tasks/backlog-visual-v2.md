@@ -46,10 +46,10 @@
 - **TEST-V05:** **pass** (`v05-titulo-filtros-verify.json`)
 
 ### TASK-V06 — Cards KPI claros
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** cards brancos, borda border, valor primary 40px, Δ success/danger; grid ≥3 col desktop
-- **TEST-V06:** screenshots 1280/1920/375
+- **DoD:** cards brancos, borda border, valor primary 40px, Δ success/danger; grid ≥3 col desktop; labels amigáveis
+- **TEST-V06:** **pass** (`v06-kpis-verify.json` — 1280/1920/375)
 
 ### TASK-V07 — Wrapper de gráficos
 - **Status:** Pending

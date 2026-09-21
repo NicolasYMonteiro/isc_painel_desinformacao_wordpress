@@ -1,0 +1,64 @@
+{
+  "test": "TEST-V06",
+  "count": 3,
+  "desktopCols": 3,
+  "cards": [
+    {
+      "label": "Total de menções",
+      "value": "9.853",
+      "delta": "↓ 8,9% em relação ao ano anterior",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "24px",
+      "valueSize": "40px",
+      "valueColor": "rgb(19, 81, 180)",
+      "valueWeight": "700",
+      "labelSize": "14px",
+      "labelColor": "rgb(85, 85, 85)",
+      "hasUp": false,
+      "hasDown": true
+    },
+    {
+      "label": "Alcance estimado",
+      "value": "4.329.203",
+      "delta": "↓ 10,2% em relação ao ano anterior",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "24px",
+      "valueSize": "40px",
+      "valueColor": "rgb(19, 81, 180)",
+      "valueWeight": "700",
+      "labelSize": "14px",
+      "labelColor": "rgb(85, 85, 85)",
+      "hasUp": false,
+      "hasDown": true
+    },
+    {
+      "label": "Temas em destaque",
+      "value": "15",
+      "delta": "↑ 0,0% em relação ao ano anterior",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "24px",
+      "valueSize": "40px",
+      "valueColor": "rgb(19, 81, 180)",
+      "valueWeight": "700",
+      "labelSize": "14px",
+      "labelColor": "rgb(85, 85, 85)",
+      "hasUp": true,
+      "hasDown": false
+    }
+  ],
+  "styleOk": true,
+  "jargonHits": [],
+  "shots": {
+    "375": "docs/08-visual/assets/v06-kpis-375.png",
+    "1280": "docs/08-visual/assets/v06-kpis-1280.png",
+    "1920": "docs/08-visual/assets/v06-kpis-1920.png"
+  },
+  "context": "docs/08-visual/assets/v06-kpis-contexto-1280.png",
+  "pass": true
+}

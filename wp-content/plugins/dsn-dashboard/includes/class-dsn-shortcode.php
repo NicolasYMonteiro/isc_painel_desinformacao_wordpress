@@ -42,15 +42,48 @@ final class DSN_Shortcode
             $dsn_page = 'plataforma';
             $dsn_title = 'Menções por plataforma';
             $dsn_subtitle = 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.';
+            $kpi_file = 'data/kpis-global-plataforma.json';
         } else {
             $dsn_page = 'tema';
             $dsn_title = 'Menções por tema';
             $dsn_subtitle = 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.';
+            $kpi_file = 'data/kpis-global-tema.json';
         }
+
+        $json = DSN_KPI::load_json($kpi_file);
+        $raw = $json['kpis'] ?? self::fallback_kpis();
+        $dsn_kpis = self::friendly_kpis(array_slice($raw, 0, 3));
 
         ob_start();
         include DSN_DASH_PATH . 'templates/page-dashboard.php';
         return (string) ob_get_clean();
+    }
+
+    /**
+     * Labels amigáveis para o layout institucional (V06 / glossário).
+     *
+     * @param array<int, array<string, mixed>> $kpis
+     * @return array<int, array<string, mixed>>
+     */
+    private static function friendly_kpis(array $kpis): array
+    {
+        $map = [
+            'kpi-events' => 'Total de menções',
+            'kpi-engagement' => 'Alcance estimado',
+            'kpi-themes' => 'Temas em destaque',
+            'kpi-share' => 'Participação no total',
+            'kpi-leader' => 'Participação da plataforma líder',
+        ];
+        $out = [];
+        foreach ($kpis as $kpi) {
+            $id = (string) ($kpi['id'] ?? '');
+            if (isset($map[$id])) {
+                $kpi['label'] = $map[$id];
+            }
+            $kpi['period_label'] = 'em relação ao ano anterior';
+            $out[] = $kpi;
+        }
+        return $out;
     }
 
     /** Shell legado (mosaico dark / Swiper) — mantido para regressão até V13. */
