@@ -153,7 +153,62 @@ Caminho alternativo quase tão longo (Shiny):
 - [x] Ordem topológica documentada
 - [x] Caminho crítico identificado
 - [x] Onda mosaico TASK-008b..010b ligada ao DAG
+- [x] Onda visual v2 TASK-V01..V16 documentada (ver secção abaixo)
+
+---
+
+## Onda visual v2 (TASK-V01 … TASK-V16)
+
+| Campo | Valor |
+|-------|-------|
+| Prompt | [`docs/prompts/Refatoração Visual Fiel ao Layout Institucional.md`](../prompts/Refatoração%20Visual%20Fiel%20ao%20Layout%20Institucional.md) |
+| Backlog | [`backlog-visual-v2.md`](./backlog-visual-v2.md) |
+| Plano | [`docs/08-visual/03-plano-refatoracao-visual.md`](../08-visual/03-plano-refatoracao-visual.md) |
+| Branch | `feature/visual-refactor-v2` |
+| Deliverable | DEL-VISUAL-v2 |
+
+```mermaid
+flowchart TD
+  V01[TASK-V01 Auditoria] --> V02[TASK-V02 Tokens]
+  V02 --> V03[TASK-V03 Esqueleto]
+  V03 --> V04[TASK-V04 Header]
+  V03 --> V05[TASK-V05 Titulo+Filtros]
+  V03 --> V06[TASK-V06 KPIs]
+  V03 --> V07[TASK-V07 Chart wrapper]
+  V03 --> V08[TASK-V08 Carrossel]
+  V03 --> V09[TASK-V09 Footer]
+  V07 --> V10[TASK-V10 Kibana claro]
+  V07 --> V11[TASK-V11 R claro]
+  V10 --> V12[TASK-V12 Homogeneizacao]
+  V11 --> V12
+  V04 --> V13
+  V05 --> V13
+  V06 --> V13
+  V08 --> V13
+  V09 --> V13
+  V12 --> V13[TASK-V13 Mosaico vertical]
+  V13 --> V14[TASK-V14 Largura 80/100]
+  V14 --> V15[TASK-V15 Auditoria textos]
+  V15 --> V16[TASK-V16 Validacao final]
+```
+
+**Gates:** uma fase por vez; commit `[TASK-Vnn]`; aguardar `ok, avance`.
+
+### Ordem topológica visual
+
+```
+V01 → V02 → V03
+V03 → V04 ∥ V05 ∥ V06 ∥ V07 ∥ V08 ∥ V09
+V07 → V10 ∥ V11 → V12
+V04..V09 + V12 → V13 → V14 → V15 → V16
+```
+
+### Caminho crítico visual
+
+`V01 → V02 → V03 → V07 → V10 → V12 → V13 → V14 → V15 → V16`
+
+---
 
 ## Próximo passo
 
-Após aprovação dos docs de mosaico: **TASK-008b** (shell CSS Grid).
+Gate **TASK-V03** (esqueleto) → após `ok, avance`: **TASK-V04** (header + breadcrumb).
