@@ -76,10 +76,10 @@
 - **TEST-V10:** **pass** (`v10-kibana-theme-verify.json` + screenshots)
 
 ### TASK-V11 — Gráficos R claros ⚠️
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V07
 - **DoD:** `scripts/visual/theme_dsn.R`; labs + valores; sem theme_gray/dark
-- **TEST-V11:** 3 gráficos R documentados
+- **TEST-V11:** **pass** (`v11-r-charts-verify.json` + collage R+Kibana)
 
 ### TASK-V12 — Homogeneização ES ↔ R
 - **Status:** Pending

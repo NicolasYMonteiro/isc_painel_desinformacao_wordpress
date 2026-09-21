@@ -13,7 +13,7 @@ US-005,US,Explorar slides Por Plataforma,TASK-010b,TEST-023b,docs/03-architectur
 TEST-022b,TEST,Mosaico pagina Tema,TASK-009b,TEST-022b,docs/04-tasks/backlog-tecnico.md,Checklist T1-T4,done
 TEST-023b,TEST,Mosaico pagina Plataforma,TASK-010b,TEST-023b,docs/04-tasks/backlog-tecnico.md,Checklist P1-P4,done
 RNF-005,RNF,Homogeneidade visual tokens claros,TASK-V02;TASK-V15,TEST-V02;TEST-V15,docs/08-visual/01-design-tokens.md,design-tokens.css tema light,in_progress
-RNF-007,RNF,Legibilidade graficos titulo eixos valores,TASK-V07;TASK-V10;TASK-V11,TEST-V10;TEST-V11,docs/08-visual/03-plano-refatoracao-visual.md,graficos claros ES+R,pending
+RNF-007,RNF,Legibilidade graficos titulo eixos valores,TASK-V07;TASK-V10;TASK-V11,TEST-V10;TEST-V11,docs/08-visual/03-plano-refatoracao-visual.md,graficos claros ES+R,in_progress
 RF-007,RF,Layout institucional PCDaS blocos verticais,TASK-V03;TASK-V04;TASK-V09,TEST-V03;TEST-V04,docs/08-visual/03-plano-refatoracao-visual.md,header ate footer,in_progress
 RNF-VIS-WIDTH,RNF,Largura painel 80/100,TASK-V02;TASK-V14,TEST-V02;TEST-V14,docs/08-visual/01-design-tokens.md,.dsn-container,in_progress
 TASK-V01,TASK,Auditoria referencia PCDaS,TASK-V01,TEST-V01,docs/08-visual/00-auditoria-referencia.md,5 causas raiz,done
@@ -26,7 +26,7 @@ TASK-V07,TASK,Chart wrapper casca,TASK-V07,TEST-V07,docs/04-tasks/backlog-visual
 TASK-V08,TASK,Carrossel institucional,TASK-V08,TEST-V08,docs/04-tasks/backlog-visual-v2.md,setas 40px Swiper,done
 TASK-V09,TASK,Footer institucional,TASK-V09,TEST-V09,docs/04-tasks/backlog-visual-v2.md,full-bleed primary links,done
 TASK-V10,TASK,Kibana tema claro,TASK-V10,TEST-V10,scripts/visual/kibana-theme.md,iframe fundo branco,done
-TASK-V11,TASK,Graficos R claros,TASK-V11,TEST-V11,scripts/visual/theme_dsn.R,labs+valores,pending
+TASK-V11,TASK,Graficos R claros,TASK-V11,TEST-V11,scripts/visual/theme_dsn.R,labs+valores,done
 TASK-V12,TASK,Homogeneizacao ES-R,TASK-V12,TEST-V12,docs/08-visual/03-plano-refatoracao-visual.md,teste cego,pending
 TASK-V13,TASK,Mosaico slides layout vertical,TASK-V13,TEST-V13,docs/04-tasks/backlog-visual-v2.md,KPI+barra+linha 100vh,pending
 TASK-V14,TASK,Largura responsiva,TASK-V14,TEST-V14,docs/04-tasks/backlog-visual-v2.md,80/100 multi-viewport,pending

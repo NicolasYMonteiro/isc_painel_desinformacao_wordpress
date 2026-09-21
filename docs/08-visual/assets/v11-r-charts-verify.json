@@ -1,0 +1,34 @@
+{
+  "test": "TEST-V11",
+  "plotCount": 3,
+  "plotCountOk": true,
+  "body": "rgb(255, 255, 255)",
+  "bodyWhite": true,
+  "noGrayTheme": true,
+  "hasLabs": true,
+  "plots": [
+    {
+      "id": "plot_platform",
+      "hasPlot": true,
+      "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    },
+    {
+      "id": "plot_yearly",
+      "hasPlot": true,
+      "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    },
+    {
+      "id": "plot_theme",
+      "hasPlot": true,
+      "imgSrc": "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    }
+  ],
+  "textSample": "Visualizações R — painel de desinformação Gráficos ggplot2 com tema claro DSGov (dados fictícios).",
+  "pass": true,
+  "artifacts": {
+    "rCharts": "docs/08-visual/assets/v11-r-charts-1280.png",
+    "kibana": "docs/08-visual/assets/v11-kibana-ref-900.png",
+    "collage": "docs/08-visual/assets/v11-r-and-kibana-1280.png",
+    "theme": "scripts/visual/theme_dsn.R"
+  }
+}
