@@ -1,14 +1,14 @@
 <?php
 /**
  * Template parcial — layout institucional vertical (TASK-V03).
- * Estrutura canônica: header → breadcrumb → title → filters → kpis → charts → footer
+ * Estrutura: header → title → filters → kpis → charts → footer
+ * (breadcrumb removido por feedback do cliente)
  * Todos os blocos dentro de `.dsn-container` (80% / 100%).
  *
  * Variáveis esperadas (escopo include):
  * @var string $dsn_page           'tema'|'plataforma'
  * @var string $dsn_title
  * @var string $dsn_subtitle
- * @var string $dsn_breadcrumb
  *
  * Zero estilo inline. Cores só via design-tokens + dashboard.css.
  */
@@ -19,7 +19,6 @@ if (!defined('ABSPATH')) {
 $dsn_page = $dsn_page ?? 'tema';
 $dsn_title = $dsn_title ?? 'Painel de desinformação';
 $dsn_subtitle = $dsn_subtitle ?? 'Visão geral das menções por tema e plataforma.';
-$dsn_breadcrumb = $dsn_breadcrumb ?? 'Início / Por Tema / Visão geral';
 ?>
 <div class="dsn-dashboard dsn-dashboard--institutional"
      data-dsn-theme="light"
@@ -39,10 +38,6 @@ $dsn_breadcrumb = $dsn_breadcrumb ?? 'Início / Por Tema / Visão geral';
         </nav>
       </div>
     </header>
-
-    <nav class="dsn-breadcrumb" aria-label="Você está em">
-      <p class="dsn-breadcrumb__text"><?php echo esc_html($dsn_breadcrumb); ?></p>
-    </nav>
 
     <section class="dsn-title">
       <h1 class="dsn-title__heading"><?php echo esc_html($dsn_title); ?></h1>

@@ -1,6 +1,7 @@
 /**
  * DSN-DASH — Layout institucional (TASK-V03 esqueleto)
- * Apenas faixas/estrutura. Zero tema escuro. Cores só via tokens.
+ * Feedback gate V03: padding interno nas seções; sem breadcrumb;
+ * footer = primary (mesmo azul claro do header).
  */
 
 .dsn-dashboard--institutional {
@@ -12,11 +13,30 @@
   padding: 0 0 24px;
 }
 
+/* Container: só largura 80/100 — padding fica DENTRO de cada faixa */
+.dsn-dashboard--institutional .dsn-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dsn-dashboard--institutional .dsn-header,
+.dsn-dashboard--institutional .dsn-title,
+.dsn-dashboard--institutional .dsn-filters,
+.dsn-dashboard--institutional .dsn-kpis,
+.dsn-dashboard--institutional .dsn-charts,
+.dsn-dashboard--institutional .dsn-footer {
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+
 /* —— Header (faixa primary) —— */
 .dsn-header {
   background: var(--dsn-primary);
   color: #ffffff;
   min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .dsn-header__inner {
@@ -24,8 +44,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--dsn-gap);
-  min-height: 64px;
-  padding: 8px 0;
+  min-height: 48px;
 }
 
 .dsn-header__brand {
@@ -52,28 +71,17 @@
 .dsn-header__link.is-active,
 .dsn-header__link:hover,
 .dsn-header__link:focus-visible {
-  background: var(--dsn-primary-dark);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
   outline: 2px solid #ffffff;
   outline-offset: 2px;
-}
-
-/* —— Breadcrumb —— */
-.dsn-breadcrumb {
-  background: var(--dsn-bg-alt);
-  border-bottom: 1px solid var(--dsn-border);
-  padding: 10px 0;
-}
-
-.dsn-breadcrumb__text {
-  margin: 0;
-  color: var(--dsn-text-soft);
-  font-size: var(--dsn-font-size-small);
 }
 
 /* —— Título —— */
 .dsn-title {
   background: var(--dsn-bg);
-  padding: 24px 0 8px;
+  padding-top: 28px;
+  padding-bottom: 12px;
 }
 
 .dsn-title__heading {
@@ -96,7 +104,8 @@
   background: var(--dsn-bg);
   border-top: 1px solid var(--dsn-border);
   border-bottom: 1px solid var(--dsn-border);
-  padding: 16px 0;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .dsn-filters__row {
@@ -147,7 +156,8 @@
 /* —— KPIs (placeholders V03) —— */
 .dsn-kpis {
   background: var(--dsn-bg);
-  padding: 24px 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 
 .dsn-kpis__grid {
@@ -171,7 +181,8 @@
 /* —— Charts (placeholders V03) —— */
 .dsn-charts {
   background: var(--dsn-bg-alt);
-  padding: 24px 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 
 .dsn-charts__grid {
@@ -192,12 +203,13 @@
   font-size: var(--dsn-font-size-small);
 }
 
-/* —— Footer (única faixa escura permitida) —— */
+/* —— Footer (mesmo azul claro do header) —— */
 .dsn-footer {
-  background: var(--dsn-primary-dark);
+  background: var(--dsn-primary);
   color: #ffffff;
-  padding: 20px 0;
-  margin-top: 8px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  margin-top: 0;
 }
 
 .dsn-footer__text {
@@ -207,6 +219,16 @@
 }
 
 @media (max-width: 1023px) {
+  .dsn-dashboard--institutional .dsn-header,
+  .dsn-dashboard--institutional .dsn-title,
+  .dsn-dashboard--institutional .dsn-filters,
+  .dsn-dashboard--institutional .dsn-kpis,
+  .dsn-dashboard--institutional .dsn-charts,
+  .dsn-dashboard--institutional .dsn-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .dsn-kpis__grid,
   .dsn-charts__grid {
     grid-template-columns: 1fr;
@@ -242,7 +264,6 @@ body.dsn-institutional #wpadminbar {
   display: none !important;
 }
 
-/* Quebrar coluna estreita do tema (Twenty Twenty-Five) para o 80% valer vs viewport */
 body.dsn-institutional .wp-site-blocks,
 body.dsn-institutional .entry-content,
 body.dsn-institutional .wp-block-post-content,

@@ -1,6 +1,13 @@
 {
   "test": "TEST-V03",
   "sectionsOk": true,
+  "breadcrumbGone": true,
+  "headerFooterSameBlue": true,
+  "sectionPadding": {
+    "left": "32px",
+    "right": "32px",
+    "ok": true
+  },
   "darkHitsNonFooter": 0,
   "inlineStyles": 0,
   "containerPct1280": 80,
@@ -14,10 +21,6 @@
         "ok": true
       },
       {
-        "sel": "nav.dsn-breadcrumb",
-        "ok": true
-      },
-      {
         "sel": "section.dsn-title",
         "ok": true
       },
@@ -36,6 +39,16 @@
       {
         "sel": "footer.dsn-footer",
         "ok": true
+      }
+    ],
+    "forbidden": [
+      {
+        "sel": "nav.dsn-breadcrumb",
+        "absent": true
+      },
+      {
+        "sel": ".dsn-breadcrumb",
+        "absent": true
       }
     ],
     "blocks": [
@@ -43,47 +56,48 @@
         "sel": "header.dsn-header",
         "bg": "rgb(19, 81, 180)",
         "lum": 0.09318593851537434,
-        "h": 80
-      },
-      {
-        "sel": "nav.dsn-breadcrumb",
-        "bg": "rgb(248, 248, 248)",
-        "lum": 0.938685728457888,
-        "h": 41
+        "h": 64
       },
       {
         "sel": "section.dsn-title",
         "bg": "rgb(255, 255, 255)",
         "lum": 1,
-        "h": 101
+        "h": 109
       },
       {
         "sel": "section.dsn-filters",
         "bg": "rgb(255, 255, 255)",
         "lum": 1,
-        "h": 122
+        "h": 130
       },
       {
         "sel": "section.dsn-kpis",
         "bg": "rgb(255, 255, 255)",
         "lum": 1,
-        "h": 146
+        "h": 154
       },
       {
         "sel": "section.dsn-charts",
         "bg": "rgb(248, 248, 248)",
         "lum": 0.938685728457888,
-        "h": 270
+        "h": 278
       },
       {
         "sel": "footer.dsn-footer",
-        "bg": "rgb(12, 50, 111)",
-        "lum": 0.0350706406023059,
+        "bg": "rgb(19, 81, 180)",
+        "lum": 0.09318593851537434,
         "h": 60
       }
     ],
     "darkHits": [],
     "inlineStyles": [],
+    "containerPaddingLeft": "0px",
+    "containerPaddingRight": "0px",
+    "sectionPaddingLeft": "32px",
+    "sectionPaddingRight": "32px",
+    "headerBg": "rgb(19, 81, 180)",
+    "footerBg": "rgb(19, 81, 180)",
+    "headerFooterSameBlue": true,
     "containerWidth": 1024,
     "viewportWidth": 1280,
     "containerPct": 80,

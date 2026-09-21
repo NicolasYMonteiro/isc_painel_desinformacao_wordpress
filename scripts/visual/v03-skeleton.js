@@ -9,13 +9,14 @@ const OUT = path.join(__dirname, '../../docs/08-visual/assets');
 const BASE = process.env.DSN_WP_URL || 'http://localhost:8080';
 const SECTIONS = [
   'header.dsn-header',
-  'nav.dsn-breadcrumb',
   'section.dsn-title',
   'section.dsn-filters',
   'section.dsn-kpis',
   'section.dsn-charts',
   'footer.dsn-footer',
 ];
+
+const FORBIDDEN = ['nav.dsn-breadcrumb', '.dsn-breadcrumb'];
 
 function luminance(cssColor) {
   if (!cssColor) return null;
@@ -27,7 +28,7 @@ function luminance(cssColor) {
 }
 
 async function measure(page) {
-  return page.evaluate((sels) => {
+  return page.evaluate(({ sels, forbiddenSels }) => {
     function lum(cssColor) {
       const m = cssColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
       if (!m) return null;
@@ -37,9 +38,15 @@ async function measure(page) {
     }
     const container = document.querySelector('.dsn-container');
     const dash = document.querySelector('.dsn-dashboard--institutional');
+    const header = document.querySelector('header.dsn-header');
+    const footer = document.querySelector('footer.dsn-footer');
     const present = sels.map((s) => ({
       sel: s,
       ok: !!document.querySelector(s),
+    }));
+    const forbidden = forbiddenSels.map((s) => ({
+      sel: s,
+      absent: !document.querySelector(s),
     }));
     const blocks = sels.map((s) => {
       const el = document.querySelector(s);
@@ -52,7 +59,6 @@ async function measure(page) {
         h: Math.round(el.getBoundingClientRect().height),
       };
     });
-    /* Escuros permitidos: footer, header, botão primary. Ignora transparente. */
     const darkHits = [];
     document.querySelectorAll('.dsn-dashboard--institutional *').forEach((n) => {
       const cs = getComputedStyle(n);
@@ -82,21 +88,34 @@ async function measure(page) {
     const inlineStyles = Array.from(
       document.querySelectorAll('.dsn-dashboard--institutional [style]')
     ).map((n) => ({ tag: n.tagName, style: n.getAttribute('style') }));
+    const title = document.querySelector('section.dsn-title');
+    const csContainer = container ? getComputedStyle(container) : null;
+    const csTitle = title ? getComputedStyle(title) : null;
+    const headerBg = header ? getComputedStyle(header).backgroundColor : null;
+    const footerBg = footer ? getComputedStyle(footer).backgroundColor : null;
     const cw = container ? container.getBoundingClientRect().width : 0;
     const vw = window.innerWidth;
     return {
       hasInstitutional: !!dash,
       theme: dash?.getAttribute('data-dsn-theme'),
       present,
+      forbidden,
       blocks,
       darkHits: darkHits.slice(0, 20),
       inlineStyles,
+      containerPaddingLeft: csContainer?.paddingLeft || null,
+      containerPaddingRight: csContainer?.paddingRight || null,
+      sectionPaddingLeft: csTitle?.paddingLeft || null,
+      sectionPaddingRight: csTitle?.paddingRight || null,
+      headerBg,
+      footerBg,
+      headerFooterSameBlue: headerBg && footerBg && headerBg === footerBg,
       containerWidth: Math.round(cw),
       viewportWidth: vw,
       containerPct: vw ? Math.round((cw / vw) * 1000) / 10 : null,
       bodyClass: document.body.className,
     };
-  }, SECTIONS);
+  }, { sels: SECTIONS, forbiddenSels: FORBIDDEN });
 }
 
 async function capture(page, url, stem, viewport) {
@@ -137,9 +156,20 @@ async function capture(page, url, stem, viewport) {
     { width: 1280, height: 720 }
   );
 
+  const padOk =
+    parseFloat(r1280.sectionPaddingLeft) >= 24 &&
+    parseFloat(r1280.sectionPaddingRight) >= 24;
+  const breadcrumbGone = (r1280.forbidden || []).every((f) => f.absent);
   const summary = {
     test: 'TEST-V03',
     sectionsOk: r1280.present.every((p) => p.ok),
+    breadcrumbGone,
+    headerFooterSameBlue: !!r1280.headerFooterSameBlue,
+    sectionPadding: {
+      left: r1280.sectionPaddingLeft,
+      right: r1280.sectionPaddingRight,
+      ok: padOk,
+    },
     darkHitsNonFooter: r1280.darkHits.length,
     inlineStyles: r1280.inlineStyles.length,
     containerPct1280: r1280.containerPct,
@@ -152,6 +182,9 @@ async function capture(page, url, stem, viewport) {
     },
     pass:
       r1280.present.every((p) => p.ok) &&
+      breadcrumbGone &&
+      !!r1280.headerFooterSameBlue &&
+      padOk &&
       r1280.darkHits.length === 0 &&
       r1280.inlineStyles.length === 0 &&
       r1280.containerPct >= 79 &&

@@ -29,11 +29,12 @@
 - **DoD:** `templates/page-dashboard.php` com header → breadcrumb → title → filters → kpis → charts → footer dentro de `.dsn-container`; `dashboard.css` só faixas tokenizadas; zero CSS escuro / zero inline; screenshot esqueleto
 - **TEST-V03:** DOM com as 7 seções; container 80%@1280 / 100%@375; darkHits só header/footer/botão primary
 
-### TASK-V04 — Header + breadcrumb
+### TASK-V04 — Header (breadcrumb cancelado)
 - **Status:** Pending
 - **Depends-on:** V03
-- **DoD:** header 64–72px `#1351B4`; breadcrumb `#F8F8F8` / texto soft; screenshot lado a lado vs PCDaS
-- **TEST-V04:** altura/cores computadas
+- **DoD:** header 64–72px `#1351B4`; **sem** breadcrumb (feedback gate V03); screenshot lado a lado vs PCDaS (só header)
+- **TEST-V04:** altura/cores computadas; `.dsn-breadcrumb` ausente
+- **Nota:** breadcrumb removido do esqueleto por pedido do cliente na validação V03.
 
 ### TASK-V05 — Título + subtítulo + filtros
 - **Status:** Pending
@@ -62,8 +63,8 @@
 ### TASK-V09 — Footer institucional
 - **Status:** Pending
 - **Depends-on:** V03
-- **DoD:** faixa `--dsn-primary-dark`; texto claro discreto
-- **TEST-V09:** screenshot footer
+- **DoD:** faixa `--dsn-primary` (mesmo azul claro do header — feedback gate V03); texto claro discreto
+- **TEST-V09:** screenshot footer; headerBg === footerBg
 
 ### TASK-V10 — Kibana tema claro ⚠️
 - **Status:** Pending
