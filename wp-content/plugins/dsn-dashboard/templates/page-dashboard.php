@@ -1,16 +1,13 @@
 <?php
 /**
- * Template parcial — layout institucional vertical (TASK-V03).
- * Estrutura: header → title → filters → kpis → charts → footer
- * (breadcrumb removido por feedback do cliente)
- * Todos os blocos dentro de `.dsn-container` (80% / 100%).
+ * Template — página do painel com chrome institucional + shell do painel.
  *
- * Variáveis esperadas (escopo include):
- * @var string $dsn_page           'tema'|'plataforma'
- * @var string $dsn_title
- * @var string $dsn_subtitle
+ * Camadas:
+ * 1) .dsn-site-*  — header GERAL do projeto (inspirado em PCDaS; full-bleed)
+ * 2) .dsn-container — conteúdo 80%/100%
+ * 3) .dsn-panel-header — header DO PAINEL (eixos Por Tema / Por Plataforma)
  *
- * Zero estilo inline. Cores só via design-tokens + dashboard.css.
+ * Variáveis: $dsn_page, $dsn_title, $dsn_subtitle
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -19,36 +16,103 @@ if (!defined('ABSPATH')) {
 $dsn_page = $dsn_page ?? 'tema';
 $dsn_title = $dsn_title ?? 'Painel de desinformação';
 $dsn_subtitle = $dsn_subtitle ?? 'Visão geral das menções por tema e plataforma.';
+$home = home_url('/');
 ?>
 <div class="dsn-dashboard dsn-dashboard--institutional"
      data-dsn-theme="light"
      data-dsn-layout="institutional"
      data-page="<?php echo esc_attr($dsn_page); ?>">
 
-  <div class="dsn-container">
+  <!-- ===== HEADER INSTITUCIONAL DO PROJETO (site) ===== -->
+  <header class="dsn-site" role="banner">
 
-    <header class="dsn-header" role="banner">
-      <div class="dsn-header__inner">
-        <a class="dsn-header__brand" href="<?php echo esc_url(home_url('/por-tema/')); ?>">
-          <span class="dsn-header__logo" aria-hidden="true">
-            <svg class="dsn-header__logo-svg" viewBox="0 0 32 32" width="32" height="32" focusable="false">
-              <rect class="dsn-header__logo-bg" width="32" height="32" rx="4"/>
-              <path class="dsn-header__logo-mark" d="M8 22V10h4.2c2.4 0 3.9 1.2 3.9 3.1 0 1.3-.7 2.3-1.9 2.8L18 22h-3.2l-3.4-5.4H11V22H8zm3-8.2h1c1.1 0 1.7-.5 1.7-1.3S13.1 11 12 11H11v2.8z"/>
+    <div class="dsn-site-gov">
+      <div class="dsn-site-gov__inner">
+        <div class="dsn-site-gov__left">
+          <span class="dsn-site-gov__brand" aria-label="Brasil">Brasil</span>
+          <a class="dsn-site-gov__link" href="#">Acesso à informação</a>
+        </div>
+        <nav class="dsn-site-gov__right" aria-label="Serviços públicos">
+          <a class="dsn-site-gov__link" href="#">Participe</a>
+          <a class="dsn-site-gov__link" href="#">Serviços</a>
+          <a class="dsn-site-gov__link" href="#">Legislação</a>
+          <a class="dsn-site-gov__link" href="#">Canais</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="dsn-site-org">
+      <div class="dsn-site-org__inner">
+        <div class="dsn-site-org__left">
+          <span class="dsn-site-org__logo">ISC</span>
+          <a class="dsn-site-org__action" href="#">Fale conosco</a>
+        </div>
+        <p class="dsn-site-org__name">Instituto de Saúde Coletiva · Painel de Desinformação</p>
+      </div>
+    </div>
+
+    <div class="dsn-site-strip" aria-hidden="true">
+      <span class="dsn-site-strip__mark">DSN</span>
+    </div>
+
+    <div class="dsn-site-brand">
+      <div class="dsn-site-brand__inner">
+        <div class="dsn-site-brand__identity">
+          <span class="dsn-site-brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 56 56" width="56" height="56" focusable="false">
+              <circle cx="28" cy="28" r="26" class="dsn-site-brand__mark-ring"/>
+              <circle cx="18" cy="22" r="5" class="dsn-site-brand__mark-node"/>
+              <circle cx="38" cy="18" r="5" class="dsn-site-brand__mark-node"/>
+              <circle cx="36" cy="36" r="5" class="dsn-site-brand__mark-node"/>
+              <path class="dsn-site-brand__mark-link" d="M22 24l12-4M22 25l11 9M38 23l-1 8"/>
             </svg>
           </span>
-          <span class="dsn-header__brand-text">
-            <span class="dsn-header__name">DSN-DASH</span>
-            <span class="dsn-header__tagline">Painel de desinformação</span>
-          </span>
-        </a>
-        <nav class="dsn-header__nav" aria-label="Eixos do painel">
-          <a class="dsn-header__link<?php echo $dsn_page === 'tema' ? ' is-active' : ''; ?>"
+          <div class="dsn-site-brand__text">
+            <p class="dsn-site-brand__title">DSN-DASH</p>
+            <p class="dsn-site-brand__subtitle">Dashboard de análise descritiva da propagação de desinformação</p>
+          </div>
+        </div>
+        <p class="dsn-site-brand__badge" role="status">Dados fictícios — demonstração</p>
+      </div>
+    </div>
+
+    <nav class="dsn-site-nav" aria-label="Navegação do projeto">
+      <div class="dsn-site-nav__inner">
+        <ul class="dsn-site-nav__list">
+          <li><a class="dsn-site-nav__link" href="<?php echo esc_url($home); ?>">Início</a></li>
+          <li><a class="dsn-site-nav__link" href="#">Sobre</a></li>
+          <li><a class="dsn-site-nav__link" href="#">Metodologia</a></li>
+          <li><a class="dsn-site-nav__link is-active" href="<?php echo esc_url(home_url('/por-tema/')); ?>" aria-current="page">Painéis</a></li>
+          <li><a class="dsn-site-nav__link" href="#">Documentação</a></li>
+          <li><a class="dsn-site-nav__link" href="#">Publicações</a></li>
+          <li><a class="dsn-site-nav__link" href="#">Contato</a></li>
+        </ul>
+        <div class="dsn-site-nav__actions">
+          <a class="dsn-site-nav__btn dsn-site-nav__btn--ghost" href="#">Entrar</a>
+          <a class="dsn-site-nav__btn dsn-site-nav__btn--solid" href="#">Saiba mais</a>
+        </div>
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- ===== PAINEL (container 80/100) ===== -->
+  <div class="dsn-container">
+
+    <div class="dsn-panel-header" role="navigation" aria-label="Eixos do painel">
+      <div class="dsn-panel-header__inner">
+        <div class="dsn-panel-header__brand">
+          <span class="dsn-panel-header__eyebrow">Painel</span>
+          <span class="dsn-panel-header__name">DSN-DASH</span>
+        </div>
+        <nav class="dsn-panel-header__nav">
+          <a class="dsn-panel-header__link<?php echo $dsn_page === 'tema' ? ' is-active' : ''; ?>"
              href="<?php echo esc_url(home_url('/por-tema/')); ?>"<?php echo $dsn_page === 'tema' ? ' aria-current="page"' : ''; ?>>Por Tema</a>
-          <a class="dsn-header__link<?php echo $dsn_page === 'plataforma' ? ' is-active' : ''; ?>"
+          <a class="dsn-panel-header__link<?php echo $dsn_page === 'plataforma' ? ' is-active' : ''; ?>"
              href="<?php echo esc_url(home_url('/por-plataforma/')); ?>"<?php echo $dsn_page === 'plataforma' ? ' aria-current="page"' : ''; ?>>Por Plataforma</a>
         </nav>
       </div>
-    </header>
+    </div>
 
     <section class="dsn-title">
       <h1 class="dsn-title__heading"><?php echo esc_html($dsn_title); ?></h1>

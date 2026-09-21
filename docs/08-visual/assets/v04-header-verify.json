@@ -1,27 +1,29 @@
 {
   "test": "TEST-V04",
-  "height": 72,
-  "heightOk": true,
-  "bg": "rgb(19, 81, 180)",
-  "isPrimary": true,
-  "hasLogo": true,
-  "hasBrand": true,
-  "hasNav": true,
-  "brandText": "DSN-DASH Painel de desinformação",
-  "navLinks": [
-    {
-      "text": "Por Tema",
-      "active": true
-    },
-    {
-      "text": "Por Plataforma",
-      "active": false
-    }
+  "dualHeader": true,
+  "layers": {
+    "gov": true,
+    "org": true,
+    "strip": true,
+    "brand": true,
+    "nav": true
+  },
+  "layersOk": true,
+  "siteHeight": 316,
+  "siteRichEnough": true,
+  "panelHeight": 56,
+  "panelBg": "rgb(19, 81, 180)",
+  "brandTitle": "DSN-DASH",
+  "panelLinks": [
+    "Por Tema",
+    "Por Plataforma"
   ],
   "breadcrumbAbsent": true,
   "artifacts": {
-    "header": "docs/08-visual/assets/v04-header-dsn-1280.png",
+    "site": "docs/08-visual/assets/v04-site-header-dsn-1280.png",
+    "panel": "docs/08-visual/assets/v04-panel-header-dsn-1280.png",
     "context": "docs/08-visual/assets/v04-header-contexto-1280.png",
+    "full": "docs/08-visual/assets/v04-pagina-topo-1280.png",
     "sideBySide": "docs/08-visual/assets/v04-header-lado-a-lado.png"
   },
   "pass": true

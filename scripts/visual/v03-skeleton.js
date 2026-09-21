@@ -8,7 +8,8 @@ const path = require('path');
 const OUT = path.join(__dirname, '../../docs/08-visual/assets');
 const BASE = process.env.DSN_WP_URL || 'http://localhost:8080';
 const SECTIONS = [
-  'header.dsn-header',
+  'header.dsn-site',
+  '.dsn-panel-header',
   'section.dsn-title',
   'section.dsn-filters',
   'section.dsn-kpis',
@@ -38,7 +39,7 @@ async function measure(page) {
     }
     const container = document.querySelector('.dsn-container');
     const dash = document.querySelector('.dsn-dashboard--institutional');
-    const header = document.querySelector('header.dsn-header');
+    const header = document.querySelector('.dsn-panel-header');
     const footer = document.querySelector('footer.dsn-footer');
     const present = sels.map((s) => ({
       sel: s,
@@ -71,10 +72,12 @@ async function measure(page) {
         const allowed =
           n.closest('.dsn-footer') ||
           n.classList.contains('dsn-footer') ||
-          n.closest('.dsn-header') ||
-          n.classList.contains('dsn-header') ||
+          n.closest('.dsn-site') ||
+          n.closest('.dsn-panel-header') ||
+          n.classList.contains('dsn-panel-header') ||
           n.classList.contains('dsn-filters__submit') ||
-          n.classList.contains('dsn-header__link');
+          n.classList.contains('dsn-panel-header__link') ||
+          n.classList.contains('dsn-site-nav__btn');
         if (!allowed) {
           darkHits.push({
             tag: n.tagName,

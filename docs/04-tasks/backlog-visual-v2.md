@@ -29,12 +29,15 @@
 - **DoD:** `templates/page-dashboard.php` com header → breadcrumb → title → filters → kpis → charts → footer dentro de `.dsn-container`; `dashboard.css` só faixas tokenizadas; zero CSS escuro / zero inline; screenshot esqueleto
 - **TEST-V03:** DOM com as 7 seções; container 80%@1280 / 100%@375; darkHits só header/footer/botão primary
 
-### TASK-V04 — Header (breadcrumb cancelado)
-- **Status:** Done
+### TASK-V04 — Header institucional do SITE + header do PAINEL
+- **Status:** Done (revisão pós-feedback)
 - **Depends-on:** V03
-- **DoD:** header 72px `#1351B4`; logo + nome + tagline; menu à direita; **sem** breadcrumb; screenshot lado a lado vs PCDaS
-- **TEST-V04:** altura 64–72; bg primary; `.dsn-breadcrumb` ausente — **pass** (`v04-header-verify.json`)
-- **Nota:** breadcrumb removido do esqueleto por pedido do cliente na validação V03.
+- **DoD:**
+  - **Site (geral):** camadas gov + org + faixa + brand hero + nav (inspirado PCDaS), full-bleed
+  - **Painel:** barra `.dsn-panel-header` primary com eixos Por Tema / Por Plataforma (dentro do container 80%)
+  - Sem breadcrumb; screenshot lado a lado
+- **TEST-V04:** dual header; ≥5 links site; painel 48–72px — **pass** (`v04-header-verify.json`)
+- **Nota:** feedback gate — a barra azul simples NÃO é o header do projeto; é só o chrome do painel.
 
 ### TASK-V05 — Título + subtítulo + filtros
 - **Status:** Pending

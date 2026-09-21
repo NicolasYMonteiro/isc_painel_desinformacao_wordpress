@@ -28,7 +28,7 @@
 | V01 | TASK-V01 | Auditoria referência + diagnóstico | **Done** | `00-auditoria-referencia.md`, `02-diff-*.md`, `assets/v01-*` | TEST-V01 |
 | V02 | TASK-V02 | Design tokens claros + `.dsn-container` | **Done** | `design-tokens.css`, `01-design-tokens.md`, `assets/v02-*` | TEST-V02 |
 | V03 | TASK-V03 | Esqueleto layout vertical em blocos | **Done** | `templates/page-dashboard.php`, `dashboard.css`, `assets/v03-*` | TEST-V03 |
-| V04 | TASK-V04 | Header (sem breadcrumb — feedback V03) | **Done** | logo + nome + menu; `assets/v04-*` | TEST-V04 |
+| V04 | TASK-V04 | Header SITE rico + header PAINEL | **Done** | `.dsn-site-*` + `.dsn-panel-header`; `v04-*` | TEST-V04 |
 | V05 | TASK-V05 | Título + subtítulo + filtros | Pending | labels amigáveis | TEST-V05 |
 | V06 | TASK-V06 | Cards KPI claros | Pending | grid KPI ≥3 col | TEST-V06 |
 | V07 | TASK-V07 | Wrapper de gráficos (casca) | Pending | `.dsn-chart-card`; **4–5** por bloco | TEST-V07 |

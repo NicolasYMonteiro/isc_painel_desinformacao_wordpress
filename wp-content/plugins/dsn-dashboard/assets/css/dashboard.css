@@ -1,7 +1,6 @@
 /**
- * DSN-DASH — Layout institucional (TASK-V03 esqueleto)
- * Feedback gate V03: padding interno nas seções; sem breadcrumb;
- * footer = primary (mesmo azul claro do header).
+ * DSN-DASH — Layout institucional
+ * V04: chrome do SITE (rico, estilo PCDaS) + header do PAINEL (barra primary).
  */
 
 .dsn-dashboard--institutional {
@@ -13,13 +12,12 @@
   padding: 0 0 24px;
 }
 
-/* Container: só largura 80/100 — padding fica DENTRO de cada faixa */
 .dsn-dashboard--institutional .dsn-container {
   padding-left: 0;
   padding-right: 0;
 }
 
-.dsn-dashboard--institutional .dsn-header,
+.dsn-dashboard--institutional .dsn-panel-header,
 .dsn-dashboard--institutional .dsn-title,
 .dsn-dashboard--institutional .dsn-filters,
 .dsn-dashboard--institutional .dsn-kpis,
@@ -30,20 +28,313 @@
   box-sizing: border-box;
 }
 
-/* —— Header institucional V04 (64–72px, logo + nome + menu) —— */
-.dsn-header {
+/* ========== SITE — header institucional geral ========== */
+.dsn-site {
+  width: 100%;
+  background: var(--dsn-bg);
+}
+
+.dsn-site-gov,
+.dsn-site-org,
+.dsn-site-strip,
+.dsn-site-brand,
+.dsn-site-nav {
+  width: 100%;
+}
+
+.dsn-site-gov__inner,
+.dsn-site-org__inner,
+.dsn-site-brand__inner,
+.dsn-site-nav__inner {
+  width: var(--dsn-container-width-desktop);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+/* Barra tipo gov.br */
+.dsn-site-gov {
+  background: var(--dsn-gov-bg);
+  border-bottom: 1px solid var(--dsn-border);
+  font-size: 12px;
+}
+
+.dsn-site-gov__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.dsn-site-gov__left,
+.dsn-site-gov__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dsn-site-gov__brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dsn-site-ink);
+}
+
+.dsn-site-gov__link {
+  color: var(--dsn-text-soft);
+  text-decoration: none;
+}
+
+.dsn-site-gov__link:hover,
+.dsn-site-gov__link:focus-visible {
+  color: var(--dsn-primary);
+  text-decoration: underline;
+}
+
+/* Barra da organização */
+.dsn-site-org {
+  background: var(--dsn-bg);
+  border-bottom: 1px solid var(--dsn-border);
+}
+
+.dsn-site-org__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.dsn-site-org__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dsn-site-org__logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--dsn-primary);
+}
+
+.dsn-site-org__action {
+  font-size: 13px;
+  color: var(--dsn-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.dsn-site-org__action:hover {
+  border-bottom-color: var(--dsn-primary);
+}
+
+.dsn-site-org__name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dsn-text-soft);
+  text-align: right;
+}
+
+/* Faixa accent (equivalente à faixa ICICT) */
+.dsn-site-strip {
   background: var(--dsn-primary);
-  color: #ffffff;
-  height: 72px;
-  min-height: 72px;
-  max-height: 72px;
-  padding-top: 0;
-  padding-bottom: 0;
+  min-height: 28px;
   display: flex;
   align-items: center;
 }
 
-.dsn-header__inner {
+.dsn-site-strip__mark {
+  width: var(--dsn-container-width-desktop);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Hero de marca do projeto */
+.dsn-site-brand {
+  background:
+    radial-gradient(circle at 88% 40%, rgba(255, 205, 7, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 55%, rgba(255, 205, 7, 0.28) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 85% 70%, rgba(255, 205, 7, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 95% 25%, rgba(255, 255, 255, 0.12) 0 1px, transparent 2px),
+    linear-gradient(135deg, var(--dsn-site-navy) 0%, var(--dsn-primary) 72%, #1a66d1 100%);
+  color: #ffffff;
+  padding: 36px 0;
+}
+
+.dsn-site-brand__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dsn-site-brand__identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.dsn-site-brand__mark-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2;
+}
+
+.dsn-site-brand__mark-node {
+  fill: var(--dsn-accent);
+}
+
+.dsn-site-brand__mark-link {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2;
+}
+
+.dsn-site-brand__title {
+  margin: 0 0 6px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.dsn-site-brand__subtitle {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 16px;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+
+.dsn-site-brand__badge {
+  margin: 0;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Nav principal do projeto */
+.dsn-site-nav {
+  background: var(--dsn-site-ink);
+  color: #ffffff;
+}
+
+.dsn-site-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+}
+
+.dsn-site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dsn-site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 12px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+
+.dsn-site-nav__link:hover,
+.dsn-site-nav__link:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dsn-site-nav__link.is-active,
+.dsn-site-nav__link[aria-current="page"] {
+  color: #ffffff;
+  border-bottom-color: var(--dsn-accent);
+}
+
+.dsn-site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dsn-site-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--dsn-radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.dsn-site-nav__btn--ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+.dsn-site-nav__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dsn-site-nav__btn--solid {
+  color: #ffffff;
+  background: var(--dsn-primary);
+  border: 1px solid var(--dsn-primary);
+}
+
+.dsn-site-nav__btn--solid:hover {
+  background: var(--dsn-primary-dark);
+  border-color: var(--dsn-primary-dark);
+}
+
+/* ========== PAINEL — barra de eixos (não é o header do site) ========== */
+.dsn-panel-header {
+  background: var(--dsn-primary);
+  color: #ffffff;
+  height: 56px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+  border-radius: var(--dsn-radius) var(--dsn-radius) 0 0;
+}
+
+.dsn-panel-header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -52,111 +343,105 @@
   height: 100%;
 }
 
-.dsn-header__brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #ffffff;
-  text-decoration: none;
-  min-width: 0;
-}
-
-.dsn-header__brand:hover,
-.dsn-header__brand:focus-visible {
-  color: #ffffff;
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-  border-radius: var(--dsn-radius);
-}
-
-.dsn-header__logo {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.dsn-header__logo-svg {
-  display: block;
-  width: 32px;
-  height: 32px;
-}
-
-.dsn-header__logo-bg {
-  fill: #ffffff;
-}
-
-.dsn-header__logo-mark {
-  fill: var(--dsn-primary);
-}
-
-.dsn-header__brand-text {
+.dsn-panel-header__brand {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
 }
 
-.dsn-header__name {
-  margin: 0;
-  font-size: 18px;
+.dsn-panel-header__eyebrow {
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.dsn-panel-header__name {
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.1;
 }
 
-.dsn-header__tagline {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.2;
-  opacity: 0.9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dsn-header__nav {
+.dsn-panel-header__nav {
   display: flex;
   align-items: stretch;
-  gap: 4px;
   height: 100%;
+  gap: 2px;
 }
 
-.dsn-header__link {
+.dsn-panel-header__link {
   display: inline-flex;
   align-items: center;
+  padding: 0 16px;
   color: #ffffff;
   text-decoration: none;
-  padding: 0 14px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
   font-size: var(--dsn-font-size-small);
   font-weight: 600;
-  line-height: 1;
-  opacity: 0.92;
+  border-bottom: 3px solid transparent;
+  opacity: 0.9;
 }
 
-.dsn-header__link:hover,
-.dsn-header__link:focus-visible {
+.dsn-panel-header__link:hover,
+.dsn-panel-header__link:focus-visible {
   opacity: 1;
   background: rgba(255, 255, 255, 0.12);
   outline: none;
 }
 
-.dsn-header__link.is-active,
-.dsn-header__link[aria-current="page"] {
+.dsn-panel-header__link.is-active,
+.dsn-panel-header__link[aria-current="page"] {
   opacity: 1;
   border-bottom-color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 1023px) {
-  .dsn-header__tagline {
+  .dsn-site-gov__inner,
+  .dsn-site-org__inner,
+  .dsn-site-brand__inner,
+  .dsn-site-nav__inner,
+  .dsn-site-strip__mark {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dsn-site-org__name {
     display: none;
   }
 
-  .dsn-header__link {
-    padding: 0 10px;
-    font-size: 13px;
+  .dsn-site-brand {
+    padding: 24px 0;
+  }
+
+  .dsn-site-brand__title {
+    font-size: 28px;
+  }
+
+  .dsn-site-brand__subtitle {
+    font-size: 14px;
+  }
+
+  .dsn-site-brand__badge {
+    display: none;
+  }
+
+  .dsn-site-nav__inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+
+  .dsn-site-nav__actions {
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .dsn-site-nav__link {
+    padding: 10px 8px;
+    font-size: 11px;
   }
 }
 
@@ -307,7 +592,7 @@
 }
 
 @media (max-width: 1023px) {
-  .dsn-dashboard--institutional .dsn-header,
+  .dsn-dashboard--institutional .dsn-panel-header,
   .dsn-dashboard--institutional .dsn-title,
   .dsn-dashboard--institutional .dsn-filters,
   .dsn-dashboard--institutional .dsn-kpis,

@@ -13,8 +13,13 @@
 
   /* Paleta obrigatória */
   --dsn-primary: #1351b4;
-  --dsn-primary-dark: #0c326f; /* APENAS footer e hover de botão */
+  --dsn-primary-dark: #0c326f; /* footer, chrome site (nav/brand), hover botão */
   --dsn-accent: #ffcd07; /* destaques pontuais — nunca fundo de bloco grande */
+
+  /* Chrome institucional do site (camada acima do painel) */
+  --dsn-gov-bg: #f0f0f0;
+  --dsn-site-navy: #0c326f;
+  --dsn-site-ink: #1d2544;
 
   --dsn-bg: #ffffff;
   --dsn-bg-alt: #f8f8f8;
