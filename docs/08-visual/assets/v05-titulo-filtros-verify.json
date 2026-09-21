@@ -1,0 +1,40 @@
+{
+  "test": "TEST-V05",
+  "h1": {
+    "text": "Menções por tema",
+    "size": "32px",
+    "weight": "700",
+    "color": "rgb(51, 51, 51)",
+    "ok": true
+  },
+  "sub": {
+    "size": "16px",
+    "color": "rgb(85, 85, 85)",
+    "ok": true
+  },
+  "labels": [
+    "Tema",
+    "Plataforma",
+    "Ano",
+    "Estado"
+  ],
+  "labelsOk": true,
+  "select": {
+    "h": 40,
+    "border": "rgb(204, 204, 204)",
+    "radius": "4px",
+    "ok": true
+  },
+  "button": {
+    "h": 40,
+    "bg": "rgb(19, 81, 180)",
+    "ok": true
+  },
+  "jargonHits": [],
+  "artifacts": {
+    "crop": "docs/08-visual/assets/v05-titulo-filtros-1280.png",
+    "context": "docs/08-visual/assets/v05-titulo-filtros-contexto-1280.png",
+    "sideBySide": "docs/08-visual/assets/v05-titulo-filtros-lado-a-lado.png"
+  },
+  "pass": true
+}

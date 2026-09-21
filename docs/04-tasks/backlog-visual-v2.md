@@ -40,10 +40,10 @@
 - **Nota:** feedback gate — a barra azul simples NÃO é o header do projeto; é só o chrome do painel.
 
 ### TASK-V05 — Título + subtítulo + filtros
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** H1 32px / sub 16px; filtros linha (select 40px + botão primary); labels amigáveis
-- **TEST-V05:** screenshot + labels sem jargão
+- **DoD:** H1 32px/#333; sub 16px/#555; filtros linha (Tema/Plataforma/Ano/Estado); select 40px borda #CCC radius 4px; botão primary sólido
+- **TEST-V05:** **pass** (`v05-titulo-filtros-verify.json`)
 
 ### TASK-V06 — Cards KPI claros
 - **Status:** Pending

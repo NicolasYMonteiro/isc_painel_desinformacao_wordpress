@@ -29,7 +29,7 @@
 | V02 | TASK-V02 | Design tokens claros + `.dsn-container` | **Done** | `design-tokens.css`, `01-design-tokens.md`, `assets/v02-*` | TEST-V02 |
 | V03 | TASK-V03 | Esqueleto layout vertical em blocos | **Done** | `templates/page-dashboard.php`, `dashboard.css`, `assets/v03-*` | TEST-V03 |
 | V04 | TASK-V04 | Header SITE rico + header PAINEL | **Done** | `.dsn-site-*` + `.dsn-panel-header`; `v04-*` | TEST-V04 |
-| V05 | TASK-V05 | Título + subtítulo + filtros | Pending | labels amigáveis | TEST-V05 |
+| V05 | TASK-V05 | Título + subtítulo + filtros | **Done** | labels amigáveis; `assets/v05-*` | TEST-V05 |
 | V06 | TASK-V06 | Cards KPI claros | Pending | grid KPI ≥3 col | TEST-V06 |
 | V07 | TASK-V07 | Wrapper de gráficos (casca) | Pending | `.dsn-chart-card`; **4–5** por bloco | TEST-V07 |
 | V08 | TASK-V08 | Carrossel setas institucionais | Pending | Swiper restyle | TEST-V08 |
@@ -92,4 +92,4 @@ Ver checklist no prompt e em `04-relatorio-final.md` (a criar na V16).
 
 ## Próximo passo operacional
 
-**V04 Done.** Após `ok, avance` → **V05** (título + subtítulo + filtros).
+**V05 Done.** Após `ok, avance` → **V06** (cards KPI claros).

@@ -115,33 +115,65 @@ $home = home_url('/');
     </div>
 
     <section class="dsn-title">
+      <p class="dsn-title__kicker">Análise visual · dados fictícios</p>
       <h1 class="dsn-title__heading"><?php echo esc_html($dsn_title); ?></h1>
       <p class="dsn-title__sub"><?php echo esc_html($dsn_subtitle); ?></p>
+      <div class="dsn-title__meta">
+        <span class="dsn-title__meta-item"><strong>Organização</strong> DSN-DASH</span>
+        <span class="dsn-title__meta-item"><strong>Período</strong> 2021–2024</span>
+        <span class="dsn-title__meta-item"><strong>Eixo</strong> <?php echo $dsn_page === 'plataforma' ? 'Por plataforma' : 'Por tema'; ?></span>
+      </div>
     </section>
 
     <section class="dsn-filters" aria-label="Filtros">
+      <div class="dsn-filters__head">
+        <h2 class="dsn-filters__heading">Filtros</h2>
+        <p class="dsn-filters__lead">Refine a visão por tema, plataforma, ano e estado.</p>
+      </div>
       <div class="dsn-filters__row">
         <label class="dsn-filters__label">
           <span class="dsn-filters__label-text">Tema</span>
-          <select class="dsn-filters__select" disabled>
+          <select class="dsn-filters__select" name="tema" disabled aria-disabled="true">
             <option>Todos os temas</option>
+            <option>Eleição</option>
+            <option>Vacinas</option>
+            <option>Saúde</option>
           </select>
         </label>
         <label class="dsn-filters__label">
           <span class="dsn-filters__label-text">Plataforma</span>
-          <select class="dsn-filters__select" disabled>
+          <select class="dsn-filters__select" name="plataforma" disabled aria-disabled="true">
             <option>Todas as plataformas</option>
+            <option>WhatsApp</option>
+            <option>YouTube</option>
+            <option>Facebook</option>
           </select>
         </label>
         <label class="dsn-filters__label">
           <span class="dsn-filters__label-text">Ano</span>
-          <select class="dsn-filters__select" disabled>
+          <select class="dsn-filters__select" name="ano" disabled aria-disabled="true">
             <option>2021–2024</option>
+            <option>2024</option>
+            <option>2023</option>
+            <option>2022</option>
+            <option>2021</option>
           </select>
         </label>
-        <button type="button" class="dsn-filters__submit" disabled>Aplicar filtros</button>
+        <label class="dsn-filters__label">
+          <span class="dsn-filters__label-text">Estado</span>
+          <select class="dsn-filters__select" name="estado" disabled aria-disabled="true">
+            <option>Todos os estados</option>
+            <option>SP</option>
+            <option>RJ</option>
+            <option>MG</option>
+            <option>BA</option>
+          </select>
+        </label>
+        <div class="dsn-filters__actions">
+          <button type="button" class="dsn-filters__submit" disabled>Aplicar filtros</button>
+        </div>
       </div>
-      <p class="dsn-filters__hint">Filtros serão ativados nas próximas fases.</p>
+      <p class="dsn-filters__hint">Os filtros serão ligados aos dados nas próximas fases.</p>
     </section>
 
     <section class="dsn-kpis" aria-label="Indicadores">
