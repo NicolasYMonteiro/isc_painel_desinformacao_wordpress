@@ -270,8 +270,8 @@ def vega_line_monthly_spec(
             }
         },
     }
-    # Em séries mensais densas, rotula a cada N pontos para legibilidade.
-    label_step = 3 if width < 600 else 2
+    # Em painéis estreitos, menos rótulos para não sobrepor.
+    label_step = 6 if width < 600 else 3
     x_enc = {
         "field": "key_as_string",
         "type": "temporal",
@@ -281,6 +281,7 @@ def vega_line_monthly_spec(
         "field": "doc_count",
         "type": "quantitative",
         "axis": {"title": "Menções", "format": ",.0f", "grid": True},
+        # Folga no topo para os rótulos dos pontos
         "scale": {"nice": True, "zero": True},
     }
     spec = {
@@ -291,7 +292,7 @@ def vega_line_monthly_spec(
             "format": {"property": "aggregations.months.buckets"},
         },
         "transform": [{"window": [{"op": "row_number", "as": "_i"}]}],
-        **_plot_frame(width, height, left=56, bottom=52, right=16, top=28),
+        **_plot_frame(width, height, left=52, bottom=48, right=12, top=22),
         "encoding": {"x": x_enc, "y": y_enc},
         "layer": [
             {
@@ -603,6 +604,13 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
         },
         "aggs": {"cats": {"terms": {"field": "platform", "size": 4}}},
     }
+    # Dimensão do arco a partir do frame (evita rosca colapsada no painel estreito)
+    frame = _plot_frame(width, height, left=12, bottom=64, right=12, top=8)
+    side = min(frame["width"], frame["height"])
+    outer_r = max(40, int(side / 2.15))
+    inner_r = max(22, int(outer_r * 0.52))
+    label_r = int((inner_r + outer_r) / 2)
+
     theta = {
         "field": "doc_count",
         "type": "quantitative",
@@ -618,20 +626,27 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
         "transform": [
             {"joinaggregate": [{"op": "sum", "field": "doc_count", "as": "total"}]},
             {
-                "calculate": (
-                    "datum.key + ': ' + format(datum.doc_count, ',.0f') + "
-                    "' (' + format(datum.doc_count / datum.total, '.0%') + ')'"
-                ),
-                "as": "legend_label",
+                "calculate": "format(datum.doc_count / datum.total, '.0%')",
+                "as": "pct",
+            },
+            {
+                "calculate": "format(datum.doc_count, ',.0f') + ' (' + datum.pct + ')'",
+                "as": "value_pct",
             },
         ],
-        **_plot_frame(width, height, left=8, bottom=8, right=150, top=8),
+        **frame,
         "encoding": {
             "theta": theta,
             "color": {
-                "field": "legend_label",
+                "field": "key",
                 "type": "nominal",
-                "legend": {"title": "Plataforma", "labelLimit": 220},
+                "legend": {
+                    "title": "Plataforma",
+                    "orient": "bottom",
+                    "direction": "horizontal",
+                    "columns": 2,
+                    "labelLimit": 120,
+                },
             },
         },
         "layer": [
@@ -639,9 +654,9 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
                 "mark": {
                     "type": "arc",
                     "tooltip": True,
-                    "innerRadius": 52,
-                    "outerRadius": 95,
-                    "padAngle": 0.015,
+                    "innerRadius": inner_r,
+                    "outerRadius": outer_r,
+                    "padAngle": 0.02,
                 },
                 "encoding": {
                     "tooltip": [
@@ -652,23 +667,20 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
                             "title": "Menções",
                             "format": ",.0f",
                         },
+                        {"field": "pct", "type": "nominal", "title": "Share"},
                     ],
                 },
             },
             {
                 "mark": {
                     "type": "text",
-                    "radius": 74,
-                    "fontSize": 12,
+                    "radius": label_r,
+                    "fontSize": 11,
                     "fontWeight": 700,
                     "fill": "#FFFFFF",
                 },
                 "encoding": {
-                    "text": {
-                        "field": "doc_count",
-                        "type": "quantitative",
-                        "format": ",.0f",
-                    },
+                    "text": {"field": "value_pct", "type": "nominal"},
                 },
             },
         ],
@@ -704,7 +716,7 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
             }
         },
     }
-    label_step = 3 if width < 600 else 2
+    label_step = 6 if width < 600 else 3
     x_enc = {
         "field": "key_as_string",
         "type": "temporal",
@@ -724,7 +736,7 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
             "format": {"property": "aggregations.months.buckets"},
         },
         "transform": [{"window": [{"op": "row_number", "as": "_i"}]}],
-        **_plot_frame(width, height, left=56, bottom=52, right=16, top=28),
+        **_plot_frame(width, height, left=52, bottom=48, right=12, top=22),
         "encoding": {"x": x_enc, "y": y_enc},
         "layer": [
             {
@@ -889,7 +901,7 @@ def upsert_mosaic_pattern_c():
     upsert_vega_raw(
         "viz-mosaic-t1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma"),
+        vega_donut_platform_spec("Share por plataforma", width=360, height=260),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-t1",
@@ -986,7 +998,7 @@ def upsert_mosaic_pattern_c_plataforma():
     upsert_vega_raw(
         "viz-mosaic-p1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma"),
+        vega_donut_platform_spec("Share por plataforma", width=360, height=260),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-p1",
