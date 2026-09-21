@@ -42,10 +42,32 @@ def _vega_config() -> dict:
             "domainColor": VEGA_AXIS,
             "tickColor": VEGA_AXIS,
             "gridColor": VEGA_GRID,
+            "grid": True,
         },
         "title": {"color": VEGA_FG, "fontSize": 13},
         "legend": {"labelColor": VEGA_FG_SOFT, "titleColor": VEGA_FG},
+        "text": {"color": VEGA_FG, "fontSize": 11},
     }
+
+
+def _plot_frame(width: int, height: int, *, left: int = 88, bottom: int = 44, right: int = 16, top: int = 8) -> dict:
+    """autosize none + padding para eixos visíveis no painel Kibana (sem warning de fit)."""
+    return {
+        "autosize": "none",
+        "padding": {"left": left, "right": right, "top": top, "bottom": bottom},
+        "width": max(120, int(width) - left - right),
+        "height": max(80, int(height) - top - bottom),
+    }
+
+
+def _field_axis_title(field: str) -> str:
+    return {
+        "theme": "Tema",
+        "platform": "Plataforma",
+        "year": "Ano",
+        "uf": "UF",
+        "region": "Região",
+    }.get(field, field)
 
 
 def api(method: str, path: str, body: dict | None = None):
@@ -159,7 +181,7 @@ def vega_terms_spec(
     else:
         aggs = {"cats": {"terms": {"field": field, "size": size}}}
         x_field = "doc_count"
-        x_title = "Eventos"
+        x_title = "Menções"
 
     body: dict = {"size": 0, "aggs": aggs}
     use_context = theme_filter is None and platform_filter is None
@@ -176,6 +198,19 @@ def vega_terms_spec(
         url["%context%"] = True
         url["%timefield%"] = "timestamp"
 
+    y_enc = {
+        "field": "key",
+        "type": "nominal",
+        # Ordem do terms agg (doc_count desc); null evita warning de sort em layer
+        "sort": None,
+        "axis": {"title": _field_axis_title(field), "labelLimit": 140},
+    }
+    x_enc = {
+        "field": x_field,
+        "type": "quantitative",
+        "axis": {"title": x_title, "format": ",.0f", "grid": True},
+        "scale": {"nice": True},
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -183,29 +218,29 @@ def vega_terms_spec(
             "url": url,
             "format": {"property": "aggregations.cats.buckets"},
         },
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "bar", "tooltip": True, "cornerRadiusEnd": 2},
-        "encoding": {
-            "y": {
-                "field": "key",
-                "type": "nominal",
-                "sort": "-x",
-                "axis": {"title": None, "labelLimit": 160},
+        **_plot_frame(width, height, left=110, bottom=40, right=52),
+        "encoding": {"y": y_enc, "x": x_enc},
+        "layer": [
+            {
+                "mark": {"type": "bar", "tooltip": True, "cornerRadiusEnd": 2},
+                "encoding": {"color": {"value": VEGA_ACCENT}},
             },
-            "x": {
-                "field": x_field,
-                "type": "quantitative",
-                "axis": {"title": x_title},
+            {
+                "mark": {
+                    "type": "text",
+                    "align": "left",
+                    "baseline": "middle",
+                    "dx": 4,
+                    "color": VEGA_FG,
+                    "fontSize": 11,
+                    "fontWeight": 700,
+                },
+                "encoding": {
+                    "text": {"field": x_field, "type": "quantitative", "format": ",.0f"},
+                },
             },
-            "color": {"value": VEGA_ACCENT},
-        },
-        "config": {
-            "view": {"stroke": None},
-            "axis": {"labelFontSize": 12, "titleFontSize": 13},
-            "background": VEGA_BG,
-        },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 
@@ -235,6 +270,19 @@ def vega_line_monthly_spec(
             }
         },
     }
+    # Em séries mensais densas, rotula a cada N pontos para legibilidade.
+    label_step = 3 if width < 600 else 2
+    x_enc = {
+        "field": "key_as_string",
+        "type": "temporal",
+        "axis": {"title": "Mês", "format": "%b/%y", "labelAngle": -35, "grid": True},
+    }
+    y_enc = {
+        "field": "doc_count",
+        "type": "quantitative",
+        "axis": {"title": "Menções", "format": ",.0f", "grid": True},
+        "scale": {"nice": True, "zero": True},
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -242,27 +290,43 @@ def vega_line_monthly_spec(
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.months.buckets"},
         },
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "line", "point": True, "tooltip": True, "color": VEGA_ACCENT},
-        "encoding": {
-            "x": {
-                "field": "key_as_string",
-                "type": "temporal",
-                "axis": {"title": None, "format": "%b/%y"},
+        "transform": [{"window": [{"op": "row_number", "as": "_i"}]}],
+        **_plot_frame(width, height, left=56, bottom=52, right=16, top=28),
+        "encoding": {"x": x_enc, "y": y_enc},
+        "layer": [
+            {
+                "mark": {
+                    "type": "line",
+                    "point": {"filled": True, "size": 45},
+                    "tooltip": True,
+                    "color": VEGA_ACCENT,
+                },
             },
-            "y": {
-                "field": "doc_count",
-                "type": "quantitative",
-                "axis": {"title": "Eventos / mes"},
+            {
+                "transform": [
+                    {
+                        "filter": (
+                            f"datum.doc_count > 0 && datum._i % {label_step} === 1"
+                        )
+                    }
+                ],
+                "mark": {
+                    "type": "text",
+                    "dy": -10,
+                    "fontSize": 9,
+                    "fontWeight": 600,
+                    "color": VEGA_FG,
+                },
+                "encoding": {
+                    "text": {
+                        "field": "doc_count",
+                        "type": "quantitative",
+                        "format": ",.0f",
+                    },
+                },
             },
-        },
-        "config": {
-            "view": {"stroke": None},
-            "axis": {"labelFontSize": 11, "titleFontSize": 12},
-            "background": VEGA_BG,
-        },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 
@@ -279,6 +343,16 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
         },
     }
     # Flatten nested buckets into rows via Vega transform
+    x_enc = {
+        "field": "year",
+        "type": "ordinal",
+        "axis": {"title": "Ano"},
+    }
+    y_enc = {
+        "field": "key",
+        "type": "nominal",
+        "axis": {"title": "Tema"},
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -291,21 +365,33 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
             {"calculate": "datum['years.buckets'].key", "as": "year"},
             {"calculate": "datum['years.buckets'].doc_count", "as": "count"},
         ],
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "rect", "tooltip": True},
-        "encoding": {
-            "x": {"field": "year", "type": "ordinal", "title": "Ano"},
-            "y": {"field": "key", "type": "nominal", "title": None},
-            "color": {
-                "field": "count",
-                "type": "quantitative",
-                "scale": {"scheme": "blues"},
-                "legend": {"title": "N"},
+        **_plot_frame(width, height, left=90, bottom=28, right=70, top=8),
+        "encoding": {"x": x_enc, "y": y_enc},
+        "layer": [
+            {
+                "mark": {"type": "rect", "tooltip": True},
+                "encoding": {
+                    "color": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "scale": {"scheme": "blues"},
+                        "legend": {"title": "Menções"},
+                    },
+                },
             },
-        },
-        "config": {"view": {"stroke": None}, "background": VEGA_BG},
+            {
+                "mark": {
+                    "type": "text",
+                    "fontSize": 10,
+                    "fontWeight": 600,
+                    "color": VEGA_FG,
+                },
+                "encoding": {
+                    "text": {"field": "count", "type": "quantitative", "format": ",.0f"},
+                },
+            },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 
@@ -517,6 +603,11 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
         },
         "aggs": {"cats": {"terms": {"field": "platform", "size": 4}}},
     }
+    theta = {
+        "field": "doc_count",
+        "type": "quantitative",
+        "stack": True,
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -524,15 +615,64 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.cats.buckets"},
         },
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "arc", "tooltip": True, "innerRadius": 50},
+        "transform": [
+            {"joinaggregate": [{"op": "sum", "field": "doc_count", "as": "total"}]},
+            {
+                "calculate": (
+                    "datum.key + ': ' + format(datum.doc_count, ',.0f') + "
+                    "' (' + format(datum.doc_count / datum.total, '.0%') + ')'"
+                ),
+                "as": "legend_label",
+            },
+        ],
+        **_plot_frame(width, height, left=8, bottom=8, right=150, top=8),
         "encoding": {
-            "theta": {"field": "doc_count", "type": "quantitative"},
-            "color": {"field": "key", "type": "nominal", "legend": {"title": "Plataforma"}},
+            "theta": theta,
+            "color": {
+                "field": "legend_label",
+                "type": "nominal",
+                "legend": {"title": "Plataforma", "labelLimit": 220},
+            },
         },
-        "config": {"background": VEGA_BG, "view": {"stroke": None}},
+        "layer": [
+            {
+                "mark": {
+                    "type": "arc",
+                    "tooltip": True,
+                    "innerRadius": 52,
+                    "outerRadius": 95,
+                    "padAngle": 0.015,
+                },
+                "encoding": {
+                    "tooltip": [
+                        {"field": "key", "type": "nominal", "title": "Plataforma"},
+                        {
+                            "field": "doc_count",
+                            "type": "quantitative",
+                            "title": "Menções",
+                            "format": ",.0f",
+                        },
+                    ],
+                },
+            },
+            {
+                "mark": {
+                    "type": "text",
+                    "radius": 74,
+                    "fontSize": 12,
+                    "fontWeight": 700,
+                    "fill": "#FFFFFF",
+                },
+                "encoding": {
+                    "text": {
+                        "field": "doc_count",
+                        "type": "quantitative",
+                        "format": ",.0f",
+                    },
+                },
+            },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 
@@ -564,6 +704,18 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
             }
         },
     }
+    label_step = 3 if width < 600 else 2
+    x_enc = {
+        "field": "key_as_string",
+        "type": "temporal",
+        "axis": {"title": "Mês", "format": "%b/%y", "labelAngle": -35, "grid": True},
+    }
+    y_enc = {
+        "field": "doc_count",
+        "type": "quantitative",
+        "axis": {"title": "Menções", "format": ",.0f", "grid": True},
+        "scale": {"nice": True, "zero": True},
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -571,27 +723,43 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.months.buckets"},
         },
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "line", "point": True, "tooltip": True, "color": VEGA_ACCENT},
-        "encoding": {
-            "x": {
-                "field": "key_as_string",
-                "type": "temporal",
-                "axis": {"title": None, "format": "%b/%y"},
+        "transform": [{"window": [{"op": "row_number", "as": "_i"}]}],
+        **_plot_frame(width, height, left=56, bottom=52, right=16, top=28),
+        "encoding": {"x": x_enc, "y": y_enc},
+        "layer": [
+            {
+                "mark": {
+                    "type": "line",
+                    "point": {"filled": True, "size": 45},
+                    "tooltip": True,
+                    "color": VEGA_ACCENT,
+                },
             },
-            "y": {
-                "field": "doc_count",
-                "type": "quantitative",
-                "axis": {"title": "Eventos / mes"},
+            {
+                "transform": [
+                    {
+                        "filter": (
+                            f"datum.doc_count > 0 && datum._i % {label_step} === 1"
+                        )
+                    }
+                ],
+                "mark": {
+                    "type": "text",
+                    "dy": -10,
+                    "fontSize": 9,
+                    "fontWeight": 600,
+                    "color": VEGA_FG,
+                },
+                "encoding": {
+                    "text": {
+                        "field": "doc_count",
+                        "type": "quantitative",
+                        "format": ",.0f",
+                    },
+                },
             },
-        },
-        "config": {
-            "view": {"stroke": None},
-            "axis": {"labelFontSize": 11, "titleFontSize": 12},
-            "background": VEGA_BG,
-        },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 
@@ -632,6 +800,18 @@ return 'OUTRO';
             }
         },
     }
+    y_enc = {
+        "field": "key",
+        "type": "nominal",
+        "sort": None,
+        "axis": {"title": "Região"},
+    }
+    x_enc = {
+        "field": "doc_count",
+        "type": "quantitative",
+        "axis": {"title": "Menções", "format": ",.0f", "grid": True},
+        "scale": {"nice": True},
+    }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": title,
@@ -639,20 +819,33 @@ return 'OUTRO';
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.cats.buckets"},
         },
-        "autosize": "none",
-        "width": width,
-        "height": height,
-        "mark": {"type": "bar", "tooltip": True, "cornerRadiusEnd": 2},
-        "encoding": {
-            "y": {"field": "key", "type": "nominal", "sort": "-x", "axis": {"title": None}},
-            "x": {"field": "doc_count", "type": "quantitative", "axis": {"title": "Eventos"}},
-            "color": {"value": VEGA_ACCENT},
-        },
-        "config": {
-            "view": {"stroke": None},
-            "axis": {"labelFontSize": 12, "titleFontSize": 13},
-            "background": VEGA_BG,
-        },
+        **_plot_frame(width, height, left=56, bottom=40, right=52),
+        "encoding": {"y": y_enc, "x": x_enc},
+        "layer": [
+            {
+                "mark": {"type": "bar", "tooltip": True, "cornerRadiusEnd": 2},
+                "encoding": {"color": {"value": VEGA_ACCENT}},
+            },
+            {
+                "mark": {
+                    "type": "text",
+                    "align": "left",
+                    "baseline": "middle",
+                    "dx": 4,
+                    "color": VEGA_FG,
+                    "fontSize": 11,
+                    "fontWeight": 700,
+                },
+                "encoding": {
+                    "text": {
+                        "field": "doc_count",
+                        "type": "quantitative",
+                        "format": ",.0f",
+                    },
+                },
+            },
+        ],
+        "config": _vega_config(),
     }
     return json.dumps(spec)
 

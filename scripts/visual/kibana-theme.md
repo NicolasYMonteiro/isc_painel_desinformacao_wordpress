@@ -40,8 +40,10 @@ Fontes:
 
 Após mudar tokens: `py -3 scripts/seed/setup_kibana.py` (reescreve visualizations).
 
-## 4. Evidência
+## 5. Rótulos e eixos (legibilidade)
 
-- Screenshot: `docs/08-visual/assets/v10-kibana-embed-1280.png`
-- Gate JSON: `docs/08-visual/assets/v10-kibana-theme-verify.json`
-- Critério: fundo do embed ≈ `#FFFFFF` (sem painéis dark `#1e293b`)
+Todos os Vega usam `layer` com:
+- **Barras:** valor ao lado da barra + eixos `Tema/Plataforma/Região` × `Menções`
+- **Linhas:** valor nos pontos (amostrados em séries densas) + eixos `Mês` × `Menções`
+- **Rosca:** valor na fatia + rótulo `plataforma: N (p%)` fora do arco
+- **Heatmap:** valor na célula + eixos `Ano` × `Tema`
