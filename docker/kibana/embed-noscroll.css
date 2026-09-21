@@ -1,0 +1,29 @@
+/**
+ * Inject CSS into Kibana to kill panel/vega scrollbars (embed).
+ * Mounted via docker volume + kibana custom approach won't work on OSS easily;
+ * instead we append via API-side seed note. This file is applied by scripts/seed/inject_kibana_embed_css.py
+ * OR manually documented.
+ *
+ * Primary fix is plot sizes in setup_kibana.py — this is belt-and-suspenders.
+ */
+html.kbnBody,
+body.kbnBody,
+.dashboardViewport,
+.react-grid-layout,
+.embPanel,
+.embPanel__content,
+.vgaVis,
+.vgaVis__wrapper,
+.vega-embed,
+.euiPanel {
+  overflow: hidden !important;
+}
+
+/* hide scrollbars if any engine still paints them */
+.vgaVis__wrapper::-webkit-scrollbar,
+.embPanel__content::-webkit-scrollbar,
+body.kbnBody::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}

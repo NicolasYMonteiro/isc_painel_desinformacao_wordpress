@@ -60,15 +60,18 @@ def _plot_frame(
     bottom: int = 36,
     right: int = 16,
     top: int = 6,
+    min_width: int = 0,
+    min_height: int = 0,
 ) -> dict:
     """
-    Painéis medidos (embed 1280, com títulos de painel, h:20 → ~400px total):
-      half ≈ 640×400 | full ≈ 1280×400; chrome do título ~40px.
-    Plot+padding deve caber na área útil (~360px) para não escalar ↓.
+    Frame Vega com tamanho explícito (autosize:none).
+
+    min_width/min_height: piso opcional. Em mosaicos estreitos passe os
+    valores desejados sem piso alto — senão o plot estoura o painel e
+    aparece scroll em .vgaVis__wrapper.
     """
-    plot_w = max(int(width or 550), 520)
-    # Altura útil com título: ~360 → plot default 300
-    plot_h = max(int(height or 300), 280)
+    plot_w = max(int(width or 550), min_width)
+    plot_h = max(int(height or 300), min_height)
     return {
         "autosize": "none",
         "width": plot_w,
@@ -239,7 +242,7 @@ def vega_terms_spec(
             "url": url,
             "format": {"property": "aggregations.cats.buckets"},
         },
-        **_plot_frame(width, height, left=110, bottom=40, right=52),
+        **_plot_frame(width, height, left=100, bottom=36, right=40),
         "encoding": {"y": y_enc, "x": x_enc},
         "layer": [
             {
@@ -385,7 +388,7 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
             {"calculate": "datum['years.buckets'].key", "as": "year"},
             {"calculate": "datum['years.buckets'].doc_count", "as": "count"},
         ],
-        **_plot_frame(width, height, left=90, bottom=28, right=70, top=8),
+        **_plot_frame(width, height, left=58, bottom=28, right=24, top=8),
         "encoding": {"x": x_enc, "y": y_enc},
         "layer": [
             {
@@ -566,22 +569,26 @@ def upsert_multi_panel_dashboard(did: str, title: str, panels_spec: list[dict]):
 
 
 def upsert_mosaic_theme_pattern_a(theme: str, title_pt: str, slug: str):
-    """Padrão A — linha + barras plataforma + barras UF filtrados ao tema."""
+    """Padrão A — linha + barras plataforma + barras UF filtrados ao tema.
+
+    Grid total h≈30 (∼600px). Plots dimensionados à área útil do painel
+    (h×20 − ∼40px título) para evitar scroll em .vgaVis__wrapper.
+    """
     upsert_vega_visualization(
         f"viz-mosaic-{slug}-line",
         f"{title_pt} — serie mensal",
         line_monthly=True,
         theme_filter=theme,
-        width=880,
-        height=180,
+        width=900,
+        height=150,
     )
     upsert_vega_visualization(
         f"viz-mosaic-{slug}-platform",
         f"{title_pt} — por plataforma",
         "platform",
         theme_filter=theme,
-        width=420,
-        height=220,
+        width=400,
+        height=170,
         size=4,
     )
     upsert_vega_visualization(
@@ -589,17 +596,17 @@ def upsert_mosaic_theme_pattern_a(theme: str, title_pt: str, slug: str):
         f"{title_pt} — top UF",
         "uf",
         theme_filter=theme,
-        width=420,
-        height=220,
-        size=10,
+        width=400,
+        height=170,
+        size=8,
     )
     upsert_multi_panel_dashboard(
         f"dsn-mosaic-{slug}",
         f"DSN Mosaic {title_pt}",
         [
-            {"viz_id": f"viz-mosaic-{slug}-line", "x": 0, "y": 0, "w": 48, "h": 12},
-            {"viz_id": f"viz-mosaic-{slug}-platform", "x": 0, "y": 12, "w": 24, "h": 12},
-            {"viz_id": f"viz-mosaic-{slug}-uf", "x": 24, "y": 12, "w": 24, "h": 12},
+            {"viz_id": f"viz-mosaic-{slug}-line", "x": 0, "y": 0, "w": 48, "h": 14},
+            {"viz_id": f"viz-mosaic-{slug}-platform", "x": 0, "y": 14, "w": 24, "h": 16},
+            {"viz_id": f"viz-mosaic-{slug}-uf", "x": 24, "y": 14, "w": 24, "h": 16},
         ],
     )
 
@@ -909,27 +916,27 @@ def upsert_mosaic_pattern_c():
         "viz-mosaic-t1-themes",
         "Volume por tema",
         "theme",
-        width=1170,
-        height=300,
-        size=15,
+        width=1100,
+        height=260,
+        size=12,
     )
     upsert_vega_raw(
         "viz-mosaic-t1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=550, height=300),
+        vega_line_global_spec("Evolucao total mensal", width=500, height=240),
     )
     upsert_vega_raw(
         "viz-mosaic-t1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=550, height=300),
+        vega_donut_platform_spec("Share por plataforma", width=500, height=240),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-t1",
         "DSN Mosaic T1",
         [
-            {"viz_id": "viz-mosaic-t1-themes", "x": 0, "y": 0, "w": 48, "h": 20},
-            {"viz_id": "viz-mosaic-t1-line", "x": 0, "y": 20, "w": 24, "h": 20},
-            {"viz_id": "viz-mosaic-t1-donut", "x": 24, "y": 20, "w": 24, "h": 20},
+            {"viz_id": "viz-mosaic-t1-themes", "x": 0, "y": 0, "w": 48, "h": 18},
+            {"viz_id": "viz-mosaic-t1-line", "x": 0, "y": 18, "w": 24, "h": 18},
+            {"viz_id": "viz-mosaic-t1-donut", "x": 24, "y": 18, "w": 24, "h": 18},
         ],
     )
 
@@ -966,36 +973,44 @@ def upsert_mosaic_pattern_d():
 
 
 def upsert_mosaic_platform_pattern_b(platform: str, title_pt: str, slug: str):
-    """Padrão B — linha + heatmap tema×ano + barras temas."""
+    """Padrão B — linha + heatmap tema×ano + barras temas.
+
+    Grid total h≈34 (∼680px). Plots cabem na área útil — sem scroll interno.
+    """
     upsert_vega_visualization(
         f"viz-mosaic-{slug}-line",
         f"{title_pt} — serie mensal",
         line_monthly=True,
         platform_filter=platform,
-        width=560,
-        height=180,
+        width=520,
+        height=150,
     )
     upsert_vega_raw(
         f"viz-mosaic-{slug}-heat",
         f"{title_pt} — tema x ano",
-        vega_heatmap_theme_year_spec(f"{title_pt} — tema x ano", platform),
+        vega_heatmap_theme_year_spec(
+            f"{title_pt} — tema x ano",
+            platform,
+            width=160,
+            height=150,
+        ),
     )
     upsert_vega_visualization(
         f"viz-mosaic-{slug}-themes",
         f"{title_pt} — top temas",
         "theme",
         platform_filter=platform,
-        width=880,
-        height=200,
-        size=10,
+        width=800,
+        height=180,
+        size=8,
     )
     upsert_multi_panel_dashboard(
         f"dsn-mosaic-{slug}",
         f"DSN Mosaic {title_pt}",
         [
-            {"viz_id": f"viz-mosaic-{slug}-line", "x": 0, "y": 0, "w": 32, "h": 12},
-            {"viz_id": f"viz-mosaic-{slug}-heat", "x": 32, "y": 0, "w": 16, "h": 12},
-            {"viz_id": f"viz-mosaic-{slug}-themes", "x": 0, "y": 12, "w": 48, "h": 12},
+            {"viz_id": f"viz-mosaic-{slug}-line", "x": 0, "y": 0, "w": 32, "h": 16},
+            {"viz_id": f"viz-mosaic-{slug}-heat", "x": 32, "y": 0, "w": 16, "h": 16},
+            {"viz_id": f"viz-mosaic-{slug}-themes", "x": 0, "y": 16, "w": 48, "h": 18},
         ],
     )
 
@@ -1006,27 +1021,27 @@ def upsert_mosaic_pattern_c_plataforma():
         "viz-mosaic-p1-platforms",
         "Volume por plataforma",
         "platform",
-        width=1170,
-        height=300,
+        width=1100,
+        height=260,
         size=4,
     )
     upsert_vega_raw(
         "viz-mosaic-p1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=550, height=300),
+        vega_line_global_spec("Evolucao total mensal", width=500, height=240),
     )
     upsert_vega_raw(
         "viz-mosaic-p1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=550, height=300),
+        vega_donut_platform_spec("Share por plataforma", width=500, height=240),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-p1",
         "DSN Mosaic P1",
         [
-            {"viz_id": "viz-mosaic-p1-platforms", "x": 0, "y": 0, "w": 48, "h": 20},
-            {"viz_id": "viz-mosaic-p1-line", "x": 0, "y": 20, "w": 24, "h": 20},
-            {"viz_id": "viz-mosaic-p1-donut", "x": 24, "y": 20, "w": 24, "h": 20},
+            {"viz_id": "viz-mosaic-p1-platforms", "x": 0, "y": 0, "w": 48, "h": 18},
+            {"viz_id": "viz-mosaic-p1-line", "x": 0, "y": 18, "w": 24, "h": 18},
+            {"viz_id": "viz-mosaic-p1-donut", "x": 24, "y": 18, "w": 24, "h": 18},
         ],
     )
 

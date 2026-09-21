@@ -131,11 +131,12 @@ final class DSN_Shortcode
             $json = DSN_KPI::load_json($def['kpi']);
             $raw = $json['kpis'] ?? self::fallback_kpis();
             $path = DSN_Mosaic::embed_path($def['dashboard']);
+            $pattern = (string) $def['pattern'];
             $slides[] = [
                 'title' => $def['title'],
                 'subtitle' => $def['subtitle'],
                 'kicker' => $def['kicker'],
-                'pattern' => $def['pattern'],
+                'pattern' => $pattern,
                 'slice' => $def['slice'],
                 'kpis' => self::friendly_kpis(array_slice($raw, 0, 3)),
                 'charts' => self::institutional_mosaic_charts($def),
@@ -143,10 +144,23 @@ final class DSN_Shortcode
                     'src' => $kibana . $path,
                     'title' => $def['embed_title'],
                     'dashboard' => $def['dashboard'],
+                    'natural_h' => self::mosaic_natural_height($pattern),
                 ],
             ];
         }
         return $slides;
+    }
+
+    /** Altura natural do dashboard Kibana por padrão de mosaico (grid×∼20px). */
+    private static function mosaic_natural_height(string $pattern): int
+    {
+        return match (strtoupper($pattern)) {
+            'A' => 610,
+            'B' => 690,
+            'C' => 740,
+            'D' => 520,
+            default => 700,
+        };
     }
 
     /**

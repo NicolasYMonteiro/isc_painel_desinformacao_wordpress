@@ -76,44 +76,42 @@
     }
   }
 
-  /** Altura natural do dashboard Kibana mosaico (multi-painel). */
-  var MOSAIC_EMBED_NATURAL_H = 780;
-  /** Piso: gráficos legíveis mesmo em viewport baixo. */
-  var MOSAIC_EMBED_MIN_H = 520;
+  /** Fallback se o slide não informar data-natural-h. */
+  var MOSAIC_EMBED_NATURAL_H = 700;
+  var MOSAIC_EMBED_MIN_H = 480;
 
   function fitAllMosaicEmbeds(root) {
     root.querySelectorAll(".dsn-embed-frame--mosaic .dsn-embed-iframe").forEach(fitMosaicEmbed);
   }
 
   /**
-   * Dimensiona o frame pelo tamanho dos gráficos (preferência: escala 1:1).
-   * Só reduz com scale quando o viewport não comporta a altura natural.
+   * Dimensiona o frame pela altura natural do padrão (A/B/C/D).
+   * Escala só se o viewport for mais baixo que o dashboard.
    */
   function fitMosaicEmbed(iframe) {
     var wrap = iframe.closest(".dsn-embed-frame--mosaic");
     if (!wrap) return;
 
-    var availW = wrap.clientWidth || wrap.parentElement.clientWidth;
+    var availW = wrap.clientWidth || (wrap.parentElement && wrap.parentElement.clientWidth) || 0;
     if (availW < 40) return;
 
-    var softCap = Math.floor(window.innerHeight * 0.78);
-    var targetH = Math.max(
-      MOSAIC_EMBED_MIN_H,
-      Math.min(MOSAIC_EMBED_NATURAL_H, softCap)
-    );
+    var naturalH =
+      parseInt(wrap.getAttribute("data-natural-h"), 10) || MOSAIC_EMBED_NATURAL_H;
+    var softCap = Math.floor(window.innerHeight * 0.82);
+    var targetH = Math.max(MOSAIC_EMBED_MIN_H, Math.min(naturalH, softCap));
 
     wrap.style.height = targetH + "px";
     wrap.style.minHeight = targetH + "px";
     wrap.style.maxHeight = "none";
 
-    var scale = Math.min(1, targetH / MOSAIC_EMBED_NATURAL_H);
+    var scale = Math.min(1, targetH / naturalH);
     if (scale <= 0) return;
 
     iframe.style.position = "absolute";
     iframe.style.top = "0";
     iframe.style.left = "0";
     iframe.style.width = Math.round(availW / scale) + "px";
-    iframe.style.height = Math.round(MOSAIC_EMBED_NATURAL_H) + "px";
+    iframe.style.height = Math.round(naturalH) + "px";
     iframe.style.minHeight = "0";
     iframe.style.transform = scale < 0.999 ? "scale(" + scale + ")" : "none";
     iframe.style.transformOrigin = "top left";

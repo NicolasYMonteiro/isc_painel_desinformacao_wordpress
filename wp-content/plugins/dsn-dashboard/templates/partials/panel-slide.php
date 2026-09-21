@@ -125,14 +125,18 @@ $pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern);
       <?php endforeach; ?>
     </ul>
 
-    <?php if (is_array($embed) && !empty($embed['src'])) : ?>
+    <?php if (is_array($embed) && !empty($embed['src'])) :
+        $natural_h = (int) ($embed['natural_h'] ?? 700);
+        ?>
       <article class="dsn-chart-card dsn-chart-card--mosaic" data-chart-id="mosaic-embed">
         <header class="dsn-chart-card__header">
           <h3 class="dsn-chart-card__title"><?php echo esc_html((string) ($embed['title'] ?? 'Visualizações')); ?></h3>
           <p class="dsn-chart-card__subtitle">Painéis Kibana · tema claro · fatia única</p>
         </header>
         <div class="dsn-chart-card__body">
-          <div class="embed-wrapper dsn-embed-frame dsn-embed-frame--mosaic">
+          <div class="embed-wrapper dsn-embed-frame dsn-embed-frame--mosaic"
+               data-natural-h="<?php echo (int) $natural_h; ?>"
+               style="--dsn-embed-natural-h: <?php echo (int) $natural_h; ?>px">
             <div class="dsn-state dsn-state--loading" hidden>Carregando visualização…</div>
             <div class="dsn-state dsn-state--error" hidden>Visualização temporariamente indisponível</div>
             <iframe
