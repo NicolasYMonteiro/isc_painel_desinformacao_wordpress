@@ -196,12 +196,32 @@ $home = home_url('/');
     </section>
 
     <section class="dsn-charts" aria-label="Gráficos">
+      <div class="dsn-charts__head">
+        <h2 class="dsn-charts__heading">Gráficos</h2>
+        <p class="dsn-charts__lead">Visualizações do painel — a casca está pronta; os dados entram nas próximas fases.</p>
+      </div>
       <div class="dsn-charts__grid">
-        <div class="dsn-charts__placeholder">Gráfico 1</div>
-        <div class="dsn-charts__placeholder">Gráfico 2</div>
-        <div class="dsn-charts__placeholder">Gráfico 3</div>
-        <div class="dsn-charts__placeholder">Gráfico 4</div>
-        <div class="dsn-charts__placeholder">Gráfico 5</div>
+        <?php
+        $dsn_charts = $dsn_charts ?? [];
+        foreach ($dsn_charts as $chart) :
+            $cid = esc_attr((string) ($chart['id'] ?? ''));
+            $ctitle = esc_html((string) ($chart['title'] ?? 'Gráfico'));
+            $csub = esc_html((string) ($chart['subtitle'] ?? ''));
+            ?>
+          <article class="dsn-chart-card" data-chart-id="<?php echo $cid; ?>">
+            <header class="dsn-chart-card__header">
+              <h3 class="dsn-chart-card__title"><?php echo $ctitle; ?></h3>
+              <?php if ($csub !== '') : ?>
+                <p class="dsn-chart-card__subtitle"><?php echo $csub; ?></p>
+              <?php endif; ?>
+            </header>
+            <div class="dsn-chart-card__body" role="img" aria-label="Área reservada para o gráfico">
+              <div class="dsn-chart-card__placeholder">
+                <span class="dsn-chart-card__placeholder-text">Área do gráfico</span>
+              </div>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
     </section>
 

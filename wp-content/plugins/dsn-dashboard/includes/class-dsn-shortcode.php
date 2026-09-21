@@ -53,10 +53,77 @@ final class DSN_Shortcode
         $json = DSN_KPI::load_json($kpi_file);
         $raw = $json['kpis'] ?? self::fallback_kpis();
         $dsn_kpis = self::friendly_kpis(array_slice($raw, 0, 3));
+        $dsn_charts = self::institutional_charts($dsn_page);
 
         ob_start();
         include DSN_DASH_PATH . 'templates/page-dashboard.php';
         return (string) ob_get_clean();
+    }
+
+    /**
+     * Casca de gráficos institucionais (V07) — títulos amigáveis; conteúdo nas fases V10+.
+     *
+     * @return array<int, array{id:string,title:string,subtitle:string}>
+     */
+    private static function institutional_charts(string $page): array
+    {
+        if ($page === 'plataforma') {
+            return [
+                [
+                    'id' => 'chart-volume-plataforma',
+                    'title' => 'Menções por plataforma',
+                    'subtitle' => 'Comparativo do volume total entre canais',
+                ],
+                [
+                    'id' => 'chart-evolucao-mensal',
+                    'title' => 'Evolução mensal das menções',
+                    'subtitle' => 'Série temporal de 2021 a 2024',
+                ],
+                [
+                    'id' => 'chart-temas-por-canal',
+                    'title' => 'Temas mais citados por canal',
+                    'subtitle' => 'Principais assuntos em cada plataforma',
+                ],
+                [
+                    'id' => 'chart-participacao',
+                    'title' => 'Participação de cada plataforma',
+                    'subtitle' => 'Fatia relativa no total de menções',
+                ],
+                [
+                    'id' => 'chart-estados',
+                    'title' => 'Menções por estado',
+                    'subtitle' => 'Onde o volume se concentra no país',
+                ],
+            ];
+        }
+
+        return [
+            [
+                'id' => 'chart-volume-tema',
+                'title' => 'Menções por tema',
+                'subtitle' => 'Comparativo do volume entre assuntos',
+            ],
+            [
+                'id' => 'chart-evolucao-mensal',
+                'title' => 'Evolução mensal das menções',
+                'subtitle' => 'Série temporal de 2021 a 2024',
+            ],
+            [
+                'id' => 'chart-plataformas',
+                'title' => 'Menções por plataforma',
+                'subtitle' => 'Onde cada tema circula com mais força',
+            ],
+            [
+                'id' => 'chart-estados',
+                'title' => 'Menções por estado',
+                'subtitle' => 'Distribuição geográfica do volume',
+            ],
+            [
+                'id' => 'chart-variacao-anual',
+                'title' => 'Variação anual por tema',
+                'subtitle' => 'Comparação entre anos do período',
+            ],
+        ];
     }
 
     /**

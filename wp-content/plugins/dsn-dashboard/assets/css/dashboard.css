@@ -674,11 +674,28 @@
   font-size: var(--dsn-font-size-small);
 }
 
-/* —— Charts (placeholders V03) —— */
+/* —— Chart cards / casca clara (V07) —— */
 .dsn-charts {
   background: var(--dsn-bg-alt);
   padding-top: 28px;
   padding-bottom: 28px;
+}
+
+.dsn-charts__head {
+  margin-bottom: 16px;
+}
+
+.dsn-charts__heading {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dsn-text);
+}
+
+.dsn-charts__lead {
+  margin: 0;
+  font-size: var(--dsn-font-size-small);
+  color: var(--dsn-text-soft);
 }
 
 .dsn-charts__grid {
@@ -688,20 +705,62 @@
   gap: var(--dsn-gap);
 }
 
-.dsn-charts__placeholder {
-  /* 3 por linha no desktop; última linha (1–2 cards) fica centralizada */
+.dsn-chart-card {
   flex: 0 1 calc((100% - 2 * var(--dsn-gap)) / 3);
   max-width: calc((100% - 2 * var(--dsn-gap)) / 3);
+  box-sizing: border-box;
   background: var(--dsn-bg);
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dsn-chart-card__header {
+  margin-bottom: 12px;
+}
+
+.dsn-chart-card__title {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--dsn-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--dsn-text);
+}
+
+.dsn-chart-card__subtitle {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: var(--dsn-font-size-small);
+  color: var(--dsn-text-soft);
+  line-height: 1.35;
+}
+
+.dsn-chart-card__body {
+  flex: 1 1 auto;
+  min-height: 180px;
+  display: flex;
+}
+
+.dsn-chart-card__placeholder {
+  flex: 1 1 auto;
+  min-height: 180px;
+  background: var(--dsn-bg-alt);
   border: 1px dashed var(--dsn-border);
   border-radius: var(--dsn-radius);
-  min-height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dsn-text-soft);
+}
+
+.dsn-chart-card__placeholder-text {
   font-size: var(--dsn-font-size-small);
-  box-sizing: border-box;
+  color: var(--dsn-text-soft);
 }
 
 /* —— Footer (mesmo azul claro do header) —— */
@@ -734,7 +793,7 @@
     grid-template-columns: 1fr;
   }
 
-  .dsn-charts__placeholder {
+  .dsn-chart-card {
     flex: 1 1 100%;
     max-width: 100%;
   }

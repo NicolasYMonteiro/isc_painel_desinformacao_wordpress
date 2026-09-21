@@ -127,7 +127,7 @@ async function capture(page, url, stem, viewport) {
   await page.waitForSelector('.dsn-dashboard--institutional', { timeout: 20000 });
   const png = path.join(OUT, `${stem}.png`);
   await page.screenshot({ path: png, fullPage: true });
-  const chartCount = await page.locator('.dsn-charts__placeholder').count();
+  const chartCount = await page.locator('.dsn-chart-card').count();
   const data = await measure(page);
   data.chartCount = chartCount;
   data.url = url;

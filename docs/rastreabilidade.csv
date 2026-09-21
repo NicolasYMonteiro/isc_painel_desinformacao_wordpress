@@ -22,7 +22,7 @@ TASK-V03,TASK,Esqueleto layout vertical,TASK-V03,TEST-V03,docs/08-visual/03-plan
 TASK-V04,TASK,Header site institucional + header painel,TASK-V04,TEST-V04,docs/04-tasks/backlog-visual-v2.md,dsn-site + dsn-panel-header,done
 TASK-V05,TASK,Titulo filtros amigaveis,TASK-V05,TEST-V05,docs/04-tasks/backlog-visual-v2.md,H1+filtros Tema Plataforma Ano Estado,done
 TASK-V06,TASK,KPI cards claros,TASK-V06,TEST-V06,docs/04-tasks/backlog-visual-v2.md,cards brancos 40px delta,done
-TASK-V07,TASK,Chart wrapper casca,TASK-V07,TEST-V07,docs/04-tasks/backlog-visual-v2.md,.dsn-chart-card,pending
+TASK-V07,TASK,Chart wrapper casca,TASK-V07,TEST-V07,docs/04-tasks/backlog-visual-v2.md,.dsn-chart-card 4-5,done
 TASK-V08,TASK,Carrossel institucional,TASK-V08,TEST-V08,docs/04-tasks/backlog-visual-v2.md,setas primary,pending
 TASK-V09,TASK,Footer institucional,TASK-V09,TEST-V09,docs/04-tasks/backlog-visual-v2.md,primary-dark,pending
 TASK-V10,TASK,Kibana tema claro,TASK-V10,TEST-V10,scripts/visual/kibana-theme.md,iframe fundo branco,pending

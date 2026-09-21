@@ -52,10 +52,10 @@
 - **TEST-V06:** **pass** (`v06-kpis-verify.json` — 1280/1920/375)
 
 ### TASK-V07 — Wrapper de gráficos
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** `.dsn-chart-card` + título c/ barra azul; **4–5 gráficos** por bloco abaixo dos KPIs; grid ~3 col desktop / 1 col mobile; placeholder
-- **TEST-V07:** screenshot com 4–5 wrappers
+- **DoD:** `.dsn-chart-card` + título c/ barra azul; **4–5 gráficos** por bloco; placeholder `#F8F8F8`; grid centralizado ~3 col / 1 mobile
+- **TEST-V07:** **pass** (`v07-chart-cards-verify.json`)
 
 ### TASK-V08 — Carrossel institucional
 - **Status:** Pending

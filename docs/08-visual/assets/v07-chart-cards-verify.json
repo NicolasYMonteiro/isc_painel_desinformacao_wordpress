@@ -1,0 +1,91 @@
+{
+  "test": "TEST-V07",
+  "count": 5,
+  "countOk": true,
+  "styleOk": true,
+  "titles": [
+    "Menções por tema",
+    "Evolução mensal das menções",
+    "Menções por plataforma",
+    "Menções por estado",
+    "Variação anual por tema"
+  ],
+  "cards": [
+    {
+      "title": "Menções por tema",
+      "subtitle": "Comparativo do volume entre assuntos",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "16px",
+      "titleSize": "18px",
+      "titleWeight": "700",
+      "titleBorderLeft": "4px",
+      "titleBorderColor": "rgb(19, 81, 180)",
+      "placeholderBg": "rgb(248, 248, 248)",
+      "hasPlaceholder": true
+    },
+    {
+      "title": "Evolução mensal das menções",
+      "subtitle": "Série temporal de 2021 a 2024",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "16px",
+      "titleSize": "18px",
+      "titleWeight": "700",
+      "titleBorderLeft": "4px",
+      "titleBorderColor": "rgb(19, 81, 180)",
+      "placeholderBg": "rgb(248, 248, 248)",
+      "hasPlaceholder": true
+    },
+    {
+      "title": "Menções por plataforma",
+      "subtitle": "Onde cada tema circula com mais força",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "16px",
+      "titleSize": "18px",
+      "titleWeight": "700",
+      "titleBorderLeft": "4px",
+      "titleBorderColor": "rgb(19, 81, 180)",
+      "placeholderBg": "rgb(248, 248, 248)",
+      "hasPlaceholder": true
+    },
+    {
+      "title": "Menções por estado",
+      "subtitle": "Distribuição geográfica do volume",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "16px",
+      "titleSize": "18px",
+      "titleWeight": "700",
+      "titleBorderLeft": "4px",
+      "titleBorderColor": "rgb(19, 81, 180)",
+      "placeholderBg": "rgb(248, 248, 248)",
+      "hasPlaceholder": true
+    },
+    {
+      "title": "Variação anual por tema",
+      "subtitle": "Comparação entre anos do período",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(230, 230, 230)",
+      "radius": "4px",
+      "padding": "16px",
+      "titleSize": "18px",
+      "titleWeight": "700",
+      "titleBorderLeft": "4px",
+      "titleBorderColor": "rgb(19, 81, 180)",
+      "placeholderBg": "rgb(248, 248, 248)",
+      "hasPlaceholder": true
+    }
+  ],
+  "artifacts": {
+    "desktop": "docs/08-visual/assets/v07-chart-cards-1280.png",
+    "mobile": "docs/08-visual/assets/v07-chart-cards-375.png",
+    "context": "docs/08-visual/assets/v07-chart-cards-contexto-1280.png"
+  },
+  "pass": true
+}
