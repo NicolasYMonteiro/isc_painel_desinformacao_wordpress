@@ -64,10 +64,10 @@
 - **TEST-V08:** **pass** (`v08-carousel-verify.json` + `v08-carousel-nav.webm`)
 
 ### TASK-V09 — Footer institucional
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** faixa `--dsn-primary` (mesmo azul claro do header — feedback gate V03); texto claro discreto
-- **TEST-V09:** screenshot footer; headerBg === footerBg
+- **DoD:** full-bleed `--dsn-primary` (mesmo azul do panel header); colunas marca/links/créditos; barra inferior
+- **TEST-V09:** **pass** (`v09-footer-verify.json`)
 
 ### TASK-V10 — Kibana tema claro ⚠️
 - **Status:** Pending

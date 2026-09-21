@@ -9,7 +9,7 @@
   font-family: var(--dsn-font-family);
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 0 0 24px;
+  padding: 0;
 }
 
 .dsn-dashboard--institutional .dsn-container {
@@ -21,8 +21,7 @@
 .dsn-dashboard--institutional .dsn-title,
 .dsn-dashboard--institutional .dsn-filters,
 .dsn-dashboard--institutional .dsn-kpis,
-.dsn-dashboard--institutional .dsn-charts,
-.dsn-dashboard--institutional .dsn-footer {
+.dsn-dashboard--institutional .dsn-charts {
   padding-left: 32px;
   padding-right: 32px;
   box-sizing: border-box;
@@ -851,19 +850,122 @@
   }
 }
 
-/* —— Footer (mesmo azul claro do header do painel) —— */
+/* —— Footer institucional (V09) — full-bleed, azul primary (feedback V03) —— */
 .dsn-footer {
+  width: 100%;
+  margin-top: 32px;
   background: var(--dsn-primary);
   color: #ffffff;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  margin-top: 0;
+  padding: 0;
 }
 
-.dsn-footer__text {
+.dsn-footer__inner {
+  width: var(--dsn-container-width-desktop);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 40px 32px 28px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 28px 24px;
+}
+
+.dsn-footer__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dsn-footer__tagline {
+  margin: 0 0 12px;
+  font-size: var(--dsn-font-size-small);
+  line-height: 1.4;
+  opacity: 0.92;
+  max-width: 22rem;
+}
+
+.dsn-footer__badge {
   margin: 0;
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dsn-footer__nav-title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.dsn-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dsn-footer__link {
+  color: #ffffff;
+  text-decoration: none;
   font-size: var(--dsn-font-size-small);
   opacity: 0.9;
+}
+
+.dsn-footer__link:hover,
+.dsn-footer__link:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  outline: none;
+}
+
+.dsn-footer__credit-text {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.dsn-footer__bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dsn-footer__bar-text {
+  width: var(--dsn-container-width-desktop);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 32px;
+  box-sizing: border-box;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+@media (max-width: 1023px) {
+  .dsn-footer__inner,
+  .dsn-footer__bar-text {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dsn-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dsn-footer__inner {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -871,8 +973,7 @@
   .dsn-dashboard--institutional .dsn-title,
   .dsn-dashboard--institutional .dsn-filters,
   .dsn-dashboard--institutional .dsn-kpis,
-  .dsn-dashboard--institutional .dsn-charts,
-  .dsn-dashboard--institutional .dsn-footer {
+  .dsn-dashboard--institutional .dsn-charts {
     padding-left: 16px;
     padding-right: 16px;
   }

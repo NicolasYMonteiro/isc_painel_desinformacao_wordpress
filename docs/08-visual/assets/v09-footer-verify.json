@@ -1,0 +1,30 @@
+{
+  "test": "TEST-V09",
+  "bg": "rgb(19, 81, 180)",
+  "panelBg": "rgb(19, 81, 180)",
+  "sameBlue": true,
+  "color": "rgb(255, 255, 255)",
+  "linkCount": 7,
+  "links": [
+    "Sobre",
+    "Metodologia",
+    "Painéis",
+    "Documentação",
+    "Fale conosco",
+    "Publicações",
+    "Acesso à informação"
+  ],
+  "hasBrand": true,
+  "hasCredits": true,
+  "hasBar": true,
+  "outsideContainer": true,
+  "fullBleed": 1280,
+  "viewport": 1280,
+  "fullBleedOk": true,
+  "pass": true,
+  "artifacts": {
+    "desktop": "docs/08-visual/assets/v09-footer-1280.png",
+    "mobile": "docs/08-visual/assets/v09-footer-375.png",
+    "context": "docs/08-visual/assets/v09-footer-contexto-1280.png"
+  }
+}

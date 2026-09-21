@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DSN_DASH_VERSION', '0.3.0');
+define('DSN_DASH_VERSION', '0.3.1');
 define('DSN_DASH_PATH', plugin_dir_path(__FILE__));
 define('DSN_DASH_URL', plugin_dir_url(__FILE__));
 

@@ -138,9 +138,41 @@ $home = home_url('/');
       </p>
     </div>
 
+    </div>
+
     <footer class="dsn-footer" role="contentinfo">
-      <p class="dsn-footer__text">DSN-DASH — dados fictícios para demonstração · layout institucional v2</p>
+      <div class="dsn-footer__inner">
+        <div class="dsn-footer__brand">
+          <p class="dsn-footer__title">DSN-DASH</p>
+          <p class="dsn-footer__tagline">Dashboard de análise descritiva da propagação de desinformação</p>
+          <p class="dsn-footer__badge">Dados fictícios — apenas demonstração</p>
+        </div>
+        <nav class="dsn-footer__nav" aria-label="Links do rodapé">
+          <p class="dsn-footer__nav-title">Projeto</p>
+          <ul class="dsn-footer__list">
+            <li><a class="dsn-footer__link" href="#">Sobre</a></li>
+            <li><a class="dsn-footer__link" href="#">Metodologia</a></li>
+            <li><a class="dsn-footer__link" href="<?php echo esc_url(home_url('/por-tema/')); ?>">Painéis</a></li>
+            <li><a class="dsn-footer__link" href="#">Documentação</a></li>
+          </ul>
+        </nav>
+        <nav class="dsn-footer__nav" aria-label="Contato e créditos">
+          <p class="dsn-footer__nav-title">Contato</p>
+          <ul class="dsn-footer__list">
+            <li><a class="dsn-footer__link" href="#">Fale conosco</a></li>
+            <li><a class="dsn-footer__link" href="#">Publicações</a></li>
+            <li><a class="dsn-footer__link" href="#">Acesso à informação</a></li>
+          </ul>
+        </nav>
+        <div class="dsn-footer__credits">
+          <p class="dsn-footer__nav-title">Créditos</p>
+          <p class="dsn-footer__credit-text">Instituto de Saúde Coletiva · layout institucional v2</p>
+          <p class="dsn-footer__credit-text">Inspirado no padrão visual PCDaS / governo digital</p>
+        </div>
+      </div>
+      <div class="dsn-footer__bar">
+        <p class="dsn-footer__bar-text">© DSN-DASH — uso exclusivo para demonstração local</p>
+      </div>
     </footer>
 
-  </div>
 </div>
