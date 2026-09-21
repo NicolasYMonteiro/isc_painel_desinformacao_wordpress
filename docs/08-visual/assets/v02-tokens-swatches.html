@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-dsn-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>V02 — Design tokens DSN (tema claro)</title>
+  <link rel="stylesheet" href="../../../wp-content/plugins/dsn-dashboard/assets/css/design-tokens.css" />
+  <style>
+    body { margin: 0; font-family: var(--dsn-font-family); background: var(--dsn-bg-alt); color: var(--dsn-text); }
+    h1 { font-size: var(--dsn-font-size-h1); margin: 0 0 8px; }
+    .sub { color: var(--dsn-text-soft); font-size: var(--dsn-font-size-sub); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .swatch { border: 1px solid var(--dsn-border); border-radius: var(--dsn-radius); overflow: hidden; background: var(--dsn-bg); }
+    .swatch .chip { height: 72px; }
+    .swatch .meta { padding: 8px 10px; font-size: 13px; }
+    .code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--dsn-text-soft); }
+    .footer-demo { margin-top: 24px; background: var(--dsn-primary-dark); color: #fff; padding: 16px; font-size: 14px; }
+    .btn { display: inline-block; background: var(--dsn-primary); color: #fff; padding: 8px 16px; border-radius: var(--dsn-radius); text-decoration: none; }
+    .btn:hover { background: var(--dsn-primary-dark); }
+    .accent-dot { display: inline-block; width: 12px; height: 12px; background: var(--dsn-accent); border-radius: 50%; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="dsn-container" style="padding-top: 32px; padding-bottom: 32px;">
+    <h1>DSN design tokens — tema claro</h1>
+    <p class="sub">V02 · <code>--dsn-theme: light</code> · container 80% desktop / 100% &lt;1024px · <span class="accent-dot"></span> accent pontual</p>
+    <p><a class="btn" href="#">Botão primary</a></p>
+    <div class="grid" style="margin-top: 20px;">
+      <div class="swatch"><div class="chip" style="background:var(--dsn-primary)"></div><div class="meta">primary<br><span class="code">#1351B4</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-primary-dark)"></div><div class="meta">primary-dark (footer)<br><span class="code">#0C326F</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-accent)"></div><div class="meta">accent<br><span class="code">#FFCD07</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-bg); border-bottom:1px solid var(--dsn-border)"></div><div class="meta">bg<br><span class="code">#FFFFFF</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-bg-alt)"></div><div class="meta">bg-alt<br><span class="code">#F8F8F8</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-border)"></div><div class="meta">border<br><span class="code">#E6E6E6</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-text)"></div><div class="meta">text<br><span class="code">#333333</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-text-soft)"></div><div class="meta">text-soft<br><span class="code">#555555</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-success)"></div><div class="meta">success<br><span class="code">#168821</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-warning)"></div><div class="meta">warning<br><span class="code">#FF8C00</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-danger)"></div><div class="meta">danger<br><span class="code">#E52207</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--dsn-chart-grid)"></div><div class="meta">chart-grid<br><span class="code">#F0F0F0</span></div></div>
+    </div>
+    <div class="footer-demo">Footer demo — única faixa com --dsn-primary-dark (#0C326F)</div>
+  </div>
+</body>
+</html>

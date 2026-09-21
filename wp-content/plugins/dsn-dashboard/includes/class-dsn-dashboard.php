@@ -36,10 +36,17 @@ final class DSN_Dashboard
             [],
             '11'
         );
+        /* V02 — tokens claros (canônicos); shell legado ainda sobrescreve até V03+ */
+        wp_enqueue_style(
+            'dsn-design-tokens',
+            DSN_DASH_URL . 'assets/css/design-tokens.css',
+            [],
+            DSN_DASH_VERSION
+        );
         wp_enqueue_style(
             'dsn-dashboard',
             DSN_DASH_URL . 'assets/css/dsn-dashboard.css',
-            ['swiper'],
+            ['swiper', 'dsn-design-tokens'],
             DSN_DASH_VERSION
         );
 

@@ -1,0 +1,93 @@
+/**
+ * DSN-DASH — Design tokens (tema CLARO estrito)
+ * Fase: V02 | Fonte: brief institucional + auditoria V01 (PCDaS)
+ *
+ * REGRA: luminosidade de fundo < 30% é BUG — única exceção: footer (--dsn-primary-dark).
+ * Zero hard-code de cor nos componentes futuros: só var(--dsn-*).
+ */
+
+:root,
+[data-dsn-theme="light"] {
+  /* Identidade de tema — explícito; não existe modo dark */
+  --dsn-theme: light;
+
+  /* Paleta obrigatória */
+  --dsn-primary: #1351b4;
+  --dsn-primary-dark: #0c326f; /* APENAS footer e hover de botão */
+  --dsn-accent: #ffcd07; /* destaques pontuais — nunca fundo de bloco grande */
+
+  --dsn-bg: #ffffff;
+  --dsn-bg-alt: #f8f8f8;
+  --dsn-border: #e6e6e6;
+
+  --dsn-text: #333333;
+  --dsn-text-soft: #555555;
+
+  --dsn-success: #168821;
+  --dsn-warning: #ff8c00;
+  --dsn-danger: #e52207;
+
+  /* Tipografia */
+  --dsn-font-family: "Rawline", "Raleway", "Open Sans", system-ui, sans-serif;
+  --dsn-font-size-h1: 32px;
+  --dsn-font-size-sub: 16px;
+  --dsn-font-size-body: 16px;
+  --dsn-font-size-small: 14px;
+
+  /* Espaçamento / layout */
+  --dsn-embed-pad: 12px;
+  --dsn-gap: 16px;
+  --dsn-radius: 4px;
+  --dsn-container-width-desktop: 80%;
+  --dsn-container-width-mobile: 100%;
+  --dsn-breakpoint-desktop: 1024px;
+
+  /* Gráficos (host + alvo Kibana/Shiny) */
+  --dsn-chart-bg: #ffffff;
+  --dsn-chart-grid: #f0f0f0;
+  --dsn-chart-axis: #cccccc;
+  --dsn-chart-ink: #333333;
+
+  /*
+   * Aliases de migração (V02→V0x): nomes legados → tokens claros.
+   * Componentes antigos que ainda leem --dsn-color-* passam a herdar CLARO
+   * assim que este arquivo carregar DEPOIS de overrides escuros — nas fases
+   * seguintes, dsn-dashboard.css deve remover hard-codes escuros.
+   */
+  --dsn-color-bg: var(--dsn-bg);
+  --dsn-color-surface: var(--dsn-bg);
+  --dsn-color-accent: var(--dsn-primary);
+  --dsn-color-text: var(--dsn-text);
+  --dsn-color-kpi-up: var(--dsn-success);
+  --dsn-color-kpi-down: var(--dsn-danger);
+}
+
+/*
+ * BLOQUEIO — tema escuro é PROIBIDO neste produto.
+ * Não implementar estilos para os seletores abaixo.
+ * Qualquer fundo com luminosidade < 30% (exceto footer --dsn-primary-dark) = BUG-V*.
+ *
+ * [data-dsn-theme="dark"],
+ * .dark,
+ * .theme-dark,
+ * .dsn-theme-dark {
+ *   // NÃO USAR
+ * }
+ */
+
+/* —— Largura do painel (CRÍTICO) —— */
+.dsn-container {
+  width: var(--dsn-container-width-desktop); /* 80% desktop */
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  padding-left: var(--dsn-gap);
+  padding-right: var(--dsn-gap);
+}
+
+@media (max-width: 1023px) {
+  .dsn-container {
+    width: var(--dsn-container-width-mobile); /* 100% mobile/tablet */
+  }
+}
