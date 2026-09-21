@@ -40,10 +40,12 @@ Fontes:
 
 Após mudar tokens: `py -3 scripts/seed/setup_kibana.py` (reescreve visualizations).
 
-## 5. Rótulos e eixos (legibilidade)
+## 6. Tamanho no painel
 
-Todos os Vega usam `layer` com:
-- **Barras:** valor ao lado da barra + eixos `Tema/Plataforma/Região` × `Menções`
-- **Linhas:** valor nos pontos (amostrados em séries densas) + eixos `Mês` × `Menções`
-- **Rosca:** valor na fatia + rótulo `plataforma: N (p%)` fora do arco
-- **Heatmap:** valor na célula + eixos `Ano` × `Tema`
+Causa do “carimbo” no canto: `autosize:none` com plot menor que o painel,
+**ou** plot+padding maior que o painel (Kibana escala para baixo e sobra margem).
+
+Solução atual (medida no embed 1280):
+- `hidePanelTitles: true` + `useMargins: false`
+- painéis mosaico `h:20` (~400px)
+- plot half `550×340` / full `1170×340` (preenche ≥85% do bloco)

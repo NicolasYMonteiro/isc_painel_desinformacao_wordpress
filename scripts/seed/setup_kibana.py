@@ -47,17 +47,38 @@ def _vega_config() -> dict:
         "title": {"color": VEGA_FG, "fontSize": 13},
         "legend": {"labelColor": VEGA_FG_SOFT, "titleColor": VEGA_FG},
         "text": {"color": VEGA_FG, "fontSize": 11},
+        # Kibana: evita banner amarelo quando width/height são ignorados pelo fit
+        "kibana": {"hideWarnings": True},
     }
 
 
-def _plot_frame(width: int, height: int, *, left: int = 88, bottom: int = 44, right: int = 16, top: int = 8) -> dict:
-    """autosize none + padding para eixos visíveis no painel Kibana (sem warning de fit)."""
+def _plot_frame(
+    width: int | None = None,
+    height: int | None = None,
+    *,
+    left: int = 68,
+    bottom: int = 36,
+    right: int = 16,
+    top: int = 6,
+) -> dict:
+    """
+    Painéis medidos (embed 1280, hidePanelTitles, h≈20 → ~400px úteis):
+      half ≈ 640×400 | full ≈ 1280×400
+    Importante: plot+padding NÃO pode exceder o painel (senão Kibana escala ↓).
+    """
+    plot_w = max(int(width or 550), 520)
+    plot_h = max(int(height or 340), 300)
     return {
         "autosize": "none",
+        "width": plot_w,
+        "height": plot_h,
         "padding": {"left": left, "right": right, "top": top, "bottom": bottom},
-        "width": max(120, int(width) - left - right),
-        "height": max(80, int(height) - top - bottom),
     }
+
+
+def _spec_param(spec: str | dict) -> str:
+    """Kibana 8.15 espera params.spec como string JSON (objeto quebra o render)."""
+    return spec if isinstance(spec, str) else json.dumps(spec)
 
 
 def _field_axis_title(field: str) -> str:
@@ -213,7 +234,6 @@ def vega_terms_spec(
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": url,
             "format": {"property": "aggregations.cats.buckets"},
@@ -286,7 +306,6 @@ def vega_line_monthly_spec(
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.months.buckets"},
@@ -356,7 +375,6 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.themes.buckets"},
@@ -433,7 +451,7 @@ def upsert_vega_visualization(
     vis_state = {
         "title": title,
         "type": "vega",
-        "params": {"spec": spec},
+        "params": {"spec": _spec_param(spec)},
         "aggs": [],
     }
     body = {
@@ -475,7 +493,7 @@ def upsert_dashboard(did: str, title: str, viz_id: str):
             "hits": 0,
             "description": "DSN-DASH",
             "panelsJSON": json.dumps(panels),
-            "optionsJSON": json.dumps({"useMargins": True, "hidePanelTitles": False}),
+            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": True}),
             "version": 1,
             "timeRestore": True,
             "timeFrom": "2021-01-01T00:00:00.000Z",
@@ -529,7 +547,7 @@ def upsert_multi_panel_dashboard(did: str, title: str, panels_spec: list[dict]):
             "hits": 0,
             "description": "DSN-DASH mosaico multi-painel",
             "panelsJSON": json.dumps(panels),
-            "optionsJSON": json.dumps({"useMargins": True, "hidePanelTitles": False}),
+            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": True}),
             "version": 1,
             "timeRestore": True,
             "timeFrom": "2021-01-01T00:00:00.000Z",
@@ -604,11 +622,10 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
         },
         "aggs": {"cats": {"terms": {"field": "platform", "size": 4}}},
     }
-    # Dimensão do arco a partir do frame (evita rosca colapsada no painel estreito)
-    frame = _plot_frame(width, height, left=12, bottom=64, right=12, top=8)
+    frame = _plot_frame(width, height, left=16, bottom=56, right=16, top=12)
     side = min(frame["width"], frame["height"])
-    outer_r = max(40, int(side / 2.15))
-    inner_r = max(22, int(outer_r * 0.52))
+    outer_r = max(70, int(side * 0.42))
+    inner_r = max(40, int(outer_r * 0.55))
     label_r = int((inner_r + outer_r) / 2)
 
     theta = {
@@ -618,7 +635,6 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.cats.buckets"},
@@ -675,7 +691,7 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
                 "mark": {
                     "type": "text",
                     "radius": label_r,
-                    "fontSize": 11,
+                    "fontSize": 12,
                     "fontWeight": 700,
                     "fill": "#FFFFFF",
                 },
@@ -730,7 +746,6 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.months.buckets"},
@@ -826,7 +841,6 @@ return 'OUTRO';
     }
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "title": title,
         "data": {
             "url": {"index": "desinfo_events", "body": body},
             "format": {"property": "aggregations.cats.buckets"},
@@ -863,7 +877,12 @@ return 'OUTRO';
 
 
 def upsert_vega_raw(vid: str, title: str, spec_json: str):
-    vis_state = {"title": title, "type": "vega", "params": {"spec": spec_json}, "aggs": []}
+    vis_state = {
+        "title": title,
+        "type": "vega",
+        "params": {"spec": _spec_param(spec_json)},
+        "aggs": [],
+    }
     body = {
         "attributes": {
             "title": title,
@@ -889,27 +908,27 @@ def upsert_mosaic_pattern_c():
         "viz-mosaic-t1-themes",
         "Volume por tema",
         "theme",
-        width=880,
-        height=200,
+        width=1170,
+        height=340,
         size=15,
     )
     upsert_vega_raw(
         "viz-mosaic-t1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=400, height=200),
+        vega_line_global_spec("Evolucao total mensal", width=550, height=340),
     )
     upsert_vega_raw(
         "viz-mosaic-t1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=360, height=260),
+        vega_donut_platform_spec("Share por plataforma", width=550, height=340),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-t1",
         "DSN Mosaic T1",
         [
-            {"viz_id": "viz-mosaic-t1-themes", "x": 0, "y": 0, "w": 48, "h": 12},
-            {"viz_id": "viz-mosaic-t1-line", "x": 0, "y": 12, "w": 24, "h": 12},
-            {"viz_id": "viz-mosaic-t1-donut", "x": 24, "y": 12, "w": 24, "h": 12},
+            {"viz_id": "viz-mosaic-t1-themes", "x": 0, "y": 0, "w": 48, "h": 20},
+            {"viz_id": "viz-mosaic-t1-line", "x": 0, "y": 20, "w": 24, "h": 20},
+            {"viz_id": "viz-mosaic-t1-donut", "x": 24, "y": 20, "w": 24, "h": 20},
         ],
     )
 
@@ -986,27 +1005,27 @@ def upsert_mosaic_pattern_c_plataforma():
         "viz-mosaic-p1-platforms",
         "Volume por plataforma",
         "platform",
-        width=880,
-        height=200,
+        width=1170,
+        height=340,
         size=4,
     )
     upsert_vega_raw(
         "viz-mosaic-p1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=400, height=200),
+        vega_line_global_spec("Evolucao total mensal", width=550, height=340),
     )
     upsert_vega_raw(
         "viz-mosaic-p1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=360, height=260),
+        vega_donut_platform_spec("Share por plataforma", width=550, height=340),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-p1",
         "DSN Mosaic P1",
         [
-            {"viz_id": "viz-mosaic-p1-platforms", "x": 0, "y": 0, "w": 48, "h": 12},
-            {"viz_id": "viz-mosaic-p1-line", "x": 0, "y": 12, "w": 24, "h": 12},
-            {"viz_id": "viz-mosaic-p1-donut", "x": 24, "y": 12, "w": 24, "h": 12},
+            {"viz_id": "viz-mosaic-p1-platforms", "x": 0, "y": 0, "w": 48, "h": 20},
+            {"viz_id": "viz-mosaic-p1-line", "x": 0, "y": 20, "w": 24, "h": 20},
+            {"viz_id": "viz-mosaic-p1-donut", "x": 24, "y": 20, "w": 24, "h": 20},
         ],
     )
 
