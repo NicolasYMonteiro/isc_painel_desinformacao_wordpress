@@ -29,12 +29,23 @@ $dsn_subtitle = $dsn_subtitle ?? 'Visão geral das menções por tema e platafor
 
     <header class="dsn-header" role="banner">
       <div class="dsn-header__inner">
-        <p class="dsn-header__brand">DSN-DASH</p>
+        <a class="dsn-header__brand" href="<?php echo esc_url(home_url('/por-tema/')); ?>">
+          <span class="dsn-header__logo" aria-hidden="true">
+            <svg class="dsn-header__logo-svg" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+              <rect class="dsn-header__logo-bg" width="32" height="32" rx="4"/>
+              <path class="dsn-header__logo-mark" d="M8 22V10h4.2c2.4 0 3.9 1.2 3.9 3.1 0 1.3-.7 2.3-1.9 2.8L18 22h-3.2l-3.4-5.4H11V22H8zm3-8.2h1c1.1 0 1.7-.5 1.7-1.3S13.1 11 12 11H11v2.8z"/>
+            </svg>
+          </span>
+          <span class="dsn-header__brand-text">
+            <span class="dsn-header__name">DSN-DASH</span>
+            <span class="dsn-header__tagline">Painel de desinformação</span>
+          </span>
+        </a>
         <nav class="dsn-header__nav" aria-label="Eixos do painel">
           <a class="dsn-header__link<?php echo $dsn_page === 'tema' ? ' is-active' : ''; ?>"
-             href="<?php echo esc_url(home_url('/por-tema/')); ?>">Por Tema</a>
+             href="<?php echo esc_url(home_url('/por-tema/')); ?>"<?php echo $dsn_page === 'tema' ? ' aria-current="page"' : ''; ?>>Por Tema</a>
           <a class="dsn-header__link<?php echo $dsn_page === 'plataforma' ? ' is-active' : ''; ?>"
-             href="<?php echo esc_url(home_url('/por-plataforma/')); ?>">Por Plataforma</a>
+             href="<?php echo esc_url(home_url('/por-plataforma/')); ?>"<?php echo $dsn_page === 'plataforma' ? ' aria-current="page"' : ''; ?>>Por Plataforma</a>
         </nav>
       </div>
     </header>

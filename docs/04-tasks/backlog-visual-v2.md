@@ -30,10 +30,10 @@
 - **TEST-V03:** DOM com as 7 seções; container 80%@1280 / 100%@375; darkHits só header/footer/botão primary
 
 ### TASK-V04 — Header (breadcrumb cancelado)
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** header 64–72px `#1351B4`; **sem** breadcrumb (feedback gate V03); screenshot lado a lado vs PCDaS (só header)
-- **TEST-V04:** altura/cores computadas; `.dsn-breadcrumb` ausente
+- **DoD:** header 72px `#1351B4`; logo + nome + tagline; menu à direita; **sem** breadcrumb; screenshot lado a lado vs PCDaS
+- **TEST-V04:** altura 64–72; bg primary; `.dsn-breadcrumb` ausente — **pass** (`v04-header-verify.json`)
 - **Nota:** breadcrumb removido do esqueleto por pedido do cliente na validação V03.
 
 ### TASK-V05 — Título + subtítulo + filtros

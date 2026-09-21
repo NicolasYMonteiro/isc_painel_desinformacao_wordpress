@@ -30,13 +30,17 @@
   box-sizing: border-box;
 }
 
-/* —— Header (faixa primary) —— */
+/* —— Header institucional V04 (64–72px, logo + nome + menu) —— */
 .dsn-header {
   background: var(--dsn-primary);
   color: #ffffff;
-  min-height: 64px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  height: 72px;
+  min-height: 72px;
+  max-height: 72px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
 }
 
 .dsn-header__inner {
@@ -44,37 +48,116 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--dsn-gap);
-  min-height: 48px;
+  width: 100%;
+  height: 100%;
 }
 
 .dsn-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.dsn-header__brand:hover,
+.dsn-header__brand:focus-visible {
+  color: #ffffff;
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: var(--dsn-radius);
+}
+
+.dsn-header__logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.dsn-header__logo-svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.dsn-header__logo-bg {
+  fill: #ffffff;
+}
+
+.dsn-header__logo-mark {
+  fill: var(--dsn-primary);
+}
+
+.dsn-header__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dsn-header__name {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.dsn-header__tagline {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dsn-header__nav {
   display: flex;
-  gap: 8px;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
 }
 
 .dsn-header__link {
+  display: inline-flex;
+  align-items: center;
   color: #ffffff;
   text-decoration: none;
-  padding: 8px 12px;
-  border: 1px solid transparent;
-  border-radius: var(--dsn-radius);
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   font-size: var(--dsn-font-size-small);
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.92;
+}
+
+.dsn-header__link:hover,
+.dsn-header__link:focus-visible {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
 }
 
 .dsn-header__link.is-active,
-.dsn-header__link:hover,
-.dsn-header__link:focus-visible {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #ffffff;
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+.dsn-header__link[aria-current="page"] {
+  opacity: 1;
+  border-bottom-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1023px) {
+  .dsn-header__tagline {
+    display: none;
+  }
+
+  .dsn-header__link {
+    padding: 0 10px;
+    font-size: 13px;
+  }
 }
 
 /* —— Título —— */
