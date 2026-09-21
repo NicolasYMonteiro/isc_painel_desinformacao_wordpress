@@ -819,7 +819,14 @@
   color: var(--dsn-text-soft);
 }
 
-/* Embed mosaico (iframe Kibana light) */
+/* Embed mosaico (iframe Kibana light) — sem scroll no host */
+.dsn-mosaic-inst,
+.dsn-mosaic-inst .mosaic-cell--charts,
+.dsn-chart-card--mosaic .dsn-chart-card__body {
+  overflow: hidden !important;
+  min-height: 0;
+}
+
 .dsn-embed-frame--mosaic {
   position: relative;
   flex: 1 1 auto;
@@ -829,16 +836,13 @@
   background: #ffffff;
   border: 1px solid var(--dsn-border);
   border-radius: var(--dsn-radius);
-  overflow: hidden;
 }
 
 .dsn-embed-frame--mosaic .dsn-embed-iframe {
   display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
   border: 0;
   background: #ffffff;
+  overflow: hidden;
 }
 
 .dsn-embed-frame--mosaic .dsn-state {
@@ -1345,7 +1349,14 @@
   }
 
   .dsn-slide--institutional {
-    overflow: auto;
+    overflow: hidden;
+  }
+
+  .dsn-mosaic-inst,
+  .dsn-mosaic-inst .mosaic-cell--charts,
+  .dsn-chart-card--mosaic,
+  .dsn-embed-frame--mosaic {
+    overflow: hidden !important;
   }
 }
 

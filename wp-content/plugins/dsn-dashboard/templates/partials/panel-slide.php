@@ -140,6 +140,7 @@ $pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern);
               title="<?php echo esc_attr((string) ($embed['title'] ?? 'Mosaico Kibana')); ?>"
               src="<?php echo esc_url((string) $embed['src']); ?>"
               loading="lazy"
+              scrolling="no"
               referrerpolicy="no-referrer-when-downgrade"
               allow="fullscreen"
             ></iframe>

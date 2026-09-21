@@ -27,9 +27,14 @@
       on: {
         init: function (sw) {
           updateCarouselStatus(root, sw);
+          fitAllMosaicEmbeds(root);
         },
         slideChange: function (sw) {
           updateCarouselStatus(root, sw);
+          fitAllMosaicEmbeds(root);
+        },
+        resize: function () {
+          fitAllMosaicEmbeds(root);
         },
       },
     });
@@ -38,7 +43,56 @@
       wireSlide(slide);
     });
 
+    if (isInstitutional) {
+      window.addEventListener("resize", function () {
+        fitAllMosaicEmbeds(root);
+      });
+      if (typeof ResizeObserver !== "undefined") {
+        root.querySelectorAll(".dsn-embed-frame--mosaic").forEach(function (wrap) {
+          var ro = new ResizeObserver(function () {
+            var iframe = wrap.querySelector(".dsn-embed-iframe");
+            if (iframe) fitMosaicEmbed(iframe);
+          });
+          ro.observe(wrap);
+        });
+      }
+    }
+
     return swiper;
+  }
+
+  /** Altura “natural” do dashboard Kibana mosaico (painel multi-viz). */
+  var MOSAIC_EMBED_NATURAL_H = 820;
+
+  function fitAllMosaicEmbeds(root) {
+    root.querySelectorAll(".dsn-embed-frame--mosaic .dsn-embed-iframe").forEach(fitMosaicEmbed);
+  }
+
+  /**
+   * Escala o iframe para caber no frame sem barra de scroll interna (Kibana body ~800px).
+   * Amplia o viewport interno (width/height / scale) e aplica transform scale.
+   */
+  function fitMosaicEmbed(iframe) {
+    var wrap = iframe.closest(".dsn-embed-frame--mosaic");
+    if (!wrap) return;
+    var availW = wrap.clientWidth;
+    var availH = wrap.clientHeight;
+    if (availW < 40 || availH < 40) return;
+
+    var naturalH = MOSAIC_EMBED_NATURAL_H;
+    var scale = Math.min(1, availH / naturalH);
+    if (scale <= 0) return;
+
+    iframe.style.position = "absolute";
+    iframe.style.top = "0";
+    iframe.style.left = "0";
+    iframe.style.width = Math.round(availW / scale) + "px";
+    iframe.style.height = Math.round(availH / scale) + "px";
+    iframe.style.minHeight = "0";
+    iframe.style.transform = "scale(" + scale + ")";
+    iframe.style.transformOrigin = "top left";
+    iframe.setAttribute("scrolling", "no");
+    iframe.style.overflow = "hidden";
   }
 
   function updateCarouselStatus(root, sw) {
@@ -103,6 +157,11 @@
         slide.querySelectorAll(".dsn-state--error").forEach(function (el) {
           el.hidden = false;
         });
+      } else {
+        iframes.forEach(fitMosaicEmbed);
+        requestAnimationFrame(function () {
+          iframes.forEach(fitMosaicEmbed);
+        });
       }
     }
 
@@ -111,12 +170,14 @@
       var loading = wrap && wrap.querySelector(".dsn-state--loading");
       var error = wrap && wrap.querySelector(".dsn-state--error");
       if (loading) loading.hidden = false;
+      fitMosaicEmbed(iframe);
 
       var done = false;
       function ok() {
         if (done) return;
         done = true;
         if (loading) loading.hidden = true;
+        fitMosaicEmbed(iframe);
         settleOne(true);
       }
       function bad() {
