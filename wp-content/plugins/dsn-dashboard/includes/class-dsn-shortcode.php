@@ -297,8 +297,8 @@ final class DSN_Shortcode
     private static function kibana_embed_path(string $dashboard_id): string
     {
         return '/app/dashboards#/view/' . $dashboard_id
-            . '?embed=true&_g=' . self::KIBANA_G
-            . '&hide-filter-bar=true';
+            . '?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true'
+            . '&_g=' . self::KIBANA_G;
     }
 
     /**

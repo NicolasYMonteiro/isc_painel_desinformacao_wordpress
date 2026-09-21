@@ -1,0 +1,28 @@
+{
+  "test": "TEST-V10",
+  "embedUrl": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-t1?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+  "queryLight": true,
+  "body": "rgba(0, 0, 0, 0)",
+  "html": "rgb(248, 250, 253)",
+  "bodyWhite": true,
+  "whiteHits": 2,
+  "darkHits": 0,
+  "canvases": 3,
+  "vega": 3,
+  "hasViz": true,
+  "textSample": "Dashboards - DSN Mosaic T1 Panel: Volume por tema Volume por tema Panel: Evolucao total mensal Evolucao total mensal Panel: Share por plataforma Share por plataforma ",
+  "candidates": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(248, 250, 253)",
+    "rgba(0, 0, 0, 0)",
+    "rgba(0, 0, 0, 0)",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+  ],
+  "pass": true,
+  "artifacts": {
+    "full": "docs/08-visual/assets/v10-kibana-embed-1280.png",
+    "crop": "docs/08-visual/assets/v10-kibana-embed-crop-1280.png",
+    "doc": "scripts/visual/kibana-theme.md"
+  }
+}

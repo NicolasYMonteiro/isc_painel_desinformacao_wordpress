@@ -1,5 +1,5 @@
 # Rascunho Kibana — montar via docker-compose (ADR-001)
-# Ajustar origem WP conforme DSN_PUBLIC_ORIGIN
+# Fonte de verdade em runtime: docker/kibana/kibana.yml (V10 tema claro)
 
 server.host: "0.0.0.0"
 server.publicBaseUrl: "http://localhost:5601"
@@ -8,3 +8,6 @@ elasticsearch.hosts: ["http://elasticsearch:9200"]
 
 server.securityResponseHeaders.disableEmbedding: false
 csp.frame_ancestors: ["'self'", "http://localhost:8080"]
+
+uiSettings.overrides:
+  "theme:darkMode": false

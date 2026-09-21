@@ -1,4 +1,4 @@
-# Kibana — embed no WordPress (ADR-001 / TASK-004)
+# Kibana — embed no WordPress (ADR-001 / TASK-004 / V10 tema claro)
 server.host: "0.0.0.0"
 server.publicBaseUrl: "http://localhost:5601"
 elasticsearch.hosts: ["http://elasticsearch:9200"]
@@ -10,3 +10,7 @@ csp.frame_ancestors: ["'self'", "http://localhost:8080"]
 telemetry.enabled: false
 newsfeed.enabled: false
 security.showInsecureClusterWarning: false
+
+# Preferir tema claro no UI (Kibana 8.x). Embeds também forçam theme:light na query.
+uiSettings.overrides:
+  "theme:darkMode": false

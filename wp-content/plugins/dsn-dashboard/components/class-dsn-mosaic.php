@@ -51,8 +51,8 @@ final class DSN_Mosaic
     public static function embed_path(string $dashboard_id): string
     {
         return '/app/dashboards#/view/' . $dashboard_id
-            . '?embed=true&_g=' . self::KIBANA_G
-            . '&hide-filter-bar=true';
+            . '?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true'
+            . '&_g=' . self::KIBANA_G;
     }
 
     private static function embed_wrapper(string $src, string $title, bool $eager): string

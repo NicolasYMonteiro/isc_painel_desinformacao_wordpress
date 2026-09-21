@@ -70,10 +70,10 @@
 - **TEST-V09:** **pass** (`v09-footer-verify.json`)
 
 ### TASK-V10 — Kibana tema claro ⚠️
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V07
 - **DoD:** Vega/bg branco; query embed light; `scripts/visual/kibana-theme.md`; iframe fundo `#FFFFFF`
-- **TEST-V10:** screenshot iframe branco
+- **TEST-V10:** **pass** (`v10-kibana-theme-verify.json` + screenshots)
 
 ### TASK-V11 — Gráficos R claros ⚠️
 - **Status:** Pending

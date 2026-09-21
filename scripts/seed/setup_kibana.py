@@ -15,10 +15,13 @@ import urllib.request
 KIBANA = "http://localhost:5601"
 H = {"Content-Type": "application/json", "kbn-xsrf": "true"}
 
-# Tokens alinhados ao host (--dsn-*) — RNF-005
-VEGA_BG = "#1e293b"
-VEGA_FG = "#e2e8f0"
-VEGA_ACCENT = "#38bdf8"
+# Tokens alinhados ao host claro (--dsn-*) — V10 / RNF-005
+VEGA_BG = "#FFFFFF"
+VEGA_FG = "#333333"
+VEGA_FG_SOFT = "#555555"
+VEGA_ACCENT = "#1351B4"
+VEGA_AXIS = "#CCCCCC"
+VEGA_GRID = "#F0F0F0"
 
 # Janela alinhada ao seed 2021–2024 (Rison para _g na URL de embed)
 EMBED_G = (
@@ -36,12 +39,12 @@ def _vega_config() -> dict:
             "titleFontSize": 12,
             "labelColor": VEGA_FG,
             "titleColor": VEGA_FG,
-            "domainColor": "#334155",
-            "tickColor": "#334155",
-            "gridColor": "#334155",
+            "domainColor": VEGA_AXIS,
+            "tickColor": VEGA_AXIS,
+            "gridColor": VEGA_GRID,
         },
         "title": {"color": VEGA_FG, "fontSize": 13},
-        "legend": {"labelColor": VEGA_FG, "titleColor": VEGA_FG},
+        "legend": {"labelColor": VEGA_FG_SOFT, "titleColor": VEGA_FG},
     }
 
 
@@ -808,7 +811,11 @@ def upsert_mosaic_eleicao_dashboards():
 
 
 def embed_path(did: str) -> str:
-    return f"/app/dashboards#/view/{did}?embed=true&_g={EMBED_G}&hide-filter-bar=true"
+    return (
+        f"/app/dashboards#/view/{did}"
+        f"?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true"
+        f"&_g={EMBED_G}"
+    )
 
 
 def main():

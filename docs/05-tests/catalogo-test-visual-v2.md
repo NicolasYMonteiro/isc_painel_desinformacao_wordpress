@@ -19,7 +19,7 @@ Cada TEST é o critério de aceite do gate da TASK correspondente. Evidência em
 | TEST-V07 | V07 | `.dsn-chart-card` + barra azul; **4–5** gráficos/bloco | screenshot placeholders |
 | TEST-V08 | V08 | Setas 40px círculo primary; Swiper ok | screenshot + navegação |
 | TEST-V09 | V09 | Footer `--dsn-primary-dark`; texto claro | screenshot footer |
-| TEST-V10 | V10 | Iframe Kibana fundo `#FFFFFF` | screenshot iframe + `kibana-theme.md` |
+| TEST-V10 | V10 | Iframe Kibana fundo `#FFFFFF` | **pass** — `v10-kibana-theme-verify.json` + `kibana-theme.md` |
 | TEST-V11 | V11 | 3 gráficos R com labs + valores; sem theme_gray | screenshots R |
 | TEST-V12 | V12 | ES ≈ R para leigo (teste cego) | registro teste cego |
 | TEST-V13 | V13 | ≥3 KPI + barra + linha por slide; 100vh sem scroll 1280/1920 | 3 slides screenshot |
