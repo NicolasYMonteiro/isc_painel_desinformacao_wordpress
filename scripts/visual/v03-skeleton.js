@@ -124,7 +124,9 @@ async function capture(page, url, stem, viewport) {
   await page.waitForSelector('.dsn-dashboard--institutional', { timeout: 20000 });
   const png = path.join(OUT, `${stem}.png`);
   await page.screenshot({ path: png, fullPage: true });
+  const chartCount = await page.locator('.dsn-charts__placeholder').count();
   const data = await measure(page);
+  data.chartCount = chartCount;
   data.url = url;
   data.viewport = viewport;
   data.screenshot = path.relative(path.join(__dirname, '../..'), png).replace(/\\/g, '/');
@@ -180,11 +182,15 @@ async function capture(page, url, stem, viewport) {
       sectionsOk: rPlat.present.every((p) => p.ok),
       containerPct: rPlat.containerPct,
     },
+    chartCount: r1280.chartCount,
+    chartsOk: r1280.chartCount >= 4 && r1280.chartCount <= 5,
     pass:
       r1280.present.every((p) => p.ok) &&
       breadcrumbGone &&
       !!r1280.headerFooterSameBlue &&
       padOk &&
+      r1280.chartCount >= 4 &&
+      r1280.chartCount <= 5 &&
       r1280.darkHits.length === 0 &&
       r1280.inlineStyles.length === 0 &&
       r1280.containerPct >= 79 &&

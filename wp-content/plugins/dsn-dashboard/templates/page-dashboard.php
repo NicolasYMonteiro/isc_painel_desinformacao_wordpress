@@ -79,8 +79,11 @@ $dsn_subtitle = $dsn_subtitle ?? 'Visão geral das menções por tema e platafor
 
     <section class="dsn-charts" aria-label="Gráficos">
       <div class="dsn-charts__grid">
-        <div class="dsn-charts__placeholder">Gráfico A</div>
-        <div class="dsn-charts__placeholder">Gráfico B</div>
+        <div class="dsn-charts__placeholder">Gráfico 1</div>
+        <div class="dsn-charts__placeholder">Gráfico 2</div>
+        <div class="dsn-charts__placeholder">Gráfico 3</div>
+        <div class="dsn-charts__placeholder">Gráfico 4</div>
+        <div class="dsn-charts__placeholder">Gráfico 5</div>
       </div>
     </section>
 

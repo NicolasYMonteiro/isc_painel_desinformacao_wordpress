@@ -51,8 +51,8 @@
 ### TASK-V07 — Wrapper de gráficos
 - **Status:** Pending
 - **Depends-on:** V03
-- **DoD:** `.dsn-chart-card` + título c/ barra azul; grid ≥2 col; placeholder
-- **TEST-V07:** screenshot wrappers
+- **DoD:** `.dsn-chart-card` + título c/ barra azul; **4–5 gráficos** por bloco abaixo dos KPIs; grid ~3 col desktop / 1 col mobile; placeholder
+- **TEST-V07:** screenshot com 4–5 wrappers
 
 ### TASK-V08 — Carrossel institucional
 - **Status:** Pending

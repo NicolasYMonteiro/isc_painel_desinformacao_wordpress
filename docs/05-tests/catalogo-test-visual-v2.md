@@ -16,7 +16,7 @@ Cada TEST é o critério de aceite do gate da TASK correspondente. Evidência em
 | TEST-V04 | V04 | Header 64–72px `#1351B4`; breadcrumb `#F8F8F8` / texto soft | screenshot lado a lado PCDaS |
 | TEST-V05 | V05 | H1 32px / sub 16px; filtros linha; labels amigáveis | screenshot + checklist labels |
 | TEST-V06 | V06 | KPI cards claros; ≥3 col desktop | screenshots 1280/1920/375 |
-| TEST-V07 | V07 | `.dsn-chart-card` + barra azul no título; ≥2 col | screenshot placeholders |
+| TEST-V07 | V07 | `.dsn-chart-card` + barra azul; **4–5** gráficos/bloco | screenshot placeholders |
 | TEST-V08 | V08 | Setas 40px círculo primary; Swiper ok | screenshot + navegação |
 | TEST-V09 | V09 | Footer `--dsn-primary-dark`; texto claro | screenshot footer |
 | TEST-V10 | V10 | Iframe Kibana fundo `#FFFFFF` | screenshot iframe + `kibana-theme.md` |

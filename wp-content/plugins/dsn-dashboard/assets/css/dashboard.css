@@ -187,7 +187,8 @@
 
 .dsn-charts__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 4–5 gráficos: 3 colunas no desktop (última linha com 1–2 cards) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--dsn-gap);
 }
 
@@ -195,7 +196,7 @@
   background: var(--dsn-bg);
   border: 1px dashed var(--dsn-border);
   border-radius: var(--dsn-radius);
-  min-height: 220px;
+  min-height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;

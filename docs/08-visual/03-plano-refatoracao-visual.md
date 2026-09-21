@@ -31,7 +31,7 @@
 | V04 | TASK-V04 | Header (sem breadcrumb — feedback V03) | Pending | CSS/HTML header | TEST-V04 |
 | V05 | TASK-V05 | Título + subtítulo + filtros | Pending | labels amigáveis | TEST-V05 |
 | V06 | TASK-V06 | Cards KPI claros | Pending | grid KPI ≥3 col | TEST-V06 |
-| V07 | TASK-V07 | Wrapper de gráficos (casca) | Pending | `.dsn-chart-card` | TEST-V07 |
+| V07 | TASK-V07 | Wrapper de gráficos (casca) | Pending | `.dsn-chart-card`; **4–5** por bloco | TEST-V07 |
 | V08 | TASK-V08 | Carrossel setas institucionais | Pending | Swiper restyle | TEST-V08 |
 | V09 | TASK-V09 | Footer institucional | Pending | footer = `--dsn-primary` (mesmo azul do header) | TEST-V09 |
 | V10 | TASK-V10 | Kibana tema claro | Pending | `kibana-theme.md`, Vega claro, query `theme:light` | TEST-V10 |
