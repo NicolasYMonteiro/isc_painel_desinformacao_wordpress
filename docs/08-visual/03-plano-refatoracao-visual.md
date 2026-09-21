@@ -37,7 +37,7 @@
 | V10 | TASK-V10 | Kibana tema claro | **Done** | `kibana-theme.md`, Vega claro, query `theme:light`; `v10-*` | TEST-V10 |
 | V11 | TASK-V11 | Gráficos R (títulos/eixos/valores) | **Done** | `theme_dsn.R`; Shiny ggplot2; `v11-*` | TEST-V11 |
 | V12 | TASK-V12 | Homogeneização ES ↔ R | **Done** | `06-homogeneidade-es-r.md`, `07-teste-cego-es-r.md`, `v12-*` | TEST-V12 |
-| V13 | TASK-V13 | Mosaico dos slides no layout vertical | Pending | grid 12, 100vh | TEST-V13 |
+| V13 | TASK-V13 | Mosaico dos slides no layout vertical | **Done** | Grid 12 + Kibana embed; `v13-*` | TEST-V13 |
 | V14 | TASK-V14 | Largura responsiva 80/100 | Pending | screenshots multi-viewport | TEST-V14 |
 | V15 | TASK-V15 | Auditoria tema claro + glossário | Pending | `05-glossario-amigavel.md` | TEST-V15 |
 | V16 | TASK-V16 | Validação final | Pending | `04-relatorio-final.md`, axe | TEST-V16 |
@@ -92,4 +92,4 @@ Ver checklist no prompt e em `04-relatorio-final.md` (a criar na V16).
 
 ## Próximo passo operacional
 
-**V12 Done.** Após `ok, avance` → **V13** (mosaico slides no layout vertical).
+**V13 Done.** Após `ok, avance` → **V14** (largura responsiva 80/100).

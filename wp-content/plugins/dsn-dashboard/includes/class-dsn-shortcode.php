@@ -50,12 +50,14 @@ final class DSN_Shortcode
     }
 
     /**
-     * Slides do carrossel institucional (V08) — conteúdo rico entra em V10–V13.
+     * Slides institucionais (V13 mosaico): ≥3 KPI + Kibana multi-painel (barra + linha) na mesma fatia.
      *
-     * @return array<int, array{title:string,subtitle:string,kicker:string,kpis:array,charts:array}>
+     * @return array<int, array<string, mixed>>
      */
     private static function institutional_slides(string $page): array
     {
+        $kibana = rtrim((string) (getenv('DSN_KIBANA_URL') ?: 'http://localhost:5601'), '/');
+
         if ($page === 'plataforma') {
             $defs = [
                 [
@@ -63,18 +65,30 @@ final class DSN_Shortcode
                     'subtitle' => 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.',
                     'kicker' => 'Visão geral · dados fictícios',
                     'kpi' => 'data/kpis-global-plataforma.json',
+                    'pattern' => 'C',
+                    'slice' => ['dimension' => 'global', 'value' => 'platform_angle'],
+                    'dashboard' => 'dsn-mosaic-p1',
+                    'embed_title' => 'Mosaico — volume por plataforma (barras + evolução)',
                 ],
                 [
                     'title' => 'WhatsApp',
                     'subtitle' => 'O que circula no WhatsApp: tendência, temas e destaque do período.',
                     'kicker' => 'Visão por canal · dados fictícios',
                     'kpi' => 'data/kpis-whatsapp.json',
+                    'pattern' => 'B',
+                    'slice' => ['dimension' => 'platform', 'value' => 'WhatsApp'],
+                    'dashboard' => 'dsn-mosaic-whatsapp',
+                    'embed_title' => 'Mosaico — WhatsApp (barras por tema + série temporal)',
                 ],
                 [
                     'title' => 'YouTube',
                     'subtitle' => 'O que circula no YouTube: tendência, temas e destaque do período.',
                     'kicker' => 'Visão por canal · dados fictícios',
                     'kpi' => 'data/kpis-youtube.json',
+                    'pattern' => 'B',
+                    'slice' => ['dimension' => 'platform', 'value' => 'YouTube'],
+                    'dashboard' => 'dsn-mosaic-youtube',
+                    'embed_title' => 'Mosaico — YouTube (barras por tema + série temporal)',
                 ],
             ];
         } else {
@@ -84,18 +98,30 @@ final class DSN_Shortcode
                     'subtitle' => 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.',
                     'kicker' => 'Visão geral · dados fictícios',
                     'kpi' => 'data/kpis-global-tema.json',
+                    'pattern' => 'C',
+                    'slice' => ['dimension' => 'global', 'value' => 'all'],
+                    'dashboard' => 'dsn-mosaic-t1',
+                    'embed_title' => 'Mosaico — plataformas × temas (barras + evolução)',
                 ],
                 [
                     'title' => 'Eleição',
                     'subtitle' => 'Como a desinformação sobre eleição evolui no tempo e onde se concentra.',
                     'kicker' => 'Visão por tema · dados fictícios',
                     'kpi' => 'data/kpis-eleicao.json',
+                    'pattern' => 'A',
+                    'slice' => ['dimension' => 'theme', 'value' => 'eleicao'],
+                    'dashboard' => 'dsn-mosaic-eleicao',
+                    'embed_title' => 'Mosaico — eleição (barras + série temporal)',
                 ],
                 [
                     'title' => 'Vacinas',
                     'subtitle' => 'Como a desinformação sobre vacinas evolui no tempo e onde se concentra.',
                     'kicker' => 'Visão por tema · dados fictícios',
                     'kpi' => 'data/kpis-vacinas.json',
+                    'pattern' => 'A',
+                    'slice' => ['dimension' => 'theme', 'value' => 'vacinas'],
+                    'dashboard' => 'dsn-mosaic-vacinas',
+                    'embed_title' => 'Mosaico — vacinas (barras + série temporal)',
                 ],
             ];
         }
@@ -104,79 +130,96 @@ final class DSN_Shortcode
         foreach ($defs as $def) {
             $json = DSN_KPI::load_json($def['kpi']);
             $raw = $json['kpis'] ?? self::fallback_kpis();
+            $path = DSN_Mosaic::embed_path($def['dashboard']);
             $slides[] = [
                 'title' => $def['title'],
                 'subtitle' => $def['subtitle'],
                 'kicker' => $def['kicker'],
+                'pattern' => $def['pattern'],
+                'slice' => $def['slice'],
                 'kpis' => self::friendly_kpis(array_slice($raw, 0, 3)),
-                'charts' => self::institutional_charts($page),
+                'charts' => self::institutional_mosaic_charts($def),
+                'embed' => [
+                    'src' => $kibana . $path,
+                    'title' => $def['embed_title'],
+                    'dashboard' => $def['dashboard'],
+                ],
             ];
         }
         return $slides;
     }
 
     /**
-     * Casca de gráficos institucionais (V07) — títulos amigáveis; conteúdo nas fases V10+.
+     * Slots analíticos do mosaico (host): documenta barra + linha na mesma fatia (RNF-003 = 1 iframe Kibana).
      *
-     * @return array<int, array{id:string,title:string,subtitle:string}>
+     * @param array<string, mixed> $def
+     * @return array<int, array{id:string,title:string,subtitle:string,kind:string}>
      */
-    private static function institutional_charts(string $page): array
+    private static function institutional_mosaic_charts(array $def): array
     {
-        if ($page === 'plataforma') {
+        $dim = (string) ($def['slice']['dimension'] ?? 'global');
+        if ($dim === 'platform') {
             return [
                 [
-                    'id' => 'chart-volume-plataforma',
-                    'title' => 'Menções por plataforma',
-                    'subtitle' => 'Comparativo do volume total entre canais',
+                    'id' => 'slot-bars',
+                    'kind' => 'bars',
+                    'title' => 'Menções por tema',
+                    'subtitle' => 'Barras estratificadas na fatia do canal',
                 ],
                 [
-                    'id' => 'chart-evolucao-mensal',
-                    'title' => 'Evolução mensal das menções',
-                    'subtitle' => 'Série temporal de 2021 a 2024',
+                    'id' => 'slot-line',
+                    'kind' => 'line',
+                    'title' => 'Evolução mensal',
+                    'subtitle' => 'Série temporal 2021–2024',
                 ],
                 [
-                    'id' => 'chart-temas-por-canal',
-                    'title' => 'Temas mais citados por canal',
-                    'subtitle' => 'Principais assuntos em cada plataforma',
-                ],
-                [
-                    'id' => 'chart-participacao',
-                    'title' => 'Participação de cada plataforma',
-                    'subtitle' => 'Fatia relativa no total de menções',
-                ],
-                [
-                    'id' => 'chart-estados',
-                    'title' => 'Menções por estado',
-                    'subtitle' => 'Onde o volume se concentra no país',
+                    'id' => 'slot-extra',
+                    'kind' => 'extra',
+                    'title' => 'Temas × ano',
+                    'subtitle' => 'Densidade complementar no mosaico',
                 ],
             ];
         }
-
+        if ($dim === 'theme') {
+            return [
+                [
+                    'id' => 'slot-line',
+                    'kind' => 'line',
+                    'title' => 'Evolução mensal',
+                    'subtitle' => 'Série temporal 2021–2024 no tema',
+                ],
+                [
+                    'id' => 'slot-bars',
+                    'kind' => 'bars',
+                    'title' => 'Menções por plataforma',
+                    'subtitle' => 'Barras estratificadas na fatia do tema',
+                ],
+                [
+                    'id' => 'slot-extra',
+                    'kind' => 'extra',
+                    'title' => 'Estados em destaque',
+                    'subtitle' => 'Concentração geográfica no mosaico',
+                ],
+            ];
+        }
         return [
             [
-                'id' => 'chart-volume-tema',
-                'title' => 'Menções por tema',
-                'subtitle' => 'Comparativo do volume entre assuntos',
+                'id' => 'slot-bars',
+                'kind' => 'bars',
+                'title' => 'Volume estratificado',
+                'subtitle' => 'Barras por tema ou plataforma',
             ],
             [
-                'id' => 'chart-evolucao-mensal',
-                'title' => 'Evolução mensal das menções',
-                'subtitle' => 'Série temporal de 2021 a 2024',
+                'id' => 'slot-line',
+                'kind' => 'line',
+                'title' => 'Evolução mensal',
+                'subtitle' => 'Série temporal 2021–2024',
             ],
             [
-                'id' => 'chart-plataformas',
-                'title' => 'Menções por plataforma',
-                'subtitle' => 'Onde cada tema circula com mais força',
-            ],
-            [
-                'id' => 'chart-estados',
-                'title' => 'Menções por estado',
-                'subtitle' => 'Distribuição geográfica do volume',
-            ],
-            [
-                'id' => 'chart-variacao-anual',
-                'title' => 'Variação anual por tema',
-                'subtitle' => 'Comparação entre anos do período',
+                'id' => 'slot-extra',
+                'kind' => 'extra',
+                'title' => 'Participação relativa',
+                'subtitle' => 'Share no mosaico Kibana',
             ],
         ];
     }

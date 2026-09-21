@@ -124,7 +124,9 @@ $home = home_url('/');
         <?php foreach ($dsn_slides as $i => $slide) : ?>
           <div class="swiper-slide dsn-slide dsn-slide--institutional"
                data-layout="institutional"
-               data-state="ready"
+               data-state="loading"
+               data-mosaic-pattern="<?php echo esc_attr((string) ($slide['pattern'] ?? 'C')); ?>"
+               data-slice-dimension="<?php echo esc_attr((string) (($slide['slice']['dimension'] ?? 'global'))); ?>"
                data-slide-index="<?php echo (int) ($i + 1); ?>">
             <?php include DSN_DASH_PATH . 'templates/partials/panel-slide.php'; ?>
           </div>

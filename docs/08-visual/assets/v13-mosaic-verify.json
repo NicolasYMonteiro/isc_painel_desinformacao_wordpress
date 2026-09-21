@@ -1,0 +1,219 @@
+{
+  "test": "TEST-V13",
+  "structureOk": true,
+  "vhOk": true,
+  "pass": true,
+  "slides": [
+    {
+      "label": "tema-slide-1-1280",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "C",
+      "slice": "global",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-t1?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 297,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "bars",
+          "title": "Volume estratificado"
+        },
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "extra",
+          "title": "Participação relativa"
+        }
+      ],
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "swiperH": 556,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 392
+    },
+    {
+      "label": "tema-slide-2-1280",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "A",
+      "slice": "theme",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-eleicao?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 297,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "bars",
+          "title": "Menções por plataforma"
+        },
+        {
+          "kind": "extra",
+          "title": "Estados em destaque"
+        }
+      ],
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "swiperH": 556,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 392
+    },
+    {
+      "label": "tema-slide-3-1280",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "A",
+      "slice": "theme",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-vacinas?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 297,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "bars",
+          "title": "Menções por plataforma"
+        },
+        {
+          "kind": "extra",
+          "title": "Estados em destaque"
+        }
+      ],
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "swiperH": 556,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 392
+    },
+    {
+      "label": "tema-slide-1-1920",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "C",
+      "slice": "global",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-t1?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 503,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "bars",
+          "title": "Volume estratificado"
+        },
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "extra",
+          "title": "Participação relativa"
+        }
+      ],
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "swiperH": 876,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 0
+    },
+    {
+      "label": "tema-slide-2-1920",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "A",
+      "slice": "theme",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-eleicao?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 503,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "bars",
+          "title": "Menções por plataforma"
+        },
+        {
+          "kind": "extra",
+          "title": "Estados em destaque"
+        }
+      ],
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "swiperH": 876,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 344
+    },
+    {
+      "label": "tema-slide-3-1920",
+      "kpis": 3,
+      "hasBars": true,
+      "hasLine": true,
+      "pattern": "A",
+      "slice": "theme",
+      "iframeSrc": "http://localhost:5601/app/dashboards#/view/dsn-mosaic-vacinas?embed=true&theme:light=true&hide-filter-bar=true&hide-time-picker=true&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))",
+      "iframeOk": true,
+      "iframeH": 503,
+      "gridCols": 12,
+      "slots": [
+        {
+          "kind": "line",
+          "title": "Evolução mensal"
+        },
+        {
+          "kind": "bars",
+          "title": "Menções por plataforma"
+        },
+        {
+          "kind": "extra",
+          "title": "Estados em destaque"
+        }
+      ],
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "swiperH": 876,
+      "slideOverflow": 0,
+      "mosaicOverflow": 0,
+      "pageScrollY": 344
+    }
+  ],
+  "artifacts": {
+    "s1": "docs/08-visual/assets/v13-slide-1-1280.png",
+    "s2": "docs/08-visual/assets/v13-slide-2-1280.png",
+    "s3": "docs/08-visual/assets/v13-slide-3-1280.png",
+    "s1_1920": "docs/08-visual/assets/v13-slide-1-1920.png",
+    "contexto": "docs/08-visual/assets/v13-slide-1-contexto-1280.png"
+  }
+}

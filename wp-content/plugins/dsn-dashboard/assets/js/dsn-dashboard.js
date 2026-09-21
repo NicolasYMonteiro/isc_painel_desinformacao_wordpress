@@ -6,10 +6,13 @@
     var initial = Math.max(0, (parseInt(root.getAttribute("data-initial-slide"), 10) || 1) - 1);
     var speed = (window.dsnDash && window.dsnDash.transitionMs) || 280;
 
+    var isInstitutional = root.getAttribute('data-dsn-layout') === 'institutional'
+      || root.classList.contains('dsn-dashboard--institutional');
+
     var swiper = new Swiper(root.querySelector(".dsn-swiper"), {
       slidesPerView: 1,
       speed: speed,
-      autoHeight: true,
+      autoHeight: !isInstitutional,
       keyboard: { enabled: true },
       navigation: {
         nextEl: root.querySelector(".swiper-button-next"),
@@ -52,7 +55,11 @@
     }
 
     if (slide.getAttribute("data-layout") === "institutional") {
-      setState(slide, "ready");
+      if (slide.querySelector(".dsn-embed-iframe")) {
+        wireMosaicSlide(slide);
+      } else {
+        setState(slide, "ready");
+      }
       return;
     }
 

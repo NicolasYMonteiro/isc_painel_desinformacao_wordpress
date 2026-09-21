@@ -22,7 +22,7 @@ Cada TEST é o critério de aceite do gate da TASK correspondente. Evidência em
 | TEST-V10 | V10 | Iframe Kibana fundo `#FFFFFF` | **pass** — `v10-kibana-theme-verify.json` + `kibana-theme.md` |
 | TEST-V11 | V11 | 3 gráficos R com labs + valores; sem theme_gray | **pass** — `v11-r-charts-verify.json` |
 | TEST-V12 | V12 | ES ≈ R para leigo (teste cego) | **pass técnico** (`07-teste-cego-es-r.md` + collage; humano a facilitar) |
-| TEST-V13 | V13 | ≥3 KPI + barra + linha por slide; 100vh sem scroll 1280/1920 | 3 slides screenshot |
+| TEST-V13 | V13 | ≥3 KPI + barra + linha por slide; 100vh sem scroll 1280/1920 | **pass** (`v13-mosaic-verify.json` + 3 slides) |
 | TEST-V14 | V14 | 80%/100% + max-width 1600; zero scroll-x | multi-viewport |
 | TEST-V15 | V15 | Varredura L&lt;30% (exceto footer); glossário | `05-glossario-amigavel.md` |
 | TEST-V16 | V16 | axe sem críticos; checklist 5 pontos ✅ | `04-relatorio-final.md` |

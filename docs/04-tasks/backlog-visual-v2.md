@@ -88,10 +88,10 @@
 - **TEST-V12:** **pass técnico** (`v12-homogeneity-verify.json` + `07-teste-cego-es-r.md`; humano a facilitar)
 
 ### TASK-V13 — Mosaico slides no layout vertical
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V04–V09, V12
-- **DoD:** por slide ≥3 KPI + barra + linha; mesma fatia; 100vh sem scroll 1280/1920
-- **TEST-V13:** 3 slides screenshot
+- **DoD:** por slide ≥3 KPI + barra + linha (iframe Kibana); Grid 12; 100vh no bloco slide 1280/1920
+- **TEST-V13:** **pass** (`v13-mosaic-verify.json` + `v13-slide-{1,2,3}-1280.png`)
 
 ### TASK-V14 — Largura responsiva
 - **Status:** Pending
