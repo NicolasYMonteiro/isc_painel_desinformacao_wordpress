@@ -1,0 +1,90 @@
+{
+  "hasInstitutional": true,
+  "theme": "light",
+  "present": [
+    {
+      "sel": "header.dsn-header",
+      "ok": true
+    },
+    {
+      "sel": "nav.dsn-breadcrumb",
+      "ok": true
+    },
+    {
+      "sel": "section.dsn-title",
+      "ok": true
+    },
+    {
+      "sel": "section.dsn-filters",
+      "ok": true
+    },
+    {
+      "sel": "section.dsn-kpis",
+      "ok": true
+    },
+    {
+      "sel": "section.dsn-charts",
+      "ok": true
+    },
+    {
+      "sel": "footer.dsn-footer",
+      "ok": true
+    }
+  ],
+  "blocks": [
+    {
+      "sel": "header.dsn-header",
+      "bg": "rgb(19, 81, 180)",
+      "lum": 0.09318593851537434,
+      "h": 80
+    },
+    {
+      "sel": "nav.dsn-breadcrumb",
+      "bg": "rgb(248, 248, 248)",
+      "lum": 0.938685728457888,
+      "h": 41
+    },
+    {
+      "sel": "section.dsn-title",
+      "bg": "rgb(255, 255, 255)",
+      "lum": 1,
+      "h": 101
+    },
+    {
+      "sel": "section.dsn-filters",
+      "bg": "rgb(255, 255, 255)",
+      "lum": 1,
+      "h": 122
+    },
+    {
+      "sel": "section.dsn-kpis",
+      "bg": "rgb(255, 255, 255)",
+      "lum": 1,
+      "h": 146
+    },
+    {
+      "sel": "section.dsn-charts",
+      "bg": "rgb(248, 248, 248)",
+      "lum": 0.938685728457888,
+      "h": 270
+    },
+    {
+      "sel": "footer.dsn-footer",
+      "bg": "rgb(12, 50, 111)",
+      "lum": 0.0350706406023059,
+      "h": 60
+    }
+  ],
+  "darkHits": [],
+  "inlineStyles": [],
+  "containerWidth": 1024,
+  "viewportWidth": 1280,
+  "containerPct": 80,
+  "bodyClass": "wp-singular page-template-default page page-id-5 wp-embed-responsive wp-theme-twentytwentyfive dsn-institutional",
+  "url": "http://localhost:8080/por-plataforma/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshot": "docs/08-visual/assets/v03-esqueleto-por-plataforma-1280.png"
+}

@@ -20,12 +20,44 @@ final class DSN_Shortcode
                 'page' => 'tema',
                 'slide' => '1',
                 'height' => '70vh',
+                'layout' => 'institutional', // V03+: PCDaS; layout="legacy" = mosaico dark
             ],
             $atts,
             'dsn_dashboard'
         );
 
         $page = in_array($atts['page'], ['tema', 'plataforma'], true) ? $atts['page'] : 'tema';
+
+        if (($atts['layout'] ?? 'institutional') !== 'legacy') {
+            return self::render_institutional($page);
+        }
+
+        return self::render_legacy($atts, $page);
+    }
+
+    /** Layout vertical institucional (TASK-V03 esqueleto). */
+    private static function render_institutional(string $page): string
+    {
+        if ($page === 'plataforma') {
+            $dsn_page = 'plataforma';
+            $dsn_title = 'Menções por plataforma';
+            $dsn_subtitle = 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.';
+            $dsn_breadcrumb = 'Início / Por Plataforma / Visão geral';
+        } else {
+            $dsn_page = 'tema';
+            $dsn_title = 'Menções por tema';
+            $dsn_subtitle = 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.';
+            $dsn_breadcrumb = 'Início / Por Tema / Visão geral';
+        }
+
+        ob_start();
+        include DSN_DASH_PATH . 'templates/page-dashboard.php';
+        return (string) ob_get_clean();
+    }
+
+    /** Shell legado (mosaico dark / Swiper) — mantido para regressão até V13. */
+    private static function render_legacy(array $atts, string $page): string
+    {
         $initial = max(1, min(4, (int) $atts['slide']));
         $height = esc_attr($atts['height']);
 

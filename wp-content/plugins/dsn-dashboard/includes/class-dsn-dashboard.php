@@ -30,18 +30,30 @@ final class DSN_Dashboard
             return;
         }
 
-        wp_enqueue_style(
-            'swiper',
-            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
-            [],
-            '11'
-        );
-        /* V02 — tokens claros (canônicos); shell legado ainda sobrescreve até V03+ */
+        /* V02 — tokens claros (canônicos) */
         wp_enqueue_style(
             'dsn-design-tokens',
             DSN_DASH_URL . 'assets/css/design-tokens.css',
             [],
             DSN_DASH_VERSION
+        );
+
+        if ($this->is_institutional_layout()) {
+            /* V03 — esqueleto institucional (sem Swiper) */
+            wp_enqueue_style(
+                'dsn-dashboard-institutional',
+                DSN_DASH_URL . 'assets/css/dashboard.css',
+                ['dsn-design-tokens'],
+                DSN_DASH_VERSION
+            );
+            return;
+        }
+
+        wp_enqueue_style(
+            'swiper',
+            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+            [],
+            '11'
         );
         wp_enqueue_style(
             'dsn-dashboard',
@@ -74,16 +86,21 @@ final class DSN_Dashboard
 
     public function body_class(array $classes): array
     {
-        if ($this->is_dashboard_page()) {
+        if (!$this->is_dashboard_page()) {
+            return $classes;
+        }
+        if ($this->is_institutional_layout()) {
+            $classes[] = 'dsn-institutional';
+        } else {
             $classes[] = 'dsn-no-scroll';
         }
         return $classes;
     }
 
-    /** BUG-001: trava overflow também no <html>. */
+    /** BUG-001: trava overflow também no <html> (somente layout legado fullscreen). */
     public function html_class(string $output): string
     {
-        if (!$this->is_dashboard_page()) {
+        if (!$this->is_dashboard_page() || $this->is_institutional_layout()) {
             return $output;
         }
         if (str_contains($output, 'dsn-html-lock')) {
@@ -100,6 +117,23 @@ final class DSN_Dashboard
             ) ?? $output;
         }
         return trim($output . ' class="dsn-html-lock"');
+    }
+
+    /** Layout institucional é o default do shortcode desde V03. */
+    private function is_institutional_layout(): bool
+    {
+        if (!$this->is_dashboard_page()) {
+            return false;
+        }
+        $post = get_post();
+        if (!$post) {
+            return false;
+        }
+        // layout="legacy" no shortcode → shell dark/mosaico
+        return !preg_match(
+            '/\[dsn_dashboard[^\]]*layout\s*=\s*[\'"]legacy[\'"]/',
+            $post->post_content
+        );
     }
 
     private function is_dashboard_page(): bool

@@ -1,0 +1,270 @@
+/**
+ * DSN-DASH — Layout institucional (TASK-V03 esqueleto)
+ * Apenas faixas/estrutura. Zero tema escuro. Cores só via tokens.
+ */
+
+.dsn-dashboard--institutional {
+  background: var(--dsn-bg-alt);
+  color: var(--dsn-text);
+  font-family: var(--dsn-font-family);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 0 24px;
+}
+
+/* —— Header (faixa primary) —— */
+.dsn-header {
+  background: var(--dsn-primary);
+  color: #ffffff;
+  min-height: 64px;
+}
+
+.dsn-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dsn-gap);
+  min-height: 64px;
+  padding: 8px 0;
+}
+
+.dsn-header__brand {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dsn-header__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.dsn-header__link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--dsn-radius);
+  font-size: var(--dsn-font-size-small);
+}
+
+.dsn-header__link.is-active,
+.dsn-header__link:hover,
+.dsn-header__link:focus-visible {
+  background: var(--dsn-primary-dark);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* —— Breadcrumb —— */
+.dsn-breadcrumb {
+  background: var(--dsn-bg-alt);
+  border-bottom: 1px solid var(--dsn-border);
+  padding: 10px 0;
+}
+
+.dsn-breadcrumb__text {
+  margin: 0;
+  color: var(--dsn-text-soft);
+  font-size: var(--dsn-font-size-small);
+}
+
+/* —— Título —— */
+.dsn-title {
+  background: var(--dsn-bg);
+  padding: 24px 0 8px;
+}
+
+.dsn-title__heading {
+  margin: 0 0 8px;
+  font-size: var(--dsn-font-size-h1);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dsn-text);
+}
+
+.dsn-title__sub {
+  margin: 0;
+  font-size: var(--dsn-font-size-sub);
+  color: var(--dsn-text-soft);
+  line-height: 1.4;
+}
+
+/* —— Filtros —— */
+.dsn-filters {
+  background: var(--dsn-bg);
+  border-top: 1px solid var(--dsn-border);
+  border-bottom: 1px solid var(--dsn-border);
+  padding: 16px 0;
+}
+
+.dsn-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.dsn-filters__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--dsn-font-size-small);
+  color: var(--dsn-text-soft);
+}
+
+.dsn-filters__select {
+  height: 40px;
+  min-width: 160px;
+  border: 1px solid var(--dsn-chart-axis);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg);
+  color: var(--dsn-text);
+  padding: 0 10px;
+  font-family: inherit;
+}
+
+.dsn-filters__submit {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.dsn-filters__hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+}
+
+/* —— KPIs (placeholders V03) —— */
+.dsn-kpis {
+  background: var(--dsn-bg);
+  padding: 24px 0;
+}
+
+.dsn-kpis__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dsn-gap);
+}
+
+.dsn-kpis__placeholder {
+  background: var(--dsn-bg);
+  border: 1px dashed var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dsn-text-soft);
+  font-size: var(--dsn-font-size-small);
+}
+
+/* —— Charts (placeholders V03) —— */
+.dsn-charts {
+  background: var(--dsn-bg-alt);
+  padding: 24px 0;
+}
+
+.dsn-charts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dsn-gap);
+}
+
+.dsn-charts__placeholder {
+  background: var(--dsn-bg);
+  border: 1px dashed var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dsn-text-soft);
+  font-size: var(--dsn-font-size-small);
+}
+
+/* —— Footer (única faixa escura permitida) —— */
+.dsn-footer {
+  background: var(--dsn-primary-dark);
+  color: #ffffff;
+  padding: 20px 0;
+  margin-top: 8px;
+}
+
+.dsn-footer__text {
+  margin: 0;
+  font-size: var(--dsn-font-size-small);
+  opacity: 0.9;
+}
+
+@media (max-width: 1023px) {
+  .dsn-kpis__grid,
+  .dsn-charts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dsn-filters__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dsn-filters__select,
+  .dsn-filters__submit {
+    width: 100%;
+  }
+}
+
+/* Institucional: limpar chrome WP; painel full-bleed do host */
+body.dsn-institutional {
+  background: var(--dsn-bg-alt);
+  margin: 0;
+}
+
+body.dsn-institutional .wp-site-blocks > header,
+body.dsn-institutional .wp-site-blocks > footer,
+body.dsn-institutional header.wp-block-template-part,
+body.dsn-institutional footer.wp-block-template-part,
+body.dsn-institutional .wp-block-template-part[data-area="header"],
+body.dsn-institutional .wp-block-template-part[data-area="footer"],
+body.dsn-institutional .entry-header,
+body.dsn-institutional .wp-block-post-title,
+body.dsn-institutional .wp-block-post-featured-image,
+body.dsn-institutional #wpadminbar {
+  display: none !important;
+}
+
+/* Quebrar coluna estreita do tema (Twenty Twenty-Five) para o 80% valer vs viewport */
+body.dsn-institutional .wp-site-blocks,
+body.dsn-institutional .entry-content,
+body.dsn-institutional .wp-block-post-content,
+body.dsn-institutional main,
+body.dsn-institutional .wp-block-group,
+body.dsn-institutional .wp-block-post {
+  max-width: none !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.dsn-institutional .dsn-dashboard--institutional {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0 0 24px;
+}
