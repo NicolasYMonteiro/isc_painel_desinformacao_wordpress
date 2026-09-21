@@ -1,0 +1,30 @@
+{
+  "test": "TEST-V08",
+  "slideCount": 3,
+  "titleSlide1": "Menções por tema",
+  "titleSlide2": "Eleição",
+  "navigated": true,
+  "status1": "Visão 1 de 3",
+  "status2": "Visão 2 de 3",
+  "bulletCount": 3,
+  "button": {
+    "w": 40,
+    "h": 40,
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(19, 81, 180)",
+    "radius": "50%"
+  },
+  "buttonOk": true,
+  "hover": {
+    "bg": "rgb(19, 81, 180)",
+    "color": "rgb(255, 255, 255)"
+  },
+  "video": "docs/08-visual/assets/v08-carousel-nav.webm",
+  "artifacts": {
+    "slide1": "docs/08-visual/assets/v08-carousel-slide1-1280.png",
+    "slide2": "docs/08-visual/assets/v08-carousel-slide2-1280.png",
+    "context": "docs/08-visual/assets/v08-carousel-contexto-1280.png",
+    "video": "docs/08-visual/assets/v08-carousel-nav.webm"
+  },
+  "pass": true
+}

@@ -9,6 +9,7 @@
     var swiper = new Swiper(root.querySelector(".dsn-swiper"), {
       slidesPerView: 1,
       speed: speed,
+      autoHeight: true,
       keyboard: { enabled: true },
       navigation: {
         nextEl: root.querySelector(".swiper-button-next"),
@@ -20,6 +21,14 @@
       },
       initialSlide: initial,
       watchOverflow: true,
+      on: {
+        init: function (sw) {
+          updateCarouselStatus(root, sw);
+        },
+        slideChange: function (sw) {
+          updateCarouselStatus(root, sw);
+        },
+      },
     });
 
     root.querySelectorAll(".dsn-slide").forEach(function (slide) {
@@ -29,9 +38,21 @@
     return swiper;
   }
 
+  function updateCarouselStatus(root, sw) {
+    var pos = root.querySelector(".dsn-carousel-status__pos");
+    if (pos && sw) {
+      pos.textContent = String((sw.realIndex || 0) + 1);
+    }
+  }
+
   function wireSlide(slide) {
     var state = slide.getAttribute("data-state") || "loading";
     if (state === "empty") {
+      return;
+    }
+
+    if (slide.getAttribute("data-layout") === "institutional") {
+      setState(slide, "ready");
       return;
     }
 

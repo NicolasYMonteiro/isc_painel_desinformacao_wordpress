@@ -39,13 +39,37 @@ final class DSN_Dashboard
         );
 
         if ($this->is_institutional_layout()) {
-            /* V03 — esqueleto institucional (sem Swiper) */
+            wp_enqueue_style(
+                'swiper',
+                'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+                [],
+                '11'
+            );
             wp_enqueue_style(
                 'dsn-dashboard-institutional',
                 DSN_DASH_URL . 'assets/css/dashboard.css',
-                ['dsn-design-tokens'],
+                ['swiper', 'dsn-design-tokens'],
                 DSN_DASH_VERSION
             );
+            wp_enqueue_script(
+                'swiper',
+                'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+                [],
+                '11',
+                true
+            );
+            wp_enqueue_script(
+                'dsn-dashboard',
+                DSN_DASH_URL . 'assets/js/dsn-dashboard.js',
+                ['swiper'],
+                DSN_DASH_VERSION,
+                true
+            );
+            wp_localize_script('dsn-dashboard', 'dsnDash', [
+                'kibanaUrl' => getenv('DSN_KIBANA_URL') ?: 'http://localhost:5601',
+                'shinyUrl' => getenv('DSN_SHINY_URL') ?: 'http://localhost:3838',
+                'transitionMs' => 280,
+            ]);
             return;
         }
 

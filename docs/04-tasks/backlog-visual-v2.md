@@ -58,10 +58,10 @@
 - **TEST-V07:** **pass** (`v07-chart-cards-verify.json`)
 
 ### TASK-V08 — Carrossel institucional
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V03
-- **DoD:** setas 40px círculo primary; hover invertido; Swiper ok
-- **TEST-V08:** screenshot + navegação
+- **DoD:** setas 40px círculo primary; hover invertido; indicadores discretos; Swiper com ≥3 visões; vídeo curto de navegação
+- **TEST-V08:** **pass** (`v08-carousel-verify.json` + `v08-carousel-nav.webm`)
 
 ### TASK-V09 — Footer institucional
 - **Status:** Pending

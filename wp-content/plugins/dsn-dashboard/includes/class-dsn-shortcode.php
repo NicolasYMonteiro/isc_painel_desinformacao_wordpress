@@ -38,26 +38,81 @@ final class DSN_Shortcode
     /** Layout vertical institucional (TASK-V03 esqueleto). */
     private static function render_institutional(string $page): string
     {
-        if ($page === 'plataforma') {
-            $dsn_page = 'plataforma';
-            $dsn_title = 'Menções por plataforma';
-            $dsn_subtitle = 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.';
-            $kpi_file = 'data/kpis-global-plataforma.json';
-        } else {
-            $dsn_page = 'tema';
-            $dsn_title = 'Menções por tema';
-            $dsn_subtitle = 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.';
-            $kpi_file = 'data/kpis-global-tema.json';
-        }
-
-        $json = DSN_KPI::load_json($kpi_file);
-        $raw = $json['kpis'] ?? self::fallback_kpis();
-        $dsn_kpis = self::friendly_kpis(array_slice($raw, 0, 3));
-        $dsn_charts = self::institutional_charts($dsn_page);
+        $dsn_page = $page === 'plataforma' ? 'plataforma' : 'tema';
+        $dsn_slides = self::institutional_slides($dsn_page);
+        $first = $dsn_slides[0] ?? [];
+        $dsn_title = (string) ($first['title'] ?? 'Painel de desinformação');
+        $dsn_subtitle = (string) ($first['subtitle'] ?? '');
 
         ob_start();
         include DSN_DASH_PATH . 'templates/page-dashboard.php';
         return (string) ob_get_clean();
+    }
+
+    /**
+     * Slides do carrossel institucional (V08) — conteúdo rico entra em V10–V13.
+     *
+     * @return array<int, array{title:string,subtitle:string,kicker:string,kpis:array,charts:array}>
+     */
+    private static function institutional_slides(string $page): array
+    {
+        if ($page === 'plataforma') {
+            $defs = [
+                [
+                    'title' => 'Menções por plataforma',
+                    'subtitle' => 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.',
+                    'kicker' => 'Visão geral · dados fictícios',
+                    'kpi' => 'data/kpis-global-plataforma.json',
+                ],
+                [
+                    'title' => 'WhatsApp',
+                    'subtitle' => 'O que circula no WhatsApp: tendência, temas e destaque do período.',
+                    'kicker' => 'Visão por canal · dados fictícios',
+                    'kpi' => 'data/kpis-whatsapp.json',
+                ],
+                [
+                    'title' => 'YouTube',
+                    'subtitle' => 'O que circula no YouTube: tendência, temas e destaque do período.',
+                    'kicker' => 'Visão por canal · dados fictícios',
+                    'kpi' => 'data/kpis-youtube.json',
+                ],
+            ];
+        } else {
+            $defs = [
+                [
+                    'title' => 'Menções por tema',
+                    'subtitle' => 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.',
+                    'kicker' => 'Visão geral · dados fictícios',
+                    'kpi' => 'data/kpis-global-tema.json',
+                ],
+                [
+                    'title' => 'Eleição',
+                    'subtitle' => 'Como a desinformação sobre eleição evolui no tempo e onde se concentra.',
+                    'kicker' => 'Visão por tema · dados fictícios',
+                    'kpi' => 'data/kpis-eleicao.json',
+                ],
+                [
+                    'title' => 'Vacinas',
+                    'subtitle' => 'Como a desinformação sobre vacinas evolui no tempo e onde se concentra.',
+                    'kicker' => 'Visão por tema · dados fictícios',
+                    'kpi' => 'data/kpis-vacinas.json',
+                ],
+            ];
+        }
+
+        $slides = [];
+        foreach ($defs as $def) {
+            $json = DSN_KPI::load_json($def['kpi']);
+            $raw = $json['kpis'] ?? self::fallback_kpis();
+            $slides[] = [
+                'title' => $def['title'],
+                'subtitle' => $def['subtitle'],
+                'kicker' => $def['kicker'],
+                'kpis' => self::friendly_kpis(array_slice($raw, 0, 3)),
+                'charts' => self::institutional_charts($page),
+            ];
+        }
+        return $slides;
     }
 
     /**

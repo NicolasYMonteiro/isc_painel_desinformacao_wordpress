@@ -21,7 +21,8 @@ $home = home_url('/');
 <div class="dsn-dashboard dsn-dashboard--institutional"
      data-dsn-theme="light"
      data-dsn-layout="institutional"
-     data-page="<?php echo esc_attr($dsn_page); ?>">
+     data-page="<?php echo esc_attr($dsn_page); ?>"
+     data-initial-slide="1">
 
   <!-- ===== HEADER INSTITUCIONAL DO PROJETO (site) ===== -->
   <header class="dsn-site" role="banner">
@@ -114,116 +115,28 @@ $home = home_url('/');
       </div>
     </div>
 
-    <section class="dsn-title">
-      <p class="dsn-title__kicker">Análise visual · dados fictícios</p>
-      <h1 class="dsn-title__heading"><?php echo esc_html($dsn_title); ?></h1>
-      <p class="dsn-title__sub"><?php echo esc_html($dsn_subtitle); ?></p>
-      <div class="dsn-title__meta">
-        <span class="dsn-title__meta-item"><strong>Organização</strong> DSN-DASH</span>
-        <span class="dsn-title__meta-item"><strong>Período</strong> 2021–2024</span>
-        <span class="dsn-title__meta-item"><strong>Eixo</strong> <?php echo $dsn_page === 'plataforma' ? 'Por plataforma' : 'Por tema'; ?></span>
-      </div>
-    </section>
-
-    <section class="dsn-filters" aria-label="Filtros">
-      <div class="dsn-filters__head">
-        <h2 class="dsn-filters__heading">Filtros</h2>
-        <p class="dsn-filters__lead">Refine a visão por tema, plataforma, ano e estado.</p>
-      </div>
-      <div class="dsn-filters__row">
-        <label class="dsn-filters__label">
-          <span class="dsn-filters__label-text">Tema</span>
-          <select class="dsn-filters__select" name="tema" disabled aria-disabled="true">
-            <option>Todos os temas</option>
-            <option>Eleição</option>
-            <option>Vacinas</option>
-            <option>Saúde</option>
-          </select>
-        </label>
-        <label class="dsn-filters__label">
-          <span class="dsn-filters__label-text">Plataforma</span>
-          <select class="dsn-filters__select" name="plataforma" disabled aria-disabled="true">
-            <option>Todas as plataformas</option>
-            <option>WhatsApp</option>
-            <option>YouTube</option>
-            <option>Facebook</option>
-          </select>
-        </label>
-        <label class="dsn-filters__label">
-          <span class="dsn-filters__label-text">Ano</span>
-          <select class="dsn-filters__select" name="ano" disabled aria-disabled="true">
-            <option>2021–2024</option>
-            <option>2024</option>
-            <option>2023</option>
-            <option>2022</option>
-            <option>2021</option>
-          </select>
-        </label>
-        <label class="dsn-filters__label">
-          <span class="dsn-filters__label-text">Estado</span>
-          <select class="dsn-filters__select" name="estado" disabled aria-disabled="true">
-            <option>Todos os estados</option>
-            <option>SP</option>
-            <option>RJ</option>
-            <option>MG</option>
-            <option>BA</option>
-          </select>
-        </label>
-        <div class="dsn-filters__actions">
-          <button type="button" class="dsn-filters__submit" disabled>Aplicar filtros</button>
-        </div>
-      </div>
-      <p class="dsn-filters__hint">Os filtros serão ligados aos dados nas próximas fases.</p>
-    </section>
-
-    <section class="dsn-kpis" aria-label="Indicadores">
-      <div class="dsn-kpis__head">
-        <h2 class="dsn-kpis__heading">Indicadores principais</h2>
-        <p class="dsn-kpis__lead">Resumo do período selecionado, com variação em relação ao ano anterior.</p>
-      </div>
-      <?php
-      $dsn_kpis = $dsn_kpis ?? [];
-      if ($dsn_kpis !== []) {
-          echo DSN_KPI::render_grid($dsn_kpis);
-      } else {
-          echo '<div class="dsn-kpis__grid">';
-          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-          echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-          echo '</div>';
-      }
-      ?>
-    </section>
-
-    <section class="dsn-charts" aria-label="Gráficos">
-      <div class="dsn-charts__head">
-        <h2 class="dsn-charts__heading">Gráficos</h2>
-        <p class="dsn-charts__lead">Visualizações do painel — a casca está pronta; os dados entram nas próximas fases.</p>
-      </div>
-      <div class="dsn-charts__grid">
-        <?php
-        $dsn_charts = $dsn_charts ?? [];
-        foreach ($dsn_charts as $chart) :
-            $cid = esc_attr((string) ($chart['id'] ?? ''));
-            $ctitle = esc_html((string) ($chart['title'] ?? 'Gráfico'));
-            $csub = esc_html((string) ($chart['subtitle'] ?? ''));
-            ?>
-          <article class="dsn-chart-card" data-chart-id="<?php echo $cid; ?>">
-            <header class="dsn-chart-card__header">
-              <h3 class="dsn-chart-card__title"><?php echo $ctitle; ?></h3>
-              <?php if ($csub !== '') : ?>
-                <p class="dsn-chart-card__subtitle"><?php echo $csub; ?></p>
-              <?php endif; ?>
-            </header>
-            <div class="dsn-chart-card__body" role="img" aria-label="Área reservada para o gráfico">
-              <div class="dsn-chart-card__placeholder">
-                <span class="dsn-chart-card__placeholder-text">Área do gráfico</span>
-              </div>
-            </div>
-          </article>
+    <?php
+    $dsn_slides = $dsn_slides ?? [];
+    $slide_total = max(1, count($dsn_slides));
+    ?>
+    <div class="swiper dsn-swiper dsn-swiper--institutional" aria-label="Visões do painel">
+      <div class="swiper-wrapper">
+        <?php foreach ($dsn_slides as $i => $slide) : ?>
+          <div class="swiper-slide dsn-slide dsn-slide--institutional"
+               data-layout="institutional"
+               data-state="ready"
+               data-slide-index="<?php echo (int) ($i + 1); ?>">
+            <?php include DSN_DASH_PATH . 'templates/partials/panel-slide.php'; ?>
+          </div>
         <?php endforeach; ?>
       </div>
-    </section>
+      <button type="button" class="swiper-button-prev dsn-carousel-btn" aria-label="Visão anterior"></button>
+      <button type="button" class="swiper-button-next dsn-carousel-btn" aria-label="Próxima visão"></button>
+      <div class="swiper-pagination dsn-carousel-pagination" aria-label="Posição do carrossel"></div>
+      <p class="dsn-carousel-status" aria-live="polite">
+        Visão <span class="dsn-carousel-status__pos">1</span> de <?php echo (int) $slide_total; ?>
+      </p>
+    </div>
 
     <footer class="dsn-footer" role="contentinfo">
       <p class="dsn-footer__text">DSN-DASH — dados fictícios para demonstração · layout institucional v2</p>

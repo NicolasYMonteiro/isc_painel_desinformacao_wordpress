@@ -32,7 +32,7 @@
 | V05 | TASK-V05 | Título + subtítulo + filtros | **Done** | labels amigáveis; `assets/v05-*` | TEST-V05 |
 | V06 | TASK-V06 | Cards KPI claros | **Done** | grid ≥3; `assets/v06-*` | TEST-V06 |
 | V07 | TASK-V07 | Wrapper de gráficos (casca) | **Done** | `.dsn-chart-card`; 5 cards; `v07-*` | TEST-V07 |
-| V08 | TASK-V08 | Carrossel setas institucionais | Pending | Swiper restyle | TEST-V08 |
+| V08 | TASK-V08 | Carrossel institucional | **Done** | setas primary; `v08-*` + webm | TEST-V08 |
 | V09 | TASK-V09 | Footer institucional | Pending | footer = `--dsn-primary` (mesmo azul do header) | TEST-V09 |
 | V10 | TASK-V10 | Kibana tema claro | Pending | `kibana-theme.md`, Vega claro, query `theme:light` | TEST-V10 |
 | V11 | TASK-V11 | Gráficos R (títulos/eixos/valores) | Pending | `scripts/visual/theme_dsn.R` | TEST-V11 |
@@ -92,4 +92,4 @@ Ver checklist no prompt e em `04-relatorio-final.md` (a criar na V16).
 
 ## Próximo passo operacional
 
-**V07 Done.** Após `ok, avance` → **V08** (carrossel institucional) ou **V09** (footer) / **V10** (Kibana claro) conforme prioridade do DAG.
+**V08 Done.** Após `ok, avance` → **V09** (footer institucional).

@@ -763,7 +763,95 @@
   color: var(--dsn-text-soft);
 }
 
-/* —— Footer (mesmo azul claro do header) —— */
+/* —— Carrossel institucional (V08) —— */
+.dsn-swiper--institutional {
+  position: relative;
+  background: var(--dsn-bg);
+  padding-bottom: 56px;
+  overflow: hidden;
+}
+
+.dsn-swiper--institutional .swiper-slide {
+  box-sizing: border-box;
+}
+
+.dsn-carousel-btn {
+  width: 40px !important;
+  height: 40px !important;
+  margin-top: 0 !important;
+  top: auto !important;
+  bottom: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--dsn-primary) !important;
+  border-radius: 50% !important;
+  color: var(--dsn-primary) !important;
+  box-shadow: none !important;
+}
+
+.dsn-carousel-btn::after {
+  font-size: 14px !important;
+  font-weight: 700;
+  color: inherit !important;
+}
+
+.dsn-carousel-btn:hover,
+.dsn-carousel-btn:focus-visible {
+  background: var(--dsn-primary) !important;
+  color: #ffffff !important;
+  outline: 2px solid var(--dsn-primary);
+  outline-offset: 2px;
+}
+
+.dsn-swiper--institutional .swiper-button-prev {
+  left: 32px !important;
+}
+
+.dsn-swiper--institutional .swiper-button-next {
+  right: 32px !important;
+}
+
+.dsn-carousel-pagination {
+  bottom: 14px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  width: auto !important;
+}
+
+.dsn-carousel-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px !important;
+  background: var(--dsn-border);
+  opacity: 1;
+}
+
+.dsn-carousel-pagination .swiper-pagination-bullet-active {
+  background: var(--dsn-primary);
+}
+
+.dsn-carousel-status {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 1023px) {
+  .dsn-swiper--institutional .swiper-button-prev {
+    left: 12px !important;
+  }
+
+  .dsn-swiper--institutional .swiper-button-next {
+    right: 12px !important;
+  }
+}
+
+/* —— Footer (mesmo azul claro do header do painel) —— */
 .dsn-footer {
   background: var(--dsn-primary);
   color: #ffffff;
