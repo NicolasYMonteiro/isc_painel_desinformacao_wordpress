@@ -12,7 +12,8 @@
     var swiper = new Swiper(root.querySelector(".dsn-swiper"), {
       slidesPerView: 1,
       speed: speed,
-      autoHeight: !isInstitutional,
+      /* Institucional: altura acompanha mosaico (gráficos), não trava em 100vh */
+      autoHeight: true,
       keyboard: { enabled: true },
       navigation: {
         nextEl: root.querySelector(".swiper-button-next"),
@@ -28,13 +29,16 @@
         init: function (sw) {
           updateCarouselStatus(root, sw);
           fitAllMosaicEmbeds(root);
+          updateSwiperHeight(sw);
         },
         slideChange: function (sw) {
           updateCarouselStatus(root, sw);
           fitAllMosaicEmbeds(root);
+          updateSwiperHeight(sw);
         },
-        resize: function () {
+        resize: function (sw) {
           fitAllMosaicEmbeds(root);
+          updateSwiperHeight(sw);
         },
       },
     });
@@ -46,12 +50,14 @@
     if (isInstitutional) {
       window.addEventListener("resize", function () {
         fitAllMosaicEmbeds(root);
+        updateSwiperHeight(swiper);
       });
       if (typeof ResizeObserver !== "undefined") {
         root.querySelectorAll(".dsn-embed-frame--mosaic").forEach(function (wrap) {
           var ro = new ResizeObserver(function () {
             var iframe = wrap.querySelector(".dsn-embed-iframe");
             if (iframe) fitMosaicEmbed(iframe);
+            updateSwiperHeight(swiper);
           });
           ro.observe(wrap);
         });
@@ -61,35 +67,55 @@
     return swiper;
   }
 
-  /** Altura “natural” do dashboard Kibana mosaico (painel multi-viz). */
-  var MOSAIC_EMBED_NATURAL_H = 820;
+  function updateSwiperHeight(sw) {
+    if (!sw) return;
+    if (typeof sw.updateAutoHeight === "function") {
+      sw.updateAutoHeight(0);
+    } else if (typeof sw.update === "function") {
+      sw.update();
+    }
+  }
+
+  /** Altura natural do dashboard Kibana mosaico (multi-painel). */
+  var MOSAIC_EMBED_NATURAL_H = 780;
+  /** Piso: gráficos legíveis mesmo em viewport baixo. */
+  var MOSAIC_EMBED_MIN_H = 520;
 
   function fitAllMosaicEmbeds(root) {
     root.querySelectorAll(".dsn-embed-frame--mosaic .dsn-embed-iframe").forEach(fitMosaicEmbed);
   }
 
   /**
-   * Escala o iframe para caber no frame sem barra de scroll interna (Kibana body ~800px).
-   * Amplia o viewport interno (width/height / scale) e aplica transform scale.
+   * Dimensiona o frame pelo tamanho dos gráficos (preferência: escala 1:1).
+   * Só reduz com scale quando o viewport não comporta a altura natural.
    */
   function fitMosaicEmbed(iframe) {
     var wrap = iframe.closest(".dsn-embed-frame--mosaic");
     if (!wrap) return;
-    var availW = wrap.clientWidth;
-    var availH = wrap.clientHeight;
-    if (availW < 40 || availH < 40) return;
 
-    var naturalH = MOSAIC_EMBED_NATURAL_H;
-    var scale = Math.min(1, availH / naturalH);
+    var availW = wrap.clientWidth || wrap.parentElement.clientWidth;
+    if (availW < 40) return;
+
+    var softCap = Math.floor(window.innerHeight * 0.78);
+    var targetH = Math.max(
+      MOSAIC_EMBED_MIN_H,
+      Math.min(MOSAIC_EMBED_NATURAL_H, softCap)
+    );
+
+    wrap.style.height = targetH + "px";
+    wrap.style.minHeight = targetH + "px";
+    wrap.style.maxHeight = "none";
+
+    var scale = Math.min(1, targetH / MOSAIC_EMBED_NATURAL_H);
     if (scale <= 0) return;
 
     iframe.style.position = "absolute";
     iframe.style.top = "0";
     iframe.style.left = "0";
     iframe.style.width = Math.round(availW / scale) + "px";
-    iframe.style.height = Math.round(availH / scale) + "px";
+    iframe.style.height = Math.round(MOSAIC_EMBED_NATURAL_H) + "px";
     iframe.style.minHeight = "0";
-    iframe.style.transform = "scale(" + scale + ")";
+    iframe.style.transform = scale < 0.999 ? "scale(" + scale + ")" : "none";
     iframe.style.transformOrigin = "top left";
     iframe.setAttribute("scrolling", "no");
     iframe.style.overflow = "hidden";
