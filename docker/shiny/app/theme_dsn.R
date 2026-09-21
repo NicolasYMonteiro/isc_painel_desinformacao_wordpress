@@ -15,7 +15,7 @@ DSN_AXIS <- "#CCCCCC"
 DSN_BG <- "#FFFFFF"
 
 dsn_palette <- function(n = 4) {
-  cols <- c(DSN_PRIMARY, DSN_SUCCESS, DSN_WARNING, "#818CF8", DSN_DANGER, DSN_ACCENT)
+  cols <- c(DSN_PRIMARY, DSN_SUCCESS, DSN_WARNING, DSN_DANGER, "#1351B4", DSN_ACCENT)
   rep(cols, length.out = max(1L, as.integer(n)))
 }
 
@@ -48,4 +48,22 @@ theme_dsn <- function(base_size = 13, base_family = "sans") {
 
 dsn_fmt <- function(x) {
   format(round(as.numeric(x)), big.mark = ",", scientific = FALSE, trim = TRUE)
+}
+
+#' Labels compactos de eixo (evita sobreposição em cards estreitos)
+dsn_fmt_axis <- function(x) {
+  x <- as.numeric(x)
+  ifelse(
+    is.na(x),
+    "",
+    ifelse(
+      abs(x) >= 1e6,
+      paste0(format(round(x / 1e6, 1), nsmall = 0, trim = TRUE), "M"),
+      ifelse(
+        abs(x) >= 1e3,
+        paste0(format(round(x / 1e3), nsmall = 0, trim = TRUE), "k"),
+        as.character(round(x))
+      )
+    )
+  )
 }

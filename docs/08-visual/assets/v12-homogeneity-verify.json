@@ -1,0 +1,43 @@
+{
+  "test": "TEST-V12",
+  "tokens": {
+    "bg": "#FFFFFF",
+    "ink": "#333333",
+    "inkSoft": "#555555",
+    "primary": "#1351B4",
+    "axis": "#CCCCCC",
+    "grid": "#F0F0F0"
+  },
+  "shiny": {
+    "body": "rgb(255, 255, 255)",
+    "titleBorder": "rgb(19, 81, 180)",
+    "titleSize": "18px",
+    "cards": 3
+  },
+  "kibana": {
+    "html": "rgb(248, 250, 253)",
+    "body": "rgba(0, 0, 0, 0)",
+    "panelBg": "rgb(255, 255, 255)",
+    "titles": [
+      "Panel: Volume por temaVolume por tema",
+      "Panel: Evolucao total mensalEvolucao total mensal",
+      "Panel: Share por plataformaShare por plataforma"
+    ],
+    "canvases": 3
+  },
+  "tokenParity": {
+    "fundoBrancoAmbos": true,
+    "tituloBarraAzulR": true,
+    "cardsR": true,
+    "kibanaPlots": true,
+    "tokensDoc": "docs/08-visual/06-homogeneidade-es-r.md"
+  },
+  "pass": true,
+  "artifacts": {
+    "rCard": "docs/08-visual/assets/v12-r-bars-card.png",
+    "kibanaCrop": "docs/08-visual/assets/v12-kibana-bars-crop.png",
+    "collage": "docs/08-visual/assets/v12-blind-collage-1280.png",
+    "blindTest": "docs/08-visual/07-teste-cego-es-r.md",
+    "tokensDoc": "docs/08-visual/06-homogeneidade-es-r.md"
+  }
+}

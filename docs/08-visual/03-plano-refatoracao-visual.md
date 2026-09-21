@@ -36,7 +36,7 @@
 | V09 | TASK-V09 | Footer institucional | **Done** | full-bleed primary; `v09-*` | TEST-V09 |
 | V10 | TASK-V10 | Kibana tema claro | **Done** | `kibana-theme.md`, Vega claro, query `theme:light`; `v10-*` | TEST-V10 |
 | V11 | TASK-V11 | Gráficos R (títulos/eixos/valores) | **Done** | `theme_dsn.R`; Shiny ggplot2; `v11-*` | TEST-V11 |
-| V12 | TASK-V12 | Homogeneização ES ↔ R | Pending | teste cego | TEST-V12 |
+| V12 | TASK-V12 | Homogeneização ES ↔ R | **Done** | `06-homogeneidade-es-r.md`, `07-teste-cego-es-r.md`, `v12-*` | TEST-V12 |
 | V13 | TASK-V13 | Mosaico dos slides no layout vertical | Pending | grid 12, 100vh | TEST-V13 |
 | V14 | TASK-V14 | Largura responsiva 80/100 | Pending | screenshots multi-viewport | TEST-V14 |
 | V15 | TASK-V15 | Auditoria tema claro + glossário | Pending | `05-glossario-amigavel.md` | TEST-V15 |
@@ -92,4 +92,4 @@ Ver checklist no prompt e em `04-relatorio-final.md` (a criar na V16).
 
 ## Próximo passo operacional
 
-**V11 Done.** Após `ok, avance` → **V12** (homogeneização ES ↔ R).
+**V12 Done.** Após `ok, avance` → **V13** (mosaico slides no layout vertical).

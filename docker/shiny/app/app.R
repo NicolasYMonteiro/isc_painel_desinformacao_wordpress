@@ -72,17 +72,18 @@ plot_platform_bars <- function(df) {
     ) +
     scale_x_continuous(
       expand = expansion(mult = c(0, 0.22)),
-      labels = dsn_fmt
+      breaks = scales::pretty_breaks(n = 4),
+      labels = dsn_fmt_axis
     ) +
     coord_cartesian(clip = "off") +
     labs(
-      title = "Por plataforma",
-      subtitle = "Engajamento (soma)",
+      title = NULL,
+      subtitle = NULL,
       x = "Menções",
       y = "Plataforma"
     ) +
     theme_dsn() +
-    theme(plot.margin = margin(8, 28, 8, 8))
+    theme(plot.margin = margin(8, 28, 8, 8), axis.text.x = element_text(size = 11))
 }
 
 plot_yearly_line <- function(df) {
@@ -92,7 +93,7 @@ plot_yearly_line <- function(df) {
       ggplot() +
         annotate("text", x = 0.5, y = 0.5, label = "Sem série anual", color = DSN_INK_SOFT) +
         theme_dsn() +
-        labs(title = "Evolução anual", x = "Ano", y = "Menções")
+        labs(title = NULL, x = "Ano", y = "Menções")
     )
   }
   ggplot(agg, aes(x = year, y = mencoes)) +
@@ -107,13 +108,14 @@ plot_yearly_line <- function(df) {
     ) +
     scale_x_continuous(breaks = agg$year) +
     scale_y_continuous(
-      labels = dsn_fmt,
+      breaks = scales::pretty_breaks(n = 4),
+      labels = dsn_fmt_axis,
       expand = expansion(mult = c(0.05, 0.2))
     ) +
     coord_cartesian(clip = "off") +
     labs(
-      title = "Evolução anual",
-      subtitle = "Total de menções por ano",
+      title = NULL,
+      subtitle = NULL,
       x = "Ano",
       y = "Menções"
     ) +
@@ -128,7 +130,7 @@ plot_theme_bars <- function(df) {
       ggplot() +
         annotate("text", x = 0.5, y = 0.5, label = "Sem temas", color = DSN_INK_SOFT) +
         theme_dsn() +
-        labs(title = "Menções por tema", x = "Menções", y = "Tema")
+        labs(title = NULL, x = "Menções", y = "Tema")
     )
   }
   n <- nrow(agg)
@@ -144,18 +146,19 @@ plot_theme_bars <- function(df) {
     ) +
     scale_fill_manual(values = dsn_palette(n)) +
     scale_x_continuous(
-      labels = dsn_fmt,
+      breaks = scales::pretty_breaks(n = 4),
+      labels = dsn_fmt_axis,
       expand = expansion(mult = c(0, 0.22))
     ) +
     coord_cartesian(clip = "off") +
     labs(
-      title = "Menções por tema",
-      subtitle = "Top 8 temas monitorados",
+      title = NULL,
+      subtitle = NULL,
       x = "Menções",
       y = "Tema"
     ) +
     theme_dsn() +
-    theme(plot.margin = margin(8, 28, 8, 8))
+    theme(plot.margin = margin(8, 28, 8, 8), axis.text.x = element_text(size = 11))
 }
 
 ui <- fluidPage(
@@ -174,38 +177,80 @@ ui <- fluidPage(
       font-weight: 700;
       margin: 0 0 4px;
       border-left: 4px solid %s;
-      padding-left: 10px;
+      padding-left: 12px;
     }
     .dsn-shiny-lead {
       color: %s;
-      font-size: 13px;
+      font-size: 14px;
       margin: 0 0 14px;
-      padding-left: 14px;
+      padding-left: 16px;
     }
-    .dsn-plot-wrap {
+    /* Casca alinhada a .dsn-chart-card (V07/V12) */
+    .dsn-shiny-card {
       background: %s;
       border: 1px solid #E6E6E6;
       border-radius: 4px;
-      padding: 6px 8px 4px;
+      padding: 16px;
       margin-bottom: 8px;
-      min-height: 420px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      min-height: 440px;
     }
-    .dsn-plot-wrap .shiny-plot-output,
-    .dsn-plot-wrap .shiny-plot-output img {
+    .dsn-shiny-card__title {
+      margin: 0 0 6px;
+      padding-left: 12px;
+      border-left: 4px solid %s;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: %s;
+    }
+    .dsn-shiny-card__subtitle {
+      margin: 0 0 12px;
+      padding-left: 16px;
+      font-size: 14px;
+      color: %s;
+      line-height: 1.35;
+    }
+    .dsn-shiny-card .shiny-plot-output,
+    .dsn-shiny-card .shiny-plot-output img {
       width: 100%% !important;
       max-width: 100%%;
-      height: 400px !important;
+      height: 360px !important;
     }
-  ", DSN_BG, DSN_INK, DSN_INK, DSN_PRIMARY, DSN_INK_SOFT, DSN_BG)))),
+  ", DSN_BG, DSN_INK, DSN_INK, DSN_PRIMARY, DSN_INK_SOFT, DSN_BG, DSN_PRIMARY, DSN_INK, DSN_INK_SOFT)))),
   div(
     class = "dsn-shiny-title",
     "Visualizações R — painel de desinformação"
   ),
   p(class = "dsn-shiny-lead", "Gráficos ggplot2 com tema claro DSGov (dados fictícios)."),
   fluidRow(
-    column(4, div(class = "dsn-plot-wrap", plotOutput("plot_platform", height = "400px", width = "100%"))),
-    column(4, div(class = "dsn-plot-wrap", plotOutput("plot_yearly", height = "400px", width = "100%"))),
-    column(4, div(class = "dsn-plot-wrap", plotOutput("plot_theme", height = "400px", width = "100%")))
+    column(
+      4,
+      div(
+        class = "dsn-shiny-card",
+        h3(class = "dsn-shiny-card__title", "Por plataforma"),
+        p(class = "dsn-shiny-card__subtitle", "Engajamento (soma)"),
+        plotOutput("plot_platform", height = "360px", width = "100%")
+      )
+    ),
+    column(
+      4,
+      div(
+        class = "dsn-shiny-card",
+        h3(class = "dsn-shiny-card__title", "Evolução anual"),
+        p(class = "dsn-shiny-card__subtitle", "Total de menções por ano"),
+        plotOutput("plot_yearly", height = "360px", width = "100%")
+      )
+    ),
+    column(
+      4,
+      div(
+        class = "dsn-shiny-card",
+        h3(class = "dsn-shiny-card__title", "Menções por tema"),
+        p(class = "dsn-shiny-card__subtitle", "Top 8 temas monitorados"),
+        plotOutput("plot_theme", height = "360px", width = "100%")
+      )
+    )
   )
 )
 

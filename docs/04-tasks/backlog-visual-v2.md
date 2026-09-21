@@ -82,10 +82,10 @@
 - **TEST-V11:** **pass** (`v11-r-charts-verify.json` + collage R+Kibana)
 
 ### TASK-V12 — Homogeneização ES ↔ R
-- **Status:** Pending
+- **Status:** Done
 - **Depends-on:** V10, V11
-- **DoD:** mesma casca visual; teste cego
-- **TEST-V12:** registro do teste cego
+- **DoD:** tokens ES↔R; casca título barra azul; collage cego; labels eixo compactos R
+- **TEST-V12:** **pass técnico** (`v12-homogeneity-verify.json` + `07-teste-cego-es-r.md`; humano a facilitar)
 
 ### TASK-V13 — Mosaico slides no layout vertical
 - **Status:** Pending
