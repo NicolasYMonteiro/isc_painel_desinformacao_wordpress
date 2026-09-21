@@ -62,12 +62,13 @@ def _plot_frame(
     top: int = 6,
 ) -> dict:
     """
-    Painéis medidos (embed 1280, hidePanelTitles, h≈20 → ~400px úteis):
-      half ≈ 640×400 | full ≈ 1280×400
-    Importante: plot+padding NÃO pode exceder o painel (senão Kibana escala ↓).
+    Painéis medidos (embed 1280, com títulos de painel, h:20 → ~400px total):
+      half ≈ 640×400 | full ≈ 1280×400; chrome do título ~40px.
+    Plot+padding deve caber na área útil (~360px) para não escalar ↓.
     """
     plot_w = max(int(width or 550), 520)
-    plot_h = max(int(height or 340), 300)
+    # Altura útil com título: ~360 → plot default 300
+    plot_h = max(int(height or 300), 280)
     return {
         "autosize": "none",
         "width": plot_w,
@@ -493,7 +494,7 @@ def upsert_dashboard(did: str, title: str, viz_id: str):
             "hits": 0,
             "description": "DSN-DASH",
             "panelsJSON": json.dumps(panels),
-            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": True}),
+            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": False}),
             "version": 1,
             "timeRestore": True,
             "timeFrom": "2021-01-01T00:00:00.000Z",
@@ -547,7 +548,7 @@ def upsert_multi_panel_dashboard(did: str, title: str, panels_spec: list[dict]):
             "hits": 0,
             "description": "DSN-DASH mosaico multi-painel",
             "panelsJSON": json.dumps(panels),
-            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": True}),
+            "optionsJSON": json.dumps({"useMargins": False, "hidePanelTitles": False}),
             "version": 1,
             "timeRestore": True,
             "timeFrom": "2021-01-01T00:00:00.000Z",
@@ -909,18 +910,18 @@ def upsert_mosaic_pattern_c():
         "Volume por tema",
         "theme",
         width=1170,
-        height=340,
+        height=300,
         size=15,
     )
     upsert_vega_raw(
         "viz-mosaic-t1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=550, height=340),
+        vega_line_global_spec("Evolucao total mensal", width=550, height=300),
     )
     upsert_vega_raw(
         "viz-mosaic-t1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=550, height=340),
+        vega_donut_platform_spec("Share por plataforma", width=550, height=300),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-t1",
@@ -1006,18 +1007,18 @@ def upsert_mosaic_pattern_c_plataforma():
         "Volume por plataforma",
         "platform",
         width=1170,
-        height=340,
+        height=300,
         size=4,
     )
     upsert_vega_raw(
         "viz-mosaic-p1-line",
         "Evolucao total mensal",
-        vega_line_global_spec("Evolucao total mensal", width=550, height=340),
+        vega_line_global_spec("Evolucao total mensal", width=550, height=300),
     )
     upsert_vega_raw(
         "viz-mosaic-p1-donut",
         "Share por plataforma",
-        vega_donut_platform_spec("Share por plataforma", width=550, height=340),
+        vega_donut_platform_spec("Share por plataforma", width=550, height=300),
     )
     upsert_multi_panel_dashboard(
         "dsn-mosaic-p1",

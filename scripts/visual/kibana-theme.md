@@ -42,10 +42,11 @@ Após mudar tokens: `py -3 scripts/seed/setup_kibana.py` (reescreve visualizatio
 
 ## 6. Tamanho no painel
 
-Causa do “carimbo” no canto: `autosize:none` com plot menor que o painel,
-**ou** plot+padding maior que o painel (Kibana escala para baixo e sobra margem).
+Causa do “carimbo” no canto: plot menor que o painel, **ou** plot+padding maior
+que a área útil (Kibana escala ↓ e sobra margem).
 
-Solução atual (medida no embed 1280):
-- `hidePanelTitles: true` + `useMargins: false`
-- painéis mosaico `h:20` (~400px)
-- plot half `550×340` / full `1170×340` (preenche ≥85% do bloco)
+Solução atual (embed 1280):
+- `hidePanelTitles: false` (títulos dos painéis visíveis)
+- `useMargins: false`
+- painéis mosaico `h:20` (~400px; ~40px de chrome do título)
+- plot half `550×300` / full `1170×300` (cabe na área útil sob o título)

@@ -1,4 +1,13 @@
 {
+  "titles": [
+    "Panel: Volume por temaVolume por tema",
+    "Volume por tema",
+    "Panel: Evolucao total mensalEvolucao total mensal",
+    "Evolucao total mensal",
+    "Panel: Share por plataformaShare por plataforma",
+    "Share por plataforma"
+  ],
+  "titleCount": 6,
   "panels": [
     {
       "w": 1280,
@@ -16,29 +25,29 @@
   "canvases": [
     {
       "w": 1170,
-      "h": 340
+      "h": 300
     },
     {
       "w": 550,
-      "h": 340
+      "h": 300
     },
     {
       "w": 550,
-      "h": 340
+      "h": 300
     }
   ],
   "fill": [
     {
       "widthPct": 91,
-      "heightPct": 85
+      "heightPct": 75
     },
     {
       "widthPct": 86,
-      "heightPct": 85
+      "heightPct": 75
     },
     {
       "widthPct": 86,
-      "heightPct": 85
+      "heightPct": 75
     }
   ]
 }

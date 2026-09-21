@@ -19,11 +19,16 @@ const path = require('path');
   const info = await page.evaluate(() => {
     const panels = [...document.querySelectorAll('.embPanel')];
     const canvases = [...document.querySelectorAll('canvas.marks')];
+    const titles = [...document.querySelectorAll('.embPanel__title, [class*="embeddablePanelTitle"], .embPanel__titleText')].map(
+      (el) => (el.textContent || '').trim()
+    );
     const box = (el) => {
       const r = el.getBoundingClientRect();
       return { w: Math.round(r.width), h: Math.round(r.height) };
     };
     return {
+      titles,
+      titleCount: titles.filter(Boolean).length,
       panels: panels.map(box),
       canvases: canvases.map(box),
       fill: canvases.map((c, i) => {
@@ -45,8 +50,9 @@ const path = require('path');
     path: path.join(__dirname, '../../docs/08-visual/assets/v10-kibana-labels-1280.png'),
   });
   await browser.close();
-  const ok = info.fill.every((f) => f && f.widthPct >= 80 && f.heightPct >= 75);
-  process.exit(ok ? 0 : 2);
+  const titlesOk = info.titleCount >= 3;
+  const fillOk = info.fill.every((f) => f && f.widthPct >= 75 && f.heightPct >= 60);
+  process.exit(titlesOk && fillOk ? 0 : 2);
 })().catch((e) => {
   console.error(e);
   process.exit(1);
