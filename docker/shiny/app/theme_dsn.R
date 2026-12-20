@@ -3,8 +3,9 @@
 #
 # PROIBIDO: theme_gray(), fundos escuros, panel cinza default.
 
-DSN_PRIMARY <- "#1351B4"
-DSN_ACCENT <- "#FFCD07"
+DSN_PRIMARY <- "#269126"
+DSN_LINE <- "#005C00"
+DSN_ACCENT <- "#4DA34D"
 DSN_SUCCESS <- "#168821"
 DSN_WARNING <- "#FF8C00"
 DSN_DANGER <- "#E52207"
@@ -15,7 +16,7 @@ DSN_AXIS <- "#CCCCCC"
 DSN_BG <- "#FFFFFF"
 
 dsn_palette <- function(n = 4) {
-  cols <- c(DSN_PRIMARY, DSN_SUCCESS, DSN_WARNING, DSN_DANGER, "#1351B4", DSN_ACCENT)
+  cols <- c("#005C00", "#269126", "#4DA34D", "#8FCB86", "#C8E6C4")
   rep(cols, length.out = max(1L, as.integer(n)))
 }
 

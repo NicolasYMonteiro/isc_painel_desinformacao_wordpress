@@ -5,7 +5,7 @@
  * Camadas:
  * 1) .dsn-site-*  — header GERAL do projeto (inspirado em PCDaS; full-bleed)
  * 2) .dsn-container — conteúdo 80%/100%
- * 3) .dsn-panel-header — header DO PAINEL (eixos Por Tema / Por Plataforma)
+ * 3) conteúdo do painel (embed Elastic)
  *
  * Variáveis: $dsn_page, $dsn_title, $dsn_subtitle
  */
@@ -16,14 +16,16 @@ if (!defined('ABSPATH')) {
 $dsn_page = $dsn_page ?? 'tema';
 $dsn_title = $dsn_title ?? 'Painel de desinformação';
 $dsn_subtitle = $dsn_subtitle ?? 'Visão geral das menções por tema e plataforma.';
+$dsn_embed = !empty($dsn_embed);
 $home = home_url('/');
 ?>
-<div class="dsn-dashboard dsn-dashboard--institutional"
+<div class="dsn-dashboard dsn-dashboard--institutional<?php echo $dsn_embed ? ' dsn-dashboard--embed' : ''; ?>"
      data-dsn-theme="light"
      data-dsn-layout="institutional"
      data-page="<?php echo esc_attr($dsn_page); ?>"
      data-initial-slide="1">
 
+  <?php if (!$dsn_embed) : ?>
   <!-- ===== HEADER INSTITUCIONAL DO PROJETO (site) ===== -->
   <header class="dsn-site" role="banner">
 
@@ -96,24 +98,10 @@ $home = home_url('/');
     </nav>
 
   </header>
+  <?php endif; ?>
 
   <!-- ===== PAINEL (container 80/100) ===== -->
   <div class="dsn-container">
-
-    <div class="dsn-panel-header" role="navigation" aria-label="Eixos do painel">
-      <div class="dsn-panel-header__inner">
-        <div class="dsn-panel-header__brand">
-          <span class="dsn-panel-header__eyebrow">Painel</span>
-          <span class="dsn-panel-header__name">DSN-DASH</span>
-        </div>
-        <nav class="dsn-panel-header__nav">
-          <a class="dsn-panel-header__link<?php echo $dsn_page === 'tema' ? ' is-active' : ''; ?>"
-             href="<?php echo esc_url(home_url('/por-tema/')); ?>"<?php echo $dsn_page === 'tema' ? ' aria-current="page"' : ''; ?>>Por Tema</a>
-          <a class="dsn-panel-header__link<?php echo $dsn_page === 'plataforma' ? ' is-active' : ''; ?>"
-             href="<?php echo esc_url(home_url('/por-plataforma/')); ?>"<?php echo $dsn_page === 'plataforma' ? ' aria-current="page"' : ''; ?>>Por Plataforma</a>
-        </nav>
-      </div>
-    </div>
 
     <?php
     $dsn_slides = $dsn_slides ?? [];
@@ -142,6 +130,7 @@ $home = home_url('/');
 
     </div>
 
+    <?php if (!$dsn_embed) : ?>
     <footer class="dsn-footer" role="contentinfo">
       <div class="dsn-footer__inner">
         <div class="dsn-footer__brand">
@@ -176,5 +165,6 @@ $home = home_url('/');
         <p class="dsn-footer__bar-text">© DSN-DASH — uso exclusivo para demonstração local</p>
       </div>
     </footer>
+    <?php endif; ?>
 
 </div>

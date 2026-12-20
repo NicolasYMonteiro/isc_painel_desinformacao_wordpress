@@ -1,0 +1,406 @@
+/* Slide mapas cobertura × desinformação — tokens institucionais claros */
+
+/* Respiro lateral só no slide 5 (não afeta embeds Kibana 1–4). */
+.dsn-slide--institutional:has(.dsn-vacmap) {
+  padding-left: 5%;
+  padding-right: 5%;
+  box-sizing: border-box;
+}
+
+.dsn-vacmap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0 20px;
+  color: var(--dsn-text);
+}
+
+.dsn-vacmap__filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dsn-vacmap__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--dsn-border);
+  border-radius: 999px;
+  background: var(--dsn-bg-alt);
+  font-size: var(--dsn-font-size-small);
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__clear {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--dsn-border);
+  border-radius: 999px;
+  background: var(--dsn-bg);
+  color: var(--dsn-primary-dark);
+  font: inherit;
+  font-size: var(--dsn-font-size-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsn-vacmap__clear:hover:not(:disabled) {
+  border-color: var(--dsn-primary);
+  background: var(--dsn-bg-alt);
+}
+
+.dsn-vacmap__clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__filter-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dsn-primary);
+}
+
+.dsn-vacmap__filter-label {
+  color: var(--dsn-text);
+  font-weight: 700;
+}
+
+.dsn-vacmap__maps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .dsn-vacmap__maps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dsn-vacmap__panel {
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg);
+  overflow: hidden;
+}
+
+.dsn-vacmap__panel-head {
+  padding: 12px 14px 0;
+}
+
+.dsn-vacmap__panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dsn-text);
+}
+
+.dsn-vacmap__panel-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--dsn-muted, #5a6b5a);
+}
+
+.dsn-vacmap__map {
+  height: 320px;
+  margin: 8px 10px 0;
+  border-radius: var(--dsn-radius);
+  background: #f3f6f3;
+  z-index: 0;
+}
+
+.dsn-vacmap__legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__legend-bar {
+  display: flex;
+  height: 10px;
+  flex: 1;
+  max-width: 180px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--dsn-border);
+}
+
+.dsn-vacmap__legend-swatch {
+  flex: 1;
+}
+
+.dsn-vacmap__charts-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dsn-vacmap__charts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 0 2px;
+}
+
+.dsn-vacmap__charts-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dsn-text);
+}
+
+.dsn-vacmap__charts-sub {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--dsn-muted, #5a6b5a);
+}
+
+.dsn-vacmap__charts-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__charts-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsn-vacmap__charts-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
+.dsn-vacmap__charts-swatch--sim {
+  background: #269126;
+}
+
+.dsn-vacmap__charts-swatch--nao {
+  background: #8fcb86;
+}
+
+.dsn-vacmap__charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .dsn-vacmap__charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dsn-vacmap__chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.dsn-vacmap__chart-card .dsn-vacmap__panel-head {
+  flex: 0 0 auto;
+  min-height: 52px;
+}
+
+.dsn-vacmap__chart-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(100% - 24px);
+  min-height: 260px;
+  height: 320px;
+  margin: 4px 12px 12px;
+}
+
+.dsn-vacmap__chart-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.dsn-vacmap__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 4px 2px;
+}
+
+.dsn-vacmap__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+}
+
+.dsn-vacmap__field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg);
+  color: var(--dsn-text);
+  font: inherit;
+}
+
+.dsn-vacmap__hint {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+  font-size: 13px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .dsn-vacmap__bottom {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+.dsn-vacmap__messages,
+.dsn-vacmap__kpis {
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg);
+  padding-bottom: 12px;
+}
+
+.dsn-vacmap__msg-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px 0;
+  max-height: 360px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dsn-vacmap__msg {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg-alt);
+}
+
+.dsn-vacmap__msg-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--dsn-danger);
+}
+
+.dsn-vacmap__msg-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dsn-text);
+}
+
+.dsn-vacmap__msg-meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__empty {
+  margin: 12px 14px 0;
+  font-size: 14px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__kpi {
+  margin: 12px 14px 0;
+  padding: 14px;
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg-alt);
+}
+
+.dsn-vacmap__kpi-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__kpi-value {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dsn-primary-dark);
+  line-height: 1.1;
+}
+
+.dsn-vacmap__kpi-value.is-below {
+  color: var(--dsn-danger);
+}
+
+.dsn-vacmap__kpi-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+}
+
+.dsn-vacmap__footnote {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dsn-text-soft);
+  line-height: 1.4;
+}
+
+/* Leaflet overrides inside panel */
+.dsn-vacmap .leaflet-container {
+  font: inherit;
+  background: #f3f6f3;
+}
+
+.dsn-vacmap .leaflet-tooltip.dsn-vacmap-tip {
+  border: 1px solid var(--dsn-border);
+  border-radius: var(--dsn-radius);
+  background: var(--dsn-bg);
+  color: var(--dsn-text);
+  box-shadow: none;
+  padding: 6px 8px;
+  font-size: 12px;
+}

@@ -9,7 +9,8 @@ if (!defined('ABSPATH')) {
  */
 final class DSN_Mosaic
 {
-    private const KIBANA_G = "(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))";
+    /** União aproximada min→max dos índices (tema/mosaico legado). */
+    private const KIBANA_G = "(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2005-04-24T00:00:00.000Z',to:'2026-10-31T23:59:59.999Z'))";
 
     public static function render(array $spec, string $kibana_base, bool $eager): string
     {
@@ -37,8 +38,6 @@ final class DSN_Mosaic
                 <h2 class="dsn-mosaic__title"><?php echo esc_html($spec['title']); ?></h2>
                 <p class="dsn-mosaic__question"><?php echo esc_html($spec['question']); ?></p>
             </header>
-
-            <?php echo DSN_KPI::render_row($spec['kpis']); ?>
 
             <div class="mosaic-cell mosaic-cell--charts" data-mosaic-slot="charts">
                 <?php echo self::embed_wrapper($src, $chart['title'], $eager); ?>

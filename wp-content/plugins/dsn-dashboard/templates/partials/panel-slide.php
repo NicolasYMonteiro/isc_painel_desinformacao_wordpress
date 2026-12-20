@@ -1,8 +1,8 @@
 <?php
 /**
- * Slide institucional V13 — mosaico Grid 12 (≥3 KPI + embed Kibana barra/linha, mesma fatia).
+ * Slide institucional — título + embed Kibana (filtros/KPIs ficam no Elastic).
  *
- * @var array $slide {title, subtitle, kicker?, pattern?, slice?, kpis, charts, embed?}
+ * @var array $slide {title, subtitle, kicker?, pattern?, slice?, charts, embed?}
  * @var string $dsn_page
  */
 if (!defined('ABSPATH')) {
@@ -10,73 +10,29 @@ if (!defined('ABSPATH')) {
 }
 
 $slide = $slide ?? [];
+$slide_layout = (string) ($slide['layout'] ?? '');
+if ($slide_layout === 'vac-desinfo') {
+    include DSN_DASH_PATH . 'templates/partials/panel-slide-vac-desinfo.php';
+    return;
+}
 $title = (string) ($slide['title'] ?? '');
 $subtitle = (string) ($slide['subtitle'] ?? '');
 $kicker = (string) ($slide['kicker'] ?? 'Análise visual · dados fictícios');
-$kpis = $slide['kpis'] ?? [];
 $charts = $slide['charts'] ?? [];
 $pattern = strtoupper((string) ($slide['pattern'] ?? 'C'));
 $slice = $slide['slice'] ?? ['dimension' => 'global', 'value' => 'all'];
 $embed = $slide['embed'] ?? null;
-$pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern);
+$embeds = $slide['embeds'] ?? [];
+if ($embeds === [] && is_array($embed) && !empty($embed['src'])) {
+    $embeds = [$embed];
+}
+$stack = count($embeds) > 1;
+$pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern) . ($stack ? ' dsn-mosaic-inst--grid' : '');
 ?>
 <section class="dsn-title">
   <p class="dsn-title__kicker"><?php echo esc_html($kicker); ?></p>
   <h1 class="dsn-title__heading"><?php echo esc_html($title); ?></h1>
   <p class="dsn-title__sub"><?php echo esc_html($subtitle); ?></p>
-  <div class="dsn-title__meta">
-    <span class="dsn-title__meta-item"><strong>Organização</strong> DSN-DASH</span>
-    <span class="dsn-title__meta-item"><strong>Período</strong> 2021–2024</span>
-    <span class="dsn-title__meta-item"><strong>Eixo</strong> <?php echo ($dsn_page ?? '') === 'plataforma' ? 'Por plataforma' : 'Por tema'; ?></span>
-  </div>
-</section>
-
-<section class="dsn-filters" aria-label="Filtros">
-  <div class="dsn-filters__head">
-    <h2 class="dsn-filters__heading">Filtros</h2>
-    <p class="dsn-filters__lead">Refine a visão por tema, plataforma, ano e estado.</p>
-  </div>
-  <div class="dsn-filters__row">
-    <label class="dsn-filters__label">
-      <span class="dsn-filters__label-text">Tema</span>
-      <select class="dsn-filters__select" disabled aria-disabled="true">
-        <option>Todos os temas</option>
-        <option>Eleição</option>
-        <option>Vacinas</option>
-        <option>Saúde</option>
-      </select>
-    </label>
-    <label class="dsn-filters__label">
-      <span class="dsn-filters__label-text">Plataforma</span>
-      <select class="dsn-filters__select" disabled aria-disabled="true">
-        <option>Todas as plataformas</option>
-        <option>WhatsApp</option>
-        <option>YouTube</option>
-        <option>Facebook</option>
-      </select>
-    </label>
-    <label class="dsn-filters__label">
-      <span class="dsn-filters__label-text">Ano</span>
-      <select class="dsn-filters__select" disabled aria-disabled="true">
-        <option>2021–2024</option>
-        <option>2024</option>
-        <option>2023</option>
-      </select>
-    </label>
-    <label class="dsn-filters__label">
-      <span class="dsn-filters__label-text">Estado</span>
-      <select class="dsn-filters__select" disabled aria-disabled="true">
-        <option>Todos os estados</option>
-        <option>SP</option>
-        <option>RJ</option>
-        <option>MG</option>
-      </select>
-    </label>
-    <div class="dsn-filters__actions">
-      <button type="button" class="dsn-filters__submit" disabled>Aplicar filtros</button>
-    </div>
-  </div>
-  <p class="dsn-filters__hint">Os filtros serão ligados aos dados nas próximas fases.</p>
 </section>
 
 <div class="dsn-mosaic-inst <?php echo esc_attr($pattern_mod); ?>"
@@ -86,30 +42,8 @@ $pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern);
      data-has-bars="1"
      data-has-line="1">
 
-  <section class="dsn-kpis mosaic-cell mosaic-cell--kpis" aria-label="Indicadores">
-    <div class="dsn-kpis__head">
-      <h2 class="dsn-kpis__heading">Indicadores principais</h2>
-      <p class="dsn-kpis__lead">Resumo da mesma fatia dos gráficos abaixo.</p>
-    </div>
-    <?php
-    if ($kpis !== []) {
-        echo DSN_KPI::render_grid($kpis);
-    } else {
-        echo '<div class="dsn-kpis__grid">';
-        echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-        echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-        echo '<div class="dsn-kpis__placeholder">Indicador indisponível</div>';
-        echo '</div>';
-    }
-    ?>
-  </section>
-
   <section class="dsn-charts mosaic-cell mosaic-cell--charts" aria-label="Gráficos do mosaico">
-    <div class="dsn-charts__head">
-      <h2 class="dsn-charts__heading">Mosaico analítico</h2>
-      <p class="dsn-charts__lead">Barras estratificadas e série temporal mensal (2021–2024) na mesma fatia.</p>
-    </div>
-
+    <?php if (!$stack && $charts !== []) : ?>
     <ul class="dsn-charts__slots" aria-label="Componentes do mosaico">
       <?php foreach ($charts as $chart) :
           $kind = esc_attr((string) ($chart['kind'] ?? 'chart'));
@@ -124,27 +58,54 @@ $pattern_mod = 'dsn-mosaic-inst--pattern-' . strtolower($pattern);
         </li>
       <?php endforeach; ?>
     </ul>
+    <?php endif; ?>
 
-    <?php if (is_array($embed) && !empty($embed['src'])) :
-        $natural_h = (int) ($embed['natural_h'] ?? 700);
+    <?php if ($stack) : ?>
+      <div class="dsn-embed-grid">
+        <?php foreach ($embeds as $embed_item) :
+            if (!is_array($embed_item) || empty($embed_item['src'])) {
+                continue;
+            }
+            $embed_title = (string) ($embed_item['title'] ?? 'Visualizações');
+            $cell_mod = trim((string) ($embed_item['cell_class'] ?? ''));
+            ?>
+        <article class="dsn-embed-grid__cell<?php echo $cell_mod !== '' ? ' ' . esc_attr($cell_mod) : ''; ?>" data-chart-id="<?php echo esc_attr((string) ($embed_item['dashboard'] ?? 'mosaic-embed')); ?>">
+          <h3 class="dsn-embed-grid__title"><?php echo esc_html($embed_title); ?></h3>
+          <div class="dsn-embed-grid__frame">
+            <iframe
+              class="dsn-embed-iframe"
+              title="<?php echo esc_attr($embed_title); ?>"
+              src="<?php echo esc_url((string) $embed_item['src']); ?>"
+              loading="eager"
+              referrerpolicy="no-referrer-when-downgrade"
+              allow="fullscreen"
+            ></iframe>
+          </div>
+        </article>
+        <?php endforeach; ?>
+      </div>
+    <?php elseif ($embeds !== []) :
+        $embed_item = $embeds[0];
+        $natural_h = (int) ($embed_item['natural_h'] ?? 700);
+        $embed_title = (string) ($embed_item['title'] ?? 'Visualizações');
+        $allow_scroll = !empty($embed_item['scroll']);
+        $frame_mod = $allow_scroll ? ' dsn-embed-frame--scroll' : '';
         ?>
-      <article class="dsn-chart-card dsn-chart-card--mosaic" data-chart-id="mosaic-embed">
-        <header class="dsn-chart-card__header">
-          <h3 class="dsn-chart-card__title"><?php echo esc_html((string) ($embed['title'] ?? 'Visualizações')); ?></h3>
-          <p class="dsn-chart-card__subtitle">Painéis Kibana · tema claro · fatia única</p>
-        </header>
+      <article class="dsn-chart-card dsn-chart-card--mosaic dsn-chart-card--bare<?php echo $allow_scroll ? ' dsn-chart-card--scroll' : ''; ?>" data-chart-id="<?php echo esc_attr((string) ($embed_item['dashboard'] ?? 'mosaic-embed')); ?>">
         <div class="dsn-chart-card__body">
-          <div class="embed-wrapper dsn-embed-frame dsn-embed-frame--mosaic"
+          <div class="embed-wrapper dsn-embed-frame dsn-embed-frame--mosaic<?php echo esc_attr($frame_mod); ?>"
                data-natural-h="<?php echo (int) $natural_h; ?>"
+               data-scroll="<?php echo $allow_scroll ? '1' : '0'; ?>"
                style="--dsn-embed-natural-h: <?php echo (int) $natural_h; ?>px">
             <div class="dsn-state dsn-state--loading" hidden>Carregando visualização…</div>
             <div class="dsn-state dsn-state--error" hidden>Visualização temporariamente indisponível</div>
             <iframe
               class="dsn-embed-iframe"
-              title="<?php echo esc_attr((string) ($embed['title'] ?? 'Mosaico Kibana')); ?>"
-              src="<?php echo esc_url((string) $embed['src']); ?>"
-              loading="lazy"
-              scrolling="no"
+              title="<?php echo esc_attr($embed_title); ?>"
+              data-src="<?php echo esc_url((string) $embed_item['src']); ?>"
+              src="about:blank"
+              loading="eager"
+              scrolling="<?php echo $allow_scroll ? 'yes' : 'no'; ?>"
               referrerpolicy="no-referrer-when-downgrade"
               allow="fullscreen"
             ></iframe>

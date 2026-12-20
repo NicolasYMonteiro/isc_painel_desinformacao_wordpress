@@ -1,14 +1,17 @@
 # DSN-DASH
 
 Dashboard de análise **descritiva** de propagação de desinformação  
-(WordPress + Elasticsearch/Kibana + Shiny) — **dados fictícios**, demo local.
+(WordPress + Elasticsearch/Kibana + Shiny) — **dados fictícios**, demo local.  
+  
+Link Produção: [https://isc-painel-dsn.infinityfreeapp.com/](https://isc-painel-dsn.infinityfreeapp.com/)
 
 ## Subir a demo (5 passos)
 
 1. Clone e entre na tag: `git clone … && git checkout v0.2.0`
 2. Configure o ambiente: `cd docker && cp .env.example .env`
 3. Suba os serviços: `docker compose up -d --build`
-4. Bootstrap (seed + Kibana + plugin WP): `cd .. && py -3 scripts/demo_bootstrap.py`  
+4. Bootstrap (seed + Kibana + plugin WP): `cd .. && py -3 scripts/demo_bootstrap.py`
+
    (ou `python scripts/demo_bootstrap.py`)
 5. Abra as páginas: [Por Tema](http://localhost:8080/por-tema/) · [Por Plataforma](http://localhost:8080/por-plataforma/)
 
@@ -33,6 +36,7 @@ Dashboard de análise **descritiva** de propagação de desinformação
 | Release notes | [`docs/07-delivery/release-notes.md`](docs/07-delivery/release-notes.md) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 | Validação mosaico | [`docs/06-validation/relatorio-mosaico.md`](docs/06-validation/relatorio-mosaico.md) |
+| Landing Desktop - 4 | [`docs/01-requirements/requisitos-landing-desktop-4.md`](docs/01-requirements/requisitos-landing-desktop-4.md) · [`docs/07-delivery/relatorio-landing-desktop-4.md`](docs/07-delivery/relatorio-landing-desktop-4.md) |
 
 ## Release atual
 

@@ -13,5 +13,9 @@ test-results/
 playwright-report/
 .idea/
 data/generated/
+data/exports/
 *.ndjson
 !data/sample.json
+dist/
+tmp-*.json
+scripts/*.b64

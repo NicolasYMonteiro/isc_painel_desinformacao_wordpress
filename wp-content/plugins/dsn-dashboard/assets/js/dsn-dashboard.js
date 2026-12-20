@@ -14,6 +14,8 @@
       speed: speed,
       /* Institucional: altura acompanha mosaico (gráficos), não trava em 100vh */
       autoHeight: true,
+      observer: true,
+      observeParents: true,
       keyboard: { enabled: true },
       navigation: {
         nextEl: root.querySelector(".swiper-button-next"),
@@ -27,17 +29,27 @@
       watchOverflow: true,
       on: {
         init: function (sw) {
+          activateSlideEmbeds(sw);
           updateCarouselStatus(root, sw);
           fitAllMosaicEmbeds(root);
+          refreshVacMaps();
           updateSwiperHeight(sw);
         },
         slideChange: function (sw) {
+          activateSlideEmbeds(sw);
           updateCarouselStatus(root, sw);
           fitAllMosaicEmbeds(root);
+          refreshVacMaps();
+          updateSwiperHeight(sw);
+        },
+        slideChangeTransitionEnd: function (sw) {
+          fitAllMosaicEmbeds(root);
+          refreshVacMaps();
           updateSwiperHeight(sw);
         },
         resize: function (sw) {
           fitAllMosaicEmbeds(root);
+          refreshVacMaps();
           updateSwiperHeight(sw);
         },
       },
@@ -45,6 +57,14 @@
 
     root.querySelectorAll(".dsn-slide").forEach(function (slide) {
       wireSlide(slide);
+    });
+
+    root.addEventListener("dsn-axis-show", function () {
+      requestAnimationFrame(function () {
+        swiper.update();
+        updateSwiperHeight(swiper);
+        fitAllMosaicEmbeds(root);
+      });
     });
 
     if (isInstitutional) {
@@ -76,6 +96,32 @@
     }
   }
 
+  /**
+   * Carrega o iframe do slide ativo na 1ª visita (data-src → src) e mantém
+   * os já visitados em cache. Evita lazy horizontal + 3 Kibanas no boot.
+   */
+  function activateSlideEmbeds(sw) {
+    if (!sw || !sw.slides) return;
+    var active = sw.activeIndex || 0;
+    sw.slides.forEach(function (slide, index) {
+      var iframes = slide.querySelectorAll(".dsn-embed-iframe");
+      iframes.forEach(function (iframe) {
+        var target = iframe.getAttribute("data-src");
+        if (!target) return;
+        if (index === active) {
+          if (iframe.getAttribute("src") !== target) {
+            iframe.setAttribute("src", target);
+          }
+          slide.removeAttribute("aria-hidden");
+          slide.removeAttribute("inert");
+        } else {
+          slide.setAttribute("aria-hidden", "true");
+          slide.setAttribute("inert", "");
+        }
+      });
+    });
+  }
+
   /** Fallback se o slide não informar data-natural-h. */
   var MOSAIC_EMBED_NATURAL_H = 700;
   var MOSAIC_EMBED_MIN_H = 480;
@@ -91,6 +137,15 @@
   function fitMosaicEmbed(iframe) {
     var wrap = iframe.closest(".dsn-embed-frame--mosaic");
     if (!wrap) return;
+    if (wrap.getAttribute("data-scroll") === "1" || wrap.classList.contains("dsn-embed-frame--scroll")) {
+      wrap.style.height = (parseInt(wrap.getAttribute("data-natural-h"), 10) || 920) + "px";
+      iframe.style.position = "absolute";
+      iframe.style.inset = "0";
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      iframe.style.transform = "none";
+      return;
+    }
 
     var availW = wrap.clientWidth || (wrap.parentElement && wrap.parentElement.clientWidth) || 0;
     if (availW < 40) return;
@@ -126,6 +181,12 @@
     }
   }
 
+  function refreshVacMaps() {
+    if (typeof window.dsnVacDesinfoRefresh === "function") {
+      window.dsnVacDesinfoRefresh();
+    }
+  }
+
   function wireSlide(slide) {
     var state = slide.getAttribute("data-state") || "loading";
     if (state === "empty") {
@@ -133,6 +194,10 @@
     }
 
     if (slide.getAttribute("data-layout") === "institutional") {
+      if (slide.querySelector("[data-dsn-vacmap]")) {
+        setState(slide, "ready");
+        return;
+      }
       if (slide.querySelector(".dsn-embed-iframe")) {
         wireMosaicSlide(slide);
       } else {
@@ -216,11 +281,6 @@
       iframe.addEventListener("error", bad);
       setTimeout(ok, 12000);
     });
-
-    // KPIs nativos já no DOM ⇒ shell útil imediato
-    if (slide.querySelector(".dsn-kpi")) {
-      slide.setAttribute("data-kpis-ready", "1");
-    }
 
     if (/dsn_force_error=1/.test(window.location.search)) {
       setState(slide, "error");

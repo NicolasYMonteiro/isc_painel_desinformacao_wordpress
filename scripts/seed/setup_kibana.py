@@ -19,7 +19,10 @@ H = {"Content-Type": "application/json", "kbn-xsrf": "true"}
 VEGA_BG = "#FFFFFF"
 VEGA_FG = "#333333"
 VEGA_FG_SOFT = "#555555"
-VEGA_ACCENT = "#1351B4"
+VEGA_ACCENT = "#269126"
+VEGA_LINE = "#005C00"
+VEGA_HEAT_LOW = "#E7F6E4"
+VEGA_HEAT_HIGH = "#005C00"
 VEGA_AXIS = "#CCCCCC"
 VEGA_GRID = "#F0F0F0"
 
@@ -64,19 +67,18 @@ def _plot_frame(
     min_height: int = 0,
 ) -> dict:
     """
-    Frame Vega com tamanho explícito (autosize:none).
+    Frame Vega que acompanha o painel do Kibana (autosize fit / container).
 
-    min_width/min_height: piso opcional. Em mosaicos estreitos passe os
-    valores desejados sem piso alto — senão o plot estoura o painel e
-    aparece scroll em .vgaVis__wrapper.
+    width, height, min_width e min_height ficam na assinatura para os
+    chamadores; o tamanho efetivo é o do painel, para a série ocupar o card.
     """
-    plot_w = max(int(width or 550), min_width)
-    plot_h = max(int(height or 300), min_height)
+    padding = {"left": left, "right": right, "top": top, "bottom": bottom}
+    # O painel do Kibana é maior que o plot fixo; container faz a série ocupar o card.
     return {
-        "autosize": "none",
-        "width": plot_w,
-        "height": plot_h,
-        "padding": {"left": left, "right": right, "top": top, "bottom": bottom},
+        "autosize": {"type": "fit", "contains": "padding", "resize": True},
+        "width": "container",
+        "height": "container",
+        "padding": padding,
     }
 
 
@@ -323,7 +325,7 @@ def vega_line_monthly_spec(
                     "type": "line",
                     "point": {"filled": True, "size": 45},
                     "tooltip": True,
-                    "color": VEGA_ACCENT,
+                    "color": VEGA_LINE,
                 },
             },
             {
@@ -397,7 +399,7 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
                     "color": {
                         "field": "count",
                         "type": "quantitative",
-                        "scale": {"scheme": "blues"},
+                        "scale": {"range": [VEGA_HEAT_LOW, VEGA_HEAT_HIGH]},
                         "legend": {"title": "Menções"},
                     },
                 },
@@ -407,10 +409,13 @@ def vega_heatmap_theme_year_spec(title: str, platform_filter: str, width: int = 
                     "type": "text",
                     "fontSize": 10,
                     "fontWeight": 600,
-                    "color": VEGA_FG,
                 },
                 "encoding": {
                     "text": {"field": "count", "type": "quantitative", "format": ",.0f"},
+                    "color": {
+                        "condition": {"test": "datum.count >= 900", "value": "#F5F5F5"},
+                        "value": VEGA_FG,
+                    },
                 },
             },
         ],
@@ -631,9 +636,8 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
         "aggs": {"cats": {"terms": {"field": "platform", "size": 4}}},
     }
     frame = _plot_frame(width, height, left=16, bottom=56, right=16, top=12)
-    side = min(frame["width"], frame["height"])
-    outer_r = max(70, int(side * 0.42))
-    inner_r = max(40, int(outer_r * 0.55))
+    outer_r = 120
+    inner_r = 68
     label_r = int((inner_r + outer_r) / 2)
 
     theta = {
@@ -664,6 +668,7 @@ def vega_donut_platform_spec(title: str, width: int = 320, height: int = 220) ->
             "color": {
                 "field": "key",
                 "type": "nominal",
+                "scale": {"range": ["#005C00", "#269126", "#4DA34D", "#8FCB86"]},
                 "legend": {
                     "title": "Plataforma",
                     "orient": "bottom",
@@ -767,7 +772,7 @@ def vega_line_global_spec(title: str, width: int = 420, height: int = 200) -> st
                     "type": "line",
                     "point": {"filled": True, "size": 45},
                     "tooltip": True,
-                    "color": VEGA_ACCENT,
+                    "color": VEGA_LINE,
                 },
             },
             {

@@ -97,8 +97,8 @@ plot_yearly_line <- function(df) {
     )
   }
   ggplot(agg, aes(x = year, y = mencoes)) +
-    geom_line(color = DSN_PRIMARY, linewidth = 1.1) +
-    geom_point(color = DSN_PRIMARY, size = 3.2) +
+    geom_line(color = DSN_LINE, linewidth = 1.1) +
+    geom_point(color = DSN_LINE, size = 3.2) +
     geom_text(
       aes(label = dsn_fmt(mencoes)),
       vjust = -1,

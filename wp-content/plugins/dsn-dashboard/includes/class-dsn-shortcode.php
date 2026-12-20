@@ -5,8 +5,26 @@ if (!defined('ABSPATH')) {
 
 final class DSN_Shortcode
 {
-    /** Janela temporal alinhada ao seed 2021–2024 (Rison Kibana). */
-    private const KIBANA_G = "(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2021-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))";
+    /**
+     * Janela padrão legado (tema/mosaico) — min→max união aproximada dos índices.
+     * Plataformas usam KIBANA_G_BY_PLATFORM.
+     */
+    private const KIBANA_G = "(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'2005-04-24T00:00:00.000Z',to:'2026-10-31T23:59:59.999Z'))";
+
+    /** Fallback global (time picker visível) quando a plataforma não é conhecida. */
+    private const KIBANA_G_PUBLIC = "(refreshInterval:(pause:!t,value:60000),time:(from:'2005-04-24T00:00:00.000Z',to:'2026-10-31T23:59:59.999Z'))";
+
+    /**
+     * `_g` por plataforma — min/max dos dados (gerado em 2026-11-12 via scripts/nm_vis_identity.py).
+     * YouTube: upload_date · Instagram: taken_at_iso · WhatsApp: timestamp
+     */
+    private const KIBANA_G_BY_PLATFORM = [
+        'youtube' => "(refreshInterval:(pause:!t,value:60000),time:(from:'2005-04-24T00:00:00.000Z',to:'2026-05-03T23:59:59.999Z'))",
+        'instagram' => "(refreshInterval:(pause:!t,value:60000),time:(from:'2011-08-30T00:00:00.000Z',to:'2026-09-11T23:59:59.999Z'))",
+        'whatsapp' => "(refreshInterval:(pause:!t,value:60000),time:(from:'2025-05-23T00:00:00.000Z',to:'2026-10-31T23:59:59.999Z'))",
+        // Telegram: índice chat_index no host dedicado (sem space /s/public).
+        'telegram' => "(refreshInterval:(pause:!t,value:0),time:(from:'2020-01-01T00:00:00.000Z',to:now))",
+    ];
 
     public static function register(): void
     {
@@ -21,28 +39,31 @@ final class DSN_Shortcode
                 'slide' => '1',
                 'height' => '70vh',
                 'layout' => 'institutional', // V03+: PCDaS; layout="legacy" = mosaico dark
+                'chrome' => 'full', // full = páginas /por-tema e /por-plataforma; embed = slot da landing
             ],
             $atts,
             'dsn_dashboard'
         );
 
         $page = in_array($atts['page'], ['tema', 'plataforma'], true) ? $atts['page'] : 'tema';
+        $chrome = ($atts['chrome'] ?? 'full') === 'embed' ? 'embed' : 'full';
 
         if (($atts['layout'] ?? 'institutional') !== 'legacy') {
-            return self::render_institutional($page);
+            return self::render_institutional($page, $chrome);
         }
 
         return self::render_legacy($atts, $page);
     }
 
     /** Layout vertical institucional (TASK-V03 esqueleto). */
-    private static function render_institutional(string $page): string
+    private static function render_institutional(string $page, string $chrome = 'full'): string
     {
         $dsn_page = $page === 'plataforma' ? 'plataforma' : 'tema';
         $dsn_slides = self::institutional_slides($dsn_page);
         $first = $dsn_slides[0] ?? [];
         $dsn_title = (string) ($first['title'] ?? 'Painel de desinformação');
         $dsn_subtitle = (string) ($first['subtitle'] ?? '');
+        $dsn_embed = $chrome === 'embed';
 
         ob_start();
         include DSN_DASH_PATH . 'templates/page-dashboard.php';
@@ -56,99 +77,397 @@ final class DSN_Shortcode
      */
     private static function institutional_slides(string $page): array
     {
-        $kibana = rtrim((string) (getenv('DSN_KIBANA_URL') ?: 'http://localhost:5601'), '/');
-
+        // Eixo plataforma / slot da landing: carrossel com as cópias [NM]
+        // publicadas no space /s/public (anônimo). Opt-in local: DSN_USE_NM_LOCAL_EMBEDS.
         if ($page === 'plataforma') {
-            $defs = [
-                [
-                    'title' => 'Menções por plataforma',
-                    'subtitle' => 'Como as menções se distribuem entre WhatsApp, YouTube, Facebook e demais canais.',
-                    'kicker' => 'Visão geral · dados fictícios',
-                    'kpi' => 'data/kpis-global-plataforma.json',
-                    'pattern' => 'C',
-                    'slice' => ['dimension' => 'global', 'value' => 'platform_angle'],
-                    'dashboard' => 'dsn-mosaic-p1',
-                    'embed_title' => 'Mosaico — volume por plataforma (barras + evolução)',
-                ],
-                [
-                    'title' => 'WhatsApp',
-                    'subtitle' => 'O que circula no WhatsApp: tendência, temas e destaque do período.',
-                    'kicker' => 'Visão por canal · dados fictícios',
-                    'kpi' => 'data/kpis-whatsapp.json',
-                    'pattern' => 'B',
-                    'slice' => ['dimension' => 'platform', 'value' => 'WhatsApp'],
-                    'dashboard' => 'dsn-mosaic-whatsapp',
-                    'embed_title' => 'Mosaico — WhatsApp (barras por tema + série temporal)',
-                ],
-                [
-                    'title' => 'YouTube',
-                    'subtitle' => 'O que circula no YouTube: tendência, temas e destaque do período.',
-                    'kicker' => 'Visão por canal · dados fictícios',
-                    'kpi' => 'data/kpis-youtube.json',
-                    'pattern' => 'B',
-                    'slice' => ['dimension' => 'platform', 'value' => 'YouTube'],
-                    'dashboard' => 'dsn-mosaic-youtube',
-                    'embed_title' => 'Mosaico — YouTube (barras por tema + série temporal)',
-                ],
-            ];
-        } else {
-            $defs = [
-                [
-                    'title' => 'Menções por tema',
-                    'subtitle' => 'Como as menções se distribuem entre temas de desinformação ao longo do tempo.',
-                    'kicker' => 'Visão geral · dados fictícios',
-                    'kpi' => 'data/kpis-global-tema.json',
-                    'pattern' => 'C',
-                    'slice' => ['dimension' => 'global', 'value' => 'all'],
-                    'dashboard' => 'dsn-mosaic-t1',
-                    'embed_title' => 'Mosaico — plataformas × temas (barras + evolução)',
-                ],
-                [
-                    'title' => 'Eleição',
-                    'subtitle' => 'Como a desinformação sobre eleição evolui no tempo e onde se concentra.',
-                    'kicker' => 'Visão por tema · dados fictícios',
-                    'kpi' => 'data/kpis-eleicao.json',
-                    'pattern' => 'A',
-                    'slice' => ['dimension' => 'theme', 'value' => 'eleicao'],
-                    'dashboard' => 'dsn-mosaic-eleicao',
-                    'embed_title' => 'Mosaico — eleição (barras + série temporal)',
-                ],
-                [
-                    'title' => 'Vacinas',
-                    'subtitle' => 'Como a desinformação sobre vacinas evolui no tempo e onde se concentra.',
-                    'kicker' => 'Visão por tema · dados fictícios',
-                    'kpi' => 'data/kpis-vacinas.json',
-                    'pattern' => 'A',
-                    'slice' => ['dimension' => 'theme', 'value' => 'vacinas'],
-                    'dashboard' => 'dsn-mosaic-vacinas',
-                    'embed_title' => 'Mosaico — vacinas (barras + série temporal)',
-                ],
-            ];
+            return self::nm_platform_slides();
         }
+        return [self::public_landing_slide()];
+    }
+
+    /**
+     * Dev local: embute o space nm---space-de-testes via proxy :5602.
+     * Produção (default): usa as cópias [NM] já no space /s/public.
+     */
+    private static function prefer_nm_local_embeds(): bool
+    {
+        if (defined('DSN_USE_NM_LOCAL_EMBEDS') && DSN_USE_NM_LOCAL_EMBEDS) {
+            return true;
+        }
+        $env = getenv('DSN_USE_NM_LOCAL_EMBEDS');
+        return is_string($env) && in_array(strtolower($env), ['1', 'true', 'yes'], true);
+    }
+
+    /**
+     * Base HTTPS do Kibana público (space /s/public). Sem proxy local :5602.
+     */
+    private static function public_kibana_base(): string
+    {
+        if (defined('DSN_KIBANA_PUBLIC_URL') && is_string(DSN_KIBANA_PUBLIC_URL) && DSN_KIBANA_PUBLIC_URL !== '') {
+            return rtrim(DSN_KIBANA_PUBLIC_URL, '/');
+        }
+        $env = getenv('DSN_KIBANA_PUBLIC_URL');
+        if (is_string($env) && $env !== '') {
+            return rtrim($env, '/');
+        }
+        return 'https://isc.metodosdigitais.org';
+    }
+
+    /**
+     * Slide 1 do carrossel Por Tema — dashboard público da landing (short URL xb6pL).
+     * Acesso anônimo no Kibana remoto / space public (sem proxy local).
+     *
+     * @return array<string, mixed>
+     */
+    private static function public_landing_slide(): array
+    {
+        $dashboard_id = '24331f4b-fd96-4f9f-a870-83e800d82826';
+        $embed = [
+            'src' => self::public_space_embed($dashboard_id),
+            'title' => 'Painel ISC — Landing',
+            'dashboard' => $dashboard_id,
+            'natural_h' => 920,
+            'scroll' => true,
+        ];
+
+        return [
+            'title' => 'Painel ISC — Landing',
+            'subtitle' => 'Dashboard público do Elastic (space public) usado na landing do projeto.',
+            'kicker' => 'Kibana public · landing',
+            'pattern' => 'C',
+            'slice' => ['dimension' => 'global', 'value' => 'landing_isc'],
+            'charts' => [],
+            'embeds' => [$embed],
+            'embed' => $embed,
+        ];
+    }
+
+    /**
+     * Quatro visões do space Kibana /s/public (anônimo no host público).
+     * Três dashboards inteiros + uma grade com painéis expandidos.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private static function public_kibana_slides(): array
+    {
+        $charts = [];
+
+        $full = [
+            [
+                'title' => 'YouTube ISC',
+                'subtitle' => 'Painel completo do Elastic no space public (YouTube).',
+                'id' => 'e1b79c57-0a0e-4b0c-891e-c1a9778cabcb',
+            ],
+            [
+                'title' => 'Instagram ISC',
+                'subtitle' => 'Painel completo do Elastic no space public (Instagram).',
+                'id' => '759a82de-bab5-4fae-b0d8-e350112b1787',
+            ],
+            [
+                'title' => 'WhatsApp ISC',
+                'subtitle' => 'Painel completo do Elastic no space public (WhatsApp).',
+                'id' => '3c74f05d-9932-4e8c-80e6-d417c6125c34',
+            ],
+        ];
 
         $slides = [];
-        foreach ($defs as $def) {
-            $json = DSN_KPI::load_json($def['kpi']);
-            $raw = $json['kpis'] ?? self::fallback_kpis();
-            $path = DSN_Mosaic::embed_path($def['dashboard']);
-            $pattern = (string) $def['pattern'];
+        foreach ($full as $item) {
+            $embed = [
+                'src' => self::public_space_embed($item['id']),
+                'title' => $item['title'],
+                'dashboard' => $item['id'],
+                'natural_h' => 920,
+                'scroll' => true,
+            ];
             $slides[] = [
-                'title' => $def['title'],
-                'subtitle' => $def['subtitle'],
-                'kicker' => $def['kicker'],
-                'pattern' => $pattern,
-                'slice' => $def['slice'],
-                'kpis' => self::friendly_kpis(array_slice($raw, 0, 3)),
-                'charts' => self::institutional_mosaic_charts($def),
-                'embed' => [
-                    'src' => $kibana . $path,
-                    'title' => $def['embed_title'],
-                    'dashboard' => $def['dashboard'],
-                    'natural_h' => self::mosaic_natural_height($pattern),
-                ],
+                'title' => $item['title'],
+                'subtitle' => $item['subtitle'],
+                'kicker' => 'Kibana public · dashboard completo',
+                'pattern' => 'C',
+                'slice' => ['dimension' => 'platform', 'value' => $item['title']],
+                'charts' => $charts,
+                'embeds' => [$embed],
+                'embed' => $embed,
             ];
         }
+
+        $expanded = [
+            [
+                'dashboard' => 'e1b79c57-0a0e-4b0c-891e-c1a9778cabcb',
+                'panel' => '6d03e145-ba03-4201-a906-edce5dc9856c',
+                'title' => 'YouTube — Total de vídeos',
+                'cell_class' => '',
+            ],
+            [
+                'dashboard' => 'e1b79c57-0a0e-4b0c-891e-c1a9778cabcb',
+                'panel' => '7b8c8717-3430-476c-b0a8-95000e273e28',
+                'title' => 'YouTube — Série / barras (painel expandido)',
+            ],
+            [
+                'dashboard' => '759a82de-bab5-4fae-b0d8-e350112b1787',
+                'panel' => 'f483adc1-314c-4360-b506-57dd333a03e9',
+                'title' => 'Instagram — Série / barras (painel expandido)',
+            ],
+            [
+                'dashboard' => '3c74f05d-9932-4e8c-80e6-d417c6125c34',
+                'panel' => 'acd9b4e1-01e0-4590-9aab-902e394d74fd',
+                'title' => 'WhatsApp — Série / barras (painel expandido)',
+                'cell_class' => 'dsn-embed-grid__cell--wide',
+            ],
+        ];
+        $expanded_embeds = [];
+        foreach ($expanded as $item) {
+            $expanded_embeds[] = [
+                'src' => self::public_space_embed($item['dashboard'], $item['panel']),
+                'title' => $item['title'],
+                'dashboard' => $item['panel'],
+                'natural_h' => 560,
+                'cell_class' => (string) ($item['cell_class'] ?? ''),
+            ];
+        }
+        $slides[] = [
+            'title' => 'Destaques por painel',
+            'subtitle' => 'Gráficos isolados via iframe do dashboard com painel expandido (expandedPanelId).',
+            'kicker' => 'Kibana public · painéis expandidos',
+            'pattern' => 'C',
+            'slice' => ['dimension' => 'global', 'value' => 'public_panels'],
+            'charts' => $charts,
+            'embeds' => $expanded_embeds,
+            'embed' => $expanded_embeds[0],
+        ];
+
         return $slides;
+    }
+
+    /**
+     * Dashboards remotos de teste, no mesmo bloco da visão geral por tema.
+     *
+     * @return array<int, array{src:string,title:string,dashboard:string,natural_h:int,cell_class?:string}>
+     */
+    private static function remote_test_embeds(): array
+    {
+        $defs = [
+            [
+                'id' => '0fa15a47-401f-41b3-83a7-c4d887dd8373',
+                'title' => 'Top 10 grupos que mais enviam mensagens',
+                'cell_class' => 'dsn-embed-grid__cell--wide dsn-embed-grid__cell--tall',
+            ],
+            [
+                'id' => '3901c124-6f26-449e-ac88-641b3a96dc65',
+                'title' => 'Youtube - Links de redes sociais postados em nas descrições ao longo do tempo',
+            ],
+            [
+                'id' => 'cd422176-a520-4900-a31c-a4b99c4949c0',
+                'title' => 'Youtube - Links para outras plataformas nos vídeos',
+            ],
+            [
+                'id' => '21f03ee6-2a3a-4237-b87b-440ed6edd306',
+                'title' => 'Instagram - Total de vídes coletados ao longo do tempo',
+                'cell_class' => 'dsn-embed-grid__cell--wide',
+            ],
+        ];
+        $embeds = [];
+        foreach ($defs as $def) {
+            $embeds[] = [
+                'src' => self::remote_test_embed($def['id']),
+                'title' => $def['title'],
+                'dashboard' => $def['id'],
+                'natural_h' => 600,
+                'cell_class' => (string) ($def['cell_class'] ?? ''),
+            ];
+        }
+        return $embeds;
+    }
+
+    /** Iframe de teste do dashboard remoto (Kibana público HTTPS). */
+    private static function remote_test_embed(string $id): string
+    {
+        // auth_provider_hint antes do # → login anônimo sem "Continue as Guest" (docs Elastic).
+        return self::public_kibana_base() . '/app/dashboards?auth_provider_hint=anonymous1#/view/' . rawurlencode($id)
+            . '?embed=true&show-time-filter=true'
+            . '&_g=' . self::KIBANA_G_PUBLIC;
+    }
+
+    /**
+     * Embed do space public (dashboard inteiro ou um painel expandido).
+     * auth_provider_hint=anonymous1 (antes do hash) dispara o provider anônimo automaticamente.
+     */
+    private static function kibana_g_for_platform(?string $platform = null): string
+    {
+        if ($platform !== null && isset(self::KIBANA_G_BY_PLATFORM[$platform])) {
+            return self::KIBANA_G_BY_PLATFORM[$platform];
+        }
+        return self::KIBANA_G_PUBLIC;
+    }
+
+    private static function public_space_embed(
+        string $dashboard_id,
+        ?string $expanded_panel_id = null,
+        ?string $platform = null
+    ): string {
+        $url = self::public_kibana_base() . '/s/public/app/dashboards?auth_provider_hint=anonymous1#/view/' . rawurlencode($dashboard_id)
+            . '?embed=true&show-time-filter=true'
+            . '&_g=' . self::kibana_g_for_platform($platform);
+        if ($expanded_panel_id !== null && $expanded_panel_id !== '') {
+            $url .= "&_a=(expandedPanelId:'" . $expanded_panel_id . "')";
+        }
+        return $url;
+    }
+
+    /**
+     * Base HTTPS do Kibana Telegram (cluster dedicado; space default).
+     */
+    private static function telegram_kibana_base(): string
+    {
+        if (defined('DSN_KIBANA_TELEGRAM_URL') && is_string(DSN_KIBANA_TELEGRAM_URL) && DSN_KIBANA_TELEGRAM_URL !== '') {
+            return rtrim(DSN_KIBANA_TELEGRAM_URL, '/');
+        }
+        $env = getenv('DSN_KIBANA_TELEGRAM_URL');
+        if (is_string($env) && $env !== '') {
+            return rtrim($env, '/');
+        }
+        return 'https://telegram.metodosdigitais.org';
+    }
+
+    /**
+     * Embed anônimo no host Telegram (sem /s/public — space inexistente lá).
+     * Mesmo padrão dos embeds ISC: auth_provider_hint antes do #; embed=true depois do #/view.
+     */
+    private static function telegram_embed(string $dashboard_id, ?string $platform = 'telegram'): string
+    {
+        return self::telegram_kibana_base()
+            . '/app/dashboards?auth_provider_hint=anonymous1#/view/' . rawurlencode($dashboard_id)
+            . '?embed=true&show-time-filter=true'
+            . '&_g=' . self::kibana_g_for_platform($platform);
+    }
+
+    /**
+     * Base do proxy local que injeta o login do .env (scripts/kibana-embed-proxy.mjs).
+     * Evita a tela de login do Kibana nos iframes do space NM.
+     */
+    private static function kibana_embed_proxy_base(): string
+    {
+        if (defined('DSN_KIBANA_EMBED_PROXY_URL') && is_string(DSN_KIBANA_EMBED_PROXY_URL) && DSN_KIBANA_EMBED_PROXY_URL !== '') {
+            return rtrim(DSN_KIBANA_EMBED_PROXY_URL, '/');
+        }
+        $env = getenv('DSN_KIBANA_EMBED_PROXY_URL');
+        if (is_string($env) && $env !== '') {
+            return rtrim($env, '/');
+        }
+        return 'http://localhost:5602';
+    }
+
+    /**
+     * Embed do space pessoal de testes (cópias [NM]).
+     * Usa o proxy local (login basic do .env) para não exibir a tela de login no iframe.
+     */
+    private static function nm_test_space_embed(string $dashboard_id, ?string $platform = null): string
+    {
+        return self::kibana_embed_proxy_base()
+            . '/s/nm---space-de-testes/app/dashboards#/view/' . rawurlencode($dashboard_id)
+            . '?embed=true&show-time-filter=true'
+            . '&_g=' . self::kibana_g_for_platform($platform);
+    }
+
+    /**
+     * Carrossel Por Plataforma — versões [NM] (slim + qualidade).
+     * Produção: IDs no space /s/public. Local opt-in: space nm---space-de-testes via :5602.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private static function nm_platform_slides(): array
+    {
+        $defs = [
+            [
+                'platform' => 'youtube',
+                'public_id' => 'a2aa67ea-42eb-435a-9a7b-43e56da24df3',
+                'nm_id' => 'fce8bb7f-7ee5-40ec-ba2c-85da02390e1e',
+                'title' => 'Monitoramento de desinformação no YouTube',
+                'subtitle' => 'Vacinas citadas, volume e links em vídeos no Brasil, entre abr/2005 e mai/2026.',
+                'kicker' => 'YouTube',
+            ],
+            [
+                'platform' => 'instagram',
+                'public_id' => '7cf8cbd7-ea66-40de-82a3-459ac7f02eb2',
+                'nm_id' => '54783f04-9d09-4d12-9ae9-4c445877f991',
+                'title' => 'Classificação e menções no Instagram',
+                'subtitle' => 'Posts Instagram no Brasil, entre ago/2011 e set/2026. Triagem por palavras-chave (não é verificação de fatos).',
+                'kicker' => 'Instagram',
+            ],
+            [
+                'platform' => 'whatsapp',
+                'public_id' => '16b5932a-e11a-468c-a9ee-6c2f92818312',
+                'nm_id' => 'd512d611-ca25-4b4c-8fa5-bb3d73c8ea24',
+                'title' => 'Circulação de mensagens e vacinas no WhatsApp',
+                'subtitle' => 'Vacinas citadas e volume de mensagens no Brasil, entre mai/2025 e out/2026.',
+                'kicker' => 'WhatsApp',
+            ],
+            [
+                'platform' => 'telegram',
+                'embed_mode' => 'telegram',
+                'public_id' => 'nm-dash-telegram-vacinas-volume',
+                'nm_id' => 'nm-dash-telegram-vacinas-volume',
+                'title' => 'Circulação de mensagens e vacinas no Telegram',
+                'subtitle' => 'Vacinas citadas, volume de mensagens e vídeos mais partilhados no Brasil, de jan/2020 até o período atual.',
+                'kicker' => 'Telegram',
+            ],
+        ];
+
+        $use_local = self::prefer_nm_local_embeds();
+        $slides = [];
+        foreach ($defs as $item) {
+            $id = $use_local ? $item['nm_id'] : $item['public_id'];
+            $platform = (string) $item['platform'];
+            $embed_mode = (string) ($item['embed_mode'] ?? '');
+            if ($embed_mode === 'telegram') {
+                // Host dedicado; sem space /s/public nem cópia NM local.
+                $src = self::telegram_embed($item['public_id'], $platform);
+                $id = $item['public_id'];
+            } elseif ($use_local) {
+                $src = self::nm_test_space_embed($id, $platform);
+            } else {
+                $src = self::public_space_embed($id, null, $platform);
+            }
+            $embed = [
+                'src' => $src,
+                'title' => $item['title'],
+                'dashboard' => $id,
+                'natural_h' => 920,
+                'scroll' => true,
+            ];
+            $slides[] = [
+                'title' => $item['title'],
+                'subtitle' => $item['subtitle'],
+                'kicker' => $item['kicker'],
+                'pattern' => 'C',
+                'slice' => ['dimension' => 'platform', 'value' => $item['title']],
+                'charts' => [],
+                'embeds' => [$embed],
+                'embed' => $embed,
+            ];
+        }
+
+        $slides[] = self::vac_desinfo_slide();
+        return $slides;
+    }
+
+    /**
+     * Último slide do carrossel plataforma: mapas cobertura × desinformação (HTML/Leaflet).
+     *
+     * @return array<string, mixed>
+     */
+    private static function vac_desinfo_slide(): array
+    {
+        return [
+            'title' => 'Cobertura vacinal e desinformação por estado',
+            'subtitle' => 'Cobertura e índice por UF no Brasil · WhatsApp · cobertura padrão Influenza 2024 · mensagens em 19 UFs (mai/2025–jul/2026).',
+            'kicker' => 'WhatsApp · cobertura × desinformação',
+            'layout' => 'vac-desinfo',
+            'pattern' => 'M',
+            'slice' => ['dimension' => 'geo', 'value' => 'vac_desinfo'],
+            'charts' => [],
+            'embeds' => [],
+        ];
     }
 
     /** Altura natural do dashboard Kibana por padrão de mosaico (grid×∼20px). */
@@ -272,17 +591,13 @@ final class DSN_Shortcode
         $height = esc_attr($atts['height']);
 
         $slides = self::slides_for($page);
-        $kibana = rtrim((string) (getenv('DSN_KIBANA_URL') ?: 'http://localhost:5601'), '/');
-        $shiny = rtrim((string) (getenv('DSN_SHINY_URL') ?: 'http://localhost:3838'), '/');
+        $kibana = self::public_kibana_base();
+        $shiny = rtrim((string) (getenv('DSN_SHINY_URL') ?: ''), '/');
 
         ob_start();
         ?>
         <div class="dsn-dashboard" data-page="<?php echo esc_attr($page); ?>" data-initial-slide="<?php echo (int) $initial; ?>">
             <div class="dsn-shell-header">
-                <nav class="dsn-nav" aria-label="Eixos do painel">
-                    <a class="dsn-nav__link<?php echo $page === 'tema' ? ' is-active' : ''; ?>" href="<?php echo esc_url(home_url('/por-tema/')); ?>">Por Tema</a>
-                    <a class="dsn-nav__link<?php echo $page === 'plataforma' ? ' is-active' : ''; ?>" href="<?php echo esc_url(home_url('/por-plataforma/')); ?>">Por Plataforma</a>
-                </nav>
                 <span class="dsn-badge-fake" role="status">Dados fictícios — demonstração</span>
             </div>
 
